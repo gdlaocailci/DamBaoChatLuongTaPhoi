@@ -89,3 +89,4 @@ html { scroll-padding-top: var(--cao-dinh, 150px); }
   .chon-cap > span, .ten-vt { display: none; }
   .chu-cai { width: 28px; height: 28px; font-size: 13px; }
 }
+.ma-du-kien { margin: -4px 0 0; padding: 8px 10px; background: #eef2ff; border-radius: 6px; font-size: 13.5px; } .ma-du-kien.loi { background: #fee2e2; color: #991b1b; }
