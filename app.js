@@ -1,5 +1,5 @@
 /** Giao diện tự đánh giá theo Thông tư 57/2026/TT-BGDĐT. Dữ liệu thật đọc/ghi qua Apps Script Web App. */
-const TrangThai = { danhMuc: null, toi: null, tongQuan: null, phieuCham: [], minhChung: [], duLieu: [], cap: 'TH', tcDangChon: null };
+const TrangThai = { danhMuc: null, toi: null, tongQuan: null, phieuCham: [], minhChung: [], duLieu: [], cap: 'TH', tcDangChon: null, maDangSua: null };
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -47,14 +47,24 @@ function veDsTieuChi() {
   const dm = TrangThai.danhMuc; if (!dm) return;
   const muc = {};
   TrangThai.phieuCham.forEach(r => { muc[r['Mã tiêu chí']] = r['Mức đạt']; });
+  const soMC = ma => mcCuaTieuChi(ma).length;
   $('dsTieuChi').innerHTML = dm.tieuChuan.map(tc => `
     <div class="tc-nhom"><h3>Tiêu chuẩn ${tc.ma}. ${esc(tc.ten)}</h3>` +
     dm.tieuChi.filter(c => c.tieuChuan === tc.ma).map(c => `
-      <div class="tc-muc ${TrangThai.tcDangChon === c.ma ? 'chon' : ''}" data-ma="${c.ma}">
+      <div class="tc-muc ${TrangThai.tcDangChon === c.ma ? 'chon' : ''} ${soMC(c.ma) ? 'co-mc' : ''}" data-ma="${c.ma}">
         <span>${c.ma}. ${esc(c.ten)} ${c.batBuoc ? '<span class="nhan bb">Bắt buộc</span>' : ''}</span>
-        ${Api.coToken() ? nhanMuc(muc[c.ma] === '' ? undefined : muc[c.ma]) : ''}
+        <span class="tc-phai">${Api.coToken() ? nhanSoMC(soMC(c.ma)) + nhanMuc(muc[c.ma] === '' ? undefined : muc[c.ma]) : ''}</span>
       </div>`).join('') + '</div>').join('');
   document.querySelectorAll('.tc-muc').forEach(el => el.onclick = () => chonTieuChi(el.dataset.ma));
+}
+
+/** Minh chứng gắn với tiêu chí, thuộc cấp đang xem (hoặc dùng chung). */
+function mcCuaTieuChi(ma) {
+  return TrangThai.minhChung.filter(r => String(r['Tiêu chí sử dụng']).split(',').map(s => s.trim()).includes(ma) &&
+    (r['Cấp áp dụng'] === TrangThai.cap || r['Cấp áp dụng'] === 'Chung'));
+}
+function nhanSoMC(n) {
+  return n ? `<span class="nhan co-mc" title="Đã có ${n} minh chứng nộp trước">📎 ${n} MC</span>` : '<span class="nhan chua-mc" title="Chưa có minh chứng">Chưa có MC</span>';
 }
 
 function chonTieuChi(ma) {
@@ -62,8 +72,7 @@ function chonTieuChi(ma) {
   veDsTieuChi();
   const c = TrangThai.danhMuc.tieuChi.find(x => x.ma === ma);
   const p = TrangThai.phieuCham.find(r => r['Mã tiêu chí'] === ma) || {};
-  const mc = TrangThai.minhChung.filter(r => String(r['Tiêu chí sử dụng']).split(',').map(s => s.trim()).includes(ma) &&
-    (r['Cấp áp dụng'] === TrangThai.cap || r['Cấp áp dụng'] === 'Chung'));
+  const mc = mcCuaTieuChi(ma);
   const ghiChuCap = TrangThai.cap === 'TH' ? c.ghiChuTH : c.ghiChuTHCS;
   const sua = Api.coToken() && duocSuaTC(ma);
   const chon = (ten, gt) => `<select name="${ten}" ${sua ? '' : 'disabled'}>` +
@@ -82,7 +91,8 @@ function chonTieuChi(ma) {
     <p><b>Dữ liệu định lượng chính:</b> ${esc(c.duLieuDinhLuong)}</p>
     ${ghiChuCap ? `<p class="ghichu">Ghi chú áp dụng (${TrangThai.cap}, đề xuất): ${esc(ghiChuCap)}</p>` : ''}
     <h3>Minh chứng đã gắn (${mc.length})</h3>
-    ${bang(['Mã', 'Tên', 'Trạng thái'], mc.map(r => [r['Liên kết'] ? `<a href="${esc(r['Liên kết'])}" target="_blank" rel="noopener">${esc(r['Mã minh chứng'])}</a>` : esc(r['Mã minh chứng']), esc(r['Tên minh chứng']), esc(r['Trạng thái'])]))}
+    ${mc.length ? '<p class="ghichu">Tiêu chí này đã có minh chứng nộp trước. Nếu có bản mới của cùng văn bản, bấm <b>Sửa/Thay</b> để thay thế (giữ nguyên mã), không nộp mới để tránh trùng.</p>' : ''}
+    ${bang(['Mã', 'Tên', 'Trạng thái', ''], mc.sort((a, b) => soSanhMa(a['Mã minh chứng'], b['Mã minh chứng'])).map(r => [oMa(r), esc(r['Tên minh chứng']), esc(r['Trạng thái']), nutSua(r)]))}
     ${Api.coToken() ? `
     <h3>Phiếu chấm năm học ${esc(namHoc())} – ${TrangThai.cap === 'TH' ? 'Tiểu học' : 'THCS'}</h3>
     <p class="ghichu">Đánh giá tuần tự: chỉ xét Mức 2 khi Mức 1 đạt. Mô tả cần trích mã minh chứng, ví dụ (MC.1.1.01).</p>
@@ -103,6 +113,7 @@ function chonTieuChi(ma) {
     luuDacThu([...document.querySelectorAll('.dacThu:checked')].map(x => x.value)); chonTieuChi(ma);
   });
   document.querySelectorAll('.dungMC').forEach(b => b.onclick = () => dungLuaChon(c, Number(b.dataset.i)));
+  ganNutSua($('chiTietTieuChi'));
   const f = $('formCham');
   if (f) ganTroLySoanThao(f, c);
   if (f && sua) f.onsubmit = ev => {
@@ -208,13 +219,13 @@ function veMinhChung() {
   const loc = $('locMC').value.toLowerCase();
   const ds = TrangThai.minhChung.filter(r => !loc || JSON.stringify(r).toLowerCase().includes(loc))
     .sort((a, b) => soSanhMa(a['Mã minh chứng'], b['Mã minh chứng']));
-  $('bangMC').innerHTML = bang(['', 'Mã', 'Tên', 'Năm học', 'Cấp', 'Tiêu chí', 'Nguồn', 'Trạng thái', 'Người nộp'],
+  $('bangMC').innerHTML = bang(['', 'Mã', 'Tên', 'Năm học', 'Cấp', 'Tiêu chí', 'Nguồn', 'Trạng thái', 'Người nộp', ''],
     ds.map(r => [
       laHoiDong() && r['Trạng thái'] === 'Chờ duyệt' ? `<input type="checkbox" class="chonMC" value="${esc(r['Mã minh chứng'])}">` : '',
-      r['Liên kết'] ? `<a href="${esc(r['Liên kết'])}" target="_blank" rel="noopener">${esc(r['Mã minh chứng'])}</a>` : esc(r['Mã minh chứng']),
-      esc(r['Tên minh chứng']), esc(r['Năm học']), esc(r['Cấp áp dụng']), esc(r['Tiêu chí sử dụng']), esc(r['Nguồn']) + (r['Vị trí bản giấy'] ? ': ' + esc(r['Vị trí bản giấy']) : ''),
-      esc(r['Trạng thái']), esc(r['Người nộp'])]));
-  veTienDo();
+      oMa(r), esc(r['Tên minh chứng']), esc(r['Năm học']), esc(r['Cấp áp dụng']), esc(r['Tiêu chí sử dụng']), esc(r['Nguồn']) + (r['Vị trí bản giấy'] ? ': ' + esc(r['Vị trí bản giấy']) : ''),
+      esc(r['Trạng thái']), esc(r['Người nộp']), nutSua(r)]));
+  ganNutSua($('bangMC'));
+  veTienDo(); veDsTieuChi(); veMaDuKien();
 }
 
 const TEN_VAI_TRO = { QUAN_TRI: 'Quản trị', HOI_DONG: 'Thành viên Hội đồng TĐG', NOP_MC: 'Nộp minh chứng', XEM: 'Chỉ xem' };
@@ -259,13 +270,65 @@ function maKeTiep(dsMa, maTC) {
 function soSanhMa(a, b) { return String(a).localeCompare(String(b), 'vi', { numeric: true }); }
 function veMaDuKien() {
   const ds = $('formMC').tieuChi.value.split(',').map(s => s.trim()).filter(Boolean), o = $('maDuKien');
+  if (TrangThai.maDangSua) {
+    o.innerHTML = `Đang sửa minh chứng <b>${esc(TrangThai.maDangSua)}</b>: mã giữ nguyên. Chọn tệp mới nếu muốn thay tệp cũ (tệp cũ chuyển vào thùng rác Drive, khôi phục được trong 30 ngày).`;
+    o.className = 'rong ma-du-kien dang-sua'; return;
+  }
   const sai = ds.filter(x => !/^[1-4]\.[1-5]$/.test(x));
   if (!ds.length) { o.textContent = 'Nhập tiêu chí để xem mã minh chứng sẽ được cấp.'; o.className = 'rong ma-du-kien'; return; }
   if (sai.length) { o.textContent = 'Mã tiêu chí không hợp lệ: ' + sai.join(', ') + ' (dạng 1.1, 2.3...).'; o.className = 'rong ma-du-kien loi'; return; }
   const ma = maKeTiep(TrangThai.minhChung.map(r => r['Mã minh chứng']), ds[0]);
+  const daCo = TrangThai.minhChung.filter(r => String(r['Tiêu chí sử dụng']).split(',').map(s => s.trim()).includes(ds[0]))
+    .sort((a, b) => soSanhMa(a['Mã minh chứng'], b['Mã minh chứng']));
   o.innerHTML = `Mã dự kiến: <b>${ma}</b>` + (ds.length > 1 ? ` · dùng chung cho tiêu chí ${ds.slice(1).join(', ')} (không cấp mã mới, Phụ lục IV mục I.2)` : '') +
-    ' <span class="ghichu">(mã chính thức do máy chủ cấp khi nộp, theo thứ tự nộp)</span>';
+    ' <span class="ghichu">(mã chính thức do máy chủ cấp khi nộp, theo thứ tự nộp)</span>' +
+    (daCo.length ? `<div class="da-co-mc">📎 Tiêu chí ${esc(ds[0])} đã có ${daCo.length} minh chứng. Nếu đây là bản mới của minh chứng cũ, bấm Sửa/Thay để thay thế:
+      <ul>${daCo.map(r => `<li><b>${esc(r['Mã minh chứng'])}</b> ${esc(r['Tên minh chứng'])} <span class="ghichu">(${esc(r['Trạng thái'])})</span> ${nutSua(r)}</li>`).join('')}</ul></div>` : '');
   o.className = 'rong ma-du-kien';
+  ganNutSua(o);
+}
+
+// ---------- Sửa / thay thế minh chứng ----------
+function oMa(r) {
+  return r['Liên kết'] ? `<a href="${esc(r['Liên kết'])}" target="_blank" rel="noopener">${esc(r['Mã minh chứng'])}</a>` : esc(r['Mã minh chứng']);
+}
+/** Cùng quy tắc với máy chủ (lyDoKhongSuaMC_): Hội đồng, Quản trị sửa mọi minh chứng; người nộp sửa minh chứng của mình đang chờ duyệt. */
+function duocSuaMC(r) {
+  const t = TrangThai.toi; if (!t || !Api.coToken()) return false;
+  const daChot = String(TrangThai.tongQuan?.cauHinh?.namHocDaChot || '').split(',').map(s => s.trim()).includes(r['Năm học']);
+  if (daChot) return false;
+  if (laHoiDong()) return true;
+  return t.vaiTro === 'NOP_MC' && String(r['Người nộp']).toLowerCase() === String(t.email).toLowerCase() && r['Trạng thái'] === 'Chờ duyệt';
+}
+function nutSua(r) {
+  return duocSuaMC(r) ? `<button type="button" class="phu-nut nho suaMC" data-ma="${esc(r['Mã minh chứng'])}">Sửa/Thay</button>` : '';
+}
+function ganNutSua(vung) { vung.querySelectorAll('.suaMC').forEach(b => b.onclick = () => moSuaMC(b.dataset.ma)); }
+function moSuaMC(ma) {
+  const r = TrangThai.minhChung.find(x => x['Mã minh chứng'] === ma), f = $('formMC');
+  if (!r) return;
+  const m = String(r['Ghi chú'] || '').match(/^Đáp ứng ý \d\.\d: ((?:[12][a-z] ?)+)(?:\.\s*)?([\s\S]*)$/);
+  f.reset();
+  f.ten.value = r['Tên minh chứng']; f.soKyHieu.value = r['Số/ký hiệu, ngày ban hành'] || '';
+  f.cap.value = r['Cấp áp dụng']; f.nguon.value = r['Nguồn'] || 'Drive'; f.tieuChi.value = r['Tiêu chí sử dụng'];
+  f.yDapUng.value = m ? m[1].trim() : ''; f.ghiChu.value = m ? m[2] : (r['Ghi chú'] || '');
+  f.lienKet.value = r['Liên kết'] || ''; f.viTriGiay.value = r['Vị trí bản giấy'] || '';
+  TrangThai.maDangSua = ma;
+  $('tieuDeFormMC').textContent = 'Sửa / thay thế minh chứng ' + ma;
+  f.querySelector('button[type="submit"]').textContent = 'Lưu thay đổi';
+  $('nutHuySua').classList.remove('an'); f.classList.add('dang-sua');
+  veMaDuKien();
+  document.querySelector('[data-tab="minhchung"]').click();
+  $('tieuDeFormMC').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  f.ten.focus({ preventScroll: true });
+}
+function huySua() {
+  const f = $('formMC');
+  TrangThai.maDangSua = null; f.reset(); f.classList.remove('dang-sua');
+  $('tieuDeFormMC').textContent = 'Nộp minh chứng';
+  f.querySelector('button[type="submit"]').textContent = 'Nộp minh chứng';
+  $('nutHuySua').classList.add('an');
+  veMaDuKien();
 }
 function docTepBase64(tep) {
   return new Promise((ok, loi) => { const r = new FileReader(); r.onload = () => ok(r.result.split(',')[1]); r.onerror = loi; r.readAsDataURL(tep); });
@@ -288,13 +351,22 @@ async function nopMC(ev) {
     if (tep.size > 20 * 1024 * 1024) { bao('Tệp lớn hơn 20 MB: hãy tải lên Drive rồi dán liên kết.', true); return; }
     d.tep = { ten: tep.name, mime: tep.type || 'application/octet-stream', base64: await docTepBase64(tep) };
   } else if (d.nguon === 'Drive' && !d.lienKet) { bao('Cần chọn tệp hoặc dán liên kết.', true); return; }
-  f.querySelector('button').disabled = true;
+  const nut = f.querySelector('button[type="submit"]'), sua = TrangThai.maDangSua;
+  nut.disabled = true;
   await chay(async () => {
-    const kq = await Api.goi('nopMinhChung', d, true);
-    bao('Đã nộp, mã minh chứng ' + kq.ma + ' (chờ duyệt).');
-    f.reset(); await taiMinhChung(); veMaDuKien();
+    if (sua) {
+      const kq = await Api.goi('suaMinhChung', Object.assign(d, { ma: sua }), true);
+      bao('Đã lưu thay đổi minh chứng ' + kq.ma + (tep ? ' (đã thay tệp mới).' : '.'));
+      huySua();
+    } else {
+      const kq = await Api.goi('nopMinhChung', d, true);
+      bao('Đã nộp, mã minh chứng ' + kq.ma + ' (chờ duyệt).');
+      f.reset();
+    }
+    await taiMinhChung();
+    if (TrangThai.tcDangChon) chonTieuChi(TrangThai.tcDangChon);
   });
-  f.querySelector('button').disabled = false;
+  nut.disabled = false;
 }
 
 // ---------- Khởi động ----------
@@ -317,6 +389,7 @@ document.addEventListener('DOMContentLoaded', () => {
   $('chonCap').onchange = e => { TrangThai.cap = e.target.value; BaoCao.ve(); if (Api.coToken()) chay(async () => { await taiPhieuCham(); if (TrangThai.tcDangChon) chonTieuChi(TrangThai.tcDangChon); }); else if (TrangThai.tcDangChon) chonTieuChi(TrangThai.tcDangChon); };
   $('nutDangXuat').onclick = () => { try { google.accounts.id.disableAutoSelect(); } catch (e) { } Api.datToken(''); location.reload(); };
   $('formMC').onsubmit = nopMC;
+  $('nutHuySua').onclick = huySua;
   $('formMC').tieuChi.addEventListener('input', veMaDuKien);
   $('locMC').oninput = veMinhChung;
   $('nutDuyet').onclick = () => chay(async () => {
