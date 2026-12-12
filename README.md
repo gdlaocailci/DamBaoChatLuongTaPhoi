@@ -21,6 +21,8 @@ Phần mềm tự đánh giá chất lượng giáo dục và quản lý hồ s�
 3. Trong Apps Script: Triển khai > Tùy chọn triển khai mới > Ứng dụng web; Thực thi với tư cách: Tôi; Ai có quyền truy cập: Bất kỳ ai. Sao chép URL `/exec` vào `WEB_APP_URL` trong `ketnoi.js`.
 4. Trong Google Cloud Console, thêm địa chỉ trang web (ví dụ `https://gdlaocailci.github.io`) vào "Authorized JavaScript origins" của OAuth Client ID.
 
+Lưu ý: mã Apps Script phải tạo **từ bảng tính** (Tiện ích mở rộng > Apps Script), không tạo riêng ở script.google.com. Khi chạy "Cài đặt lần đầu", ID bảng tính được lưu vào Thuộc tính tập lệnh `SPREADSHEET_ID` để Web App luôn đọc đúng bảng tính. Sau khi sửa mã, cần Triển khai > Quản lý bản triển khai > Sửa > Phiên bản mới để Web App nhận mã mới (URL giữ nguyên).
+
 Máy chủ xác thực từng yêu cầu bằng ID token Google và phân quyền theo trang `PHAN_QUYEN`; chỉ đọc sổ điện tử của nhà trường, không ghi.
 
 ## Danh mục lựa chọn minh chứng theo đặc thù đơn vị
