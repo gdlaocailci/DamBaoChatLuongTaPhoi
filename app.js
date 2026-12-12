@@ -1,5 +1,5 @@
 /** Giao diện tự đánh giá theo Thông tư 57/2026/TT-BGDĐT. Dữ liệu thật đọc/ghi qua Apps Script Web App. */
-const TrangThai = { danhMuc: null, toi: null, tongQuan: null, phieuCham: [], minhChung: [], cap: 'TH', tcDangChon: null };
+const TrangThai = { danhMuc: null, toi: null, tongQuan: null, phieuCham: [], minhChung: [], duLieu: [], cap: 'TH', tcDangChon: null };
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -88,8 +88,10 @@ function chonTieuChi(ma) {
     <p class="ghichu">Đánh giá tuần tự: chỉ xét Mức 2 khi Mức 1 đạt. Mô tả cần trích mã minh chứng, ví dụ (MC.1.1.01).</p>
     <form id="formCham" class="luoi">
       <label class="rong">Mô tả hiện trạng Mức 1<textarea name="moTa1" ${sua ? '' : 'disabled'}>${esc(p['Mô tả hiện trạng Mức 1 (kèm mã MC)'])}</textarea></label>
+      ${oGoiY('1', sua)}
       <label>Kết quả Mức 1${chon('kq1', p['Kết quả Mức 1'])}</label><span></span>
       <label class="rong">Mô tả hiện trạng Mức 2<textarea name="moTa2" ${sua ? '' : 'disabled'}>${esc(p['Mô tả hiện trạng Mức 2 (kèm mã MC)'])}</textarea></label>
+      ${oGoiY('2', sua)}
       <label>Kết quả Mức 2${chon('kq2', p['Kết quả Mức 2'])}</label><span></span>
       <label>Điểm mạnh<textarea name="diemManh" ${sua ? '' : 'disabled'}>${esc(p['Điểm mạnh'])}</textarea></label>
       <label>Hạn chế<textarea name="hanChe" ${sua ? '' : 'disabled'}>${esc(p['Hạn chế'])}</textarea></label>
@@ -102,6 +104,7 @@ function chonTieuChi(ma) {
   });
   document.querySelectorAll('.dungMC').forEach(b => b.onclick = () => dungLuaChon(c, Number(b.dataset.i)));
   const f = $('formCham');
+  if (f) ganTroLySoanThao(f, c);
   if (f && sua) f.onsubmit = ev => {
     ev.preventDefault();
     const d = Object.fromEntries(new FormData(f));
@@ -112,6 +115,29 @@ function chonTieuChi(ma) {
       await taiPhieuCham(); chonTieuChi(ma);
     });
   };
+}
+
+// ---------- Trợ lý soạn thảo mô tả hiện trạng (soanthao.js) ----------
+function oGoiY(muc, sua) {
+  return `<div class="rong goi-y">${sua ? `<button type="button" class="phu-nut nho goiYMoTa" data-muc="${muc}">Gợi ý khung mô tả Mức ${muc} theo ý yêu cầu và minh chứng</button>` : ''}
+    <ul class="canh-bao" id="kiemTra${muc}"></ul></div>`;
+}
+function maMCHopLe() {
+  return new Set(TrangThai.minhChung.filter(r => r['Trạng thái'] === 'Đã duyệt' && (r['Cấp áp dụng'] === TrangThai.cap || r['Cấp áp dụng'] === 'Chung')).map(r => r['Mã minh chứng']));
+}
+function ganTroLySoanThao(f, c) {
+  const kiemTra = muc => {
+    const o = f.elements['moTa' + muc], ds = o.value.trim() ? SoanThao.kiemTraMoTa(o.value, maMCHopLe()) : [];
+    $('kiemTra' + muc).innerHTML = ds.map(t => `<li>${esc(t)}</li>`).join('');
+  };
+  ['1', '2'].forEach(muc => { f.elements['moTa' + muc].addEventListener('input', () => kiemTra(muc)); kiemTra(muc); });
+  f.querySelectorAll('.goiYMoTa').forEach(b => b.onclick = () => {
+    const muc = b.dataset.muc, o = f.elements['moTa' + muc];
+    const khung = SoanThao.goiYMoTa(c, muc, TrangThai.cap, TrangThai.minhChung, TrangThai.duLieu);
+    o.value = o.value.trim() ? o.value.trimEnd() + '\n\n' + khung : khung;
+    kiemTra(muc); o.focus();
+    bao('Đã thêm khung mô tả. Viết nội dung vào các chỗ [ ... ], giữ nguyên mã minh chứng, rồi lưu phiếu chấm.');
+  });
 }
 
 // ---------- Lựa chọn minh chứng theo ý yêu cầu và đặc thù đơn vị ----------
@@ -203,8 +229,9 @@ async function sauDangNhap() {
     document.querySelectorAll('.can-quyen').forEach(b => b.disabled = !laHoiDong());
     $('nutDongBo').disabled = !laQuanTri();
     veKetLuan();
-    await Promise.all([taiPhieuCham(), taiMinhChung()]);
+    await Promise.all([taiPhieuCham(), taiMinhChung(), taiDuLieu().catch(() => {})]);
     if (TrangThai.tcDangChon) chonTieuChi(TrangThai.tcDangChon);
+    BaoCao.ve();
   });
 }
 
@@ -254,7 +281,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('nav button').forEach(x => x.classList.toggle('chon', x === b));
     document.querySelectorAll('main > section').forEach(s => s.classList.toggle('an', s.id !== 'tab-' + b.dataset.tab));
   });
-  $('chonCap').onchange = e => { TrangThai.cap = e.target.value; if (Api.coToken()) chay(async () => { await taiPhieuCham(); if (TrangThai.tcDangChon) chonTieuChi(TrangThai.tcDangChon); }); else if (TrangThai.tcDangChon) chonTieuChi(TrangThai.tcDangChon); };
+  $('chonCap').onchange = e => { TrangThai.cap = e.target.value; BaoCao.ve(); if (Api.coToken()) chay(async () => { await taiPhieuCham(); if (TrangThai.tcDangChon) chonTieuChi(TrangThai.tcDangChon); }); else if (TrangThai.tcDangChon) chonTieuChi(TrangThai.tcDangChon); };
   $('formMC').onsubmit = nopMC;
   $('locMC').oninput = veMinhChung;
   $('nutDuyet').onclick = () => chay(async () => {
@@ -278,12 +305,13 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   document.querySelector('[data-tab="dulieu"]').addEventListener('click', () => { if (Api.coToken()) chay(taiDuLieu); });
   document.querySelectorAll('.can-quyen').forEach(b => b.disabled = true);
-  chay(taiDanhMuc);
+  BaoCao.khoiTao();
+  chay(async () => { await taiDanhMuc(); BaoCao.ve(); });
   khoiTaoDangNhap();
 });
 
 async function taiDuLieu() {
-  const ds = await Api.goi('duLieuDinhLuong', { namHoc: namHoc() });
+  const ds = TrangThai.duLieu = await Api.goi('duLieuDinhLuong', { namHoc: namHoc() });
   $('bangDuLieu').innerHTML = bang(['Cấp', 'Tiêu chí', 'Chỉ số', 'Giá trị', 'Nguồn', 'Thời điểm chốt', 'Cách tính'],
     ds.map(r => [r['Cấp'], r['Mã tiêu chí'], r['Chỉ số'], r['Giá trị'], r['Nguồn'], r['Thời điểm chốt'], r['Cách tính']].map(esc)));
 }

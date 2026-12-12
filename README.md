@@ -10,6 +10,8 @@ Phần mềm tự đánh giá chất lượng giáo dục và quản lý hồ s�
 | `ketnoi.js` | Cấu hình: Google Client ID, URL Web App. Không ghi mật khẩu, mã PIN, danh sách email (kho công khai) |
 | `danh_muc_tt57.json` | 15 tiêu chí Phụ lục II (chép nguyên văn), minh chứng gợi ý, dữ liệu định lượng chính, yêu cầu thành phần |
 | `apps-script/` | Mã máy chủ Google Apps Script gắn với tệp Google Sheets của nhà trường |
+| `soanthao.js`, `baocao.js` | Trợ lý soạn thảo: khung mô tả hiện trạng, kiểm tra trích dẫn mã minh chứng, Báo cáo tự đánh giá theo Mẫu số 1 Phụ lục V |
+| `tests/kiem_thu_soan_thao.js` | Kiểm thử trợ lý soạn thảo (`node tests/kiem_thu_soan_thao.js`) |
 | `tests/kiem_thu_quy_tac.js` | Kiểm thử quy tắc kết luận, cấp mã minh chứng, rà soát, tổng hợp số liệu (`node tests/kiem_thu_quy_tac.js`) |
 
 ## Triển khai
@@ -27,3 +29,10 @@ Máy chủ xác thực từng yêu cầu bằng ID token Google và phân quyề
 - Nguồn "Thông tư" là gợi ý nguyên văn Phụ lục II; nguồn "Đề xuất" là minh chứng bổ sung để tham khảo, không phải quy định.
 - Sửa danh mục ở `nguon/lua_chon_minh_chung.txt`, rồi chạy `python3 nguon/tao_lua_chon_mc.py`: công cụ kiểm tra gợi ý Thông tư khớp nguyên văn, mọi ý có ít nhất 2 lựa chọn và có lựa chọn dùng cho mọi đơn vị, rồi ghi vào `danh_muc_tt57.json`.
 - Trên giao diện (tab Tiêu chí), đánh dấu đặc thù của trường để hiện thêm lựa chọn phù hợp; lựa chọn được lưu trên trình duyệt. Nút "Nộp theo mẫu này" điền sẵn biểu mẫu nộp; ý đáp ứng được ghi vào cột Ghi chú dạng `Đáp ứng ý 1.1: 1a 2b` để đánh dấu ý đã có minh chứng.
+
+## Trợ lý soạn thảo văn bản tự đánh giá
+
+- **Phiếu chấm (tab Tiêu chí):** nút "Gợi ý khung mô tả Mức 1/Mức 2" tạo khung theo từng ý yêu cầu, trích sẵn mã minh chứng đã gắn ý (định dạng `(MC.1.1.01, MC.1.1.02)` theo Phụ lục IV), ghi riêng minh chứng chờ duyệt, thêm số liệu đã đồng bộ từ sổ điện tử. Chỗ nhà trường tự viết để trong ngoặc vuông `[ ... ]`; phần mềm không tự sinh số liệu. Dưới mỗi ô mô tả có nhắc nhở: thiếu mã minh chứng, mã không có trong danh mục, còn ngoặc vuông.
+- **Tab Soạn báo cáo:** nhập Phần I (thông tin chung, bối cảnh, quá trình tự đánh giá), đánh giá chung từng tiêu chuẩn, Phần III (khái quát, kiến nghị). Bản nháp lưu trên trình duyệt theo năm học và cấp học. Phần II lấy từ phiếu chấm; bảng tổng hợp, mức đạt (Điều 5 khoản 3) và danh mục minh chứng (chỉ minh chứng đã duyệt, mã có liên kết điện tử) tự động.
+- Nút **Rà soát trước khi in**, **Xem trước**, **Tải về Word** (.doc, mở bằng Word rồi lưu .docx nếu cần), **In / lưu PDF**.
+- Không cần triển khai lại Apps Script: trợ lý chỉ dùng các chức năng máy chủ đã có.
