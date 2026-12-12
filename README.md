@@ -20,3 +20,10 @@ Phần mềm tự đánh giá chất lượng giáo dục và quản lý hồ s�
 4. Trong Google Cloud Console, thêm địa chỉ trang web (ví dụ `https://gdlaocailci.github.io`) vào "Authorized JavaScript origins" của OAuth Client ID.
 
 Máy chủ xác thực từng yêu cầu bằng ID token Google và phân quyền theo trang `PHAN_QUYEN`; chỉ đọc sổ điện tử của nhà trường, không ghi.
+
+## Danh mục lựa chọn minh chứng theo đặc thù đơn vị
+
+- Mỗi tiêu chí trong `danh_muc_tt57.json` có trường `luaChonMinhChung`: tên minh chứng, các ý yêu cầu đáp ứng (1a = Mức 1 ý a), cấp, đặc thù đơn vị phù hợp, dạng minh chứng, nguồn.
+- Nguồn "Thông tư" là gợi ý nguyên văn Phụ lục II; nguồn "Đề xuất" là minh chứng bổ sung để tham khảo, không phải quy định.
+- Sửa danh mục ở `nguon/lua_chon_minh_chung.txt`, rồi chạy `python3 nguon/tao_lua_chon_mc.py`: công cụ kiểm tra gợi ý Thông tư khớp nguyên văn, mọi ý có ít nhất 2 lựa chọn và có lựa chọn dùng cho mọi đơn vị, rồi ghi vào `danh_muc_tt57.json`.
+- Trên giao diện (tab Tiêu chí), đánh dấu đặc thù của trường để hiện thêm lựa chọn phù hợp; lựa chọn được lưu trên trình duyệt. Nút "Nộp theo mẫu này" điền sẵn biểu mẫu nộp; ý đáp ứng được ghi vào cột Ghi chú dạng `Đáp ứng ý 1.1: 1a 2b` để đánh dấu ý đã có minh chứng.
