@@ -180,6 +180,7 @@ function dungLuaChon(c, i) {
   const x = c.luaChonMinhChung[i], f = $('formMC');
   f.ten.value = x.ten; f.tieuChi.value = c.ma; f.cap.value = x.cap === 'Chung' ? 'Chung' : x.cap;
   f.yDapUng.value = x.yeuCau.join(' ');
+  veMaDuKien();
   document.querySelector('[data-tab="minhchung"]').click();
   f.ten.focus(); bao('Đã điền sẵn tên minh chứng và ý đáp ứng; đồng chí sửa tên cho đúng văn bản thực tế rồi nộp.');
 }
@@ -205,7 +206,8 @@ function veKetLuan() {
 }
 function veMinhChung() {
   const loc = $('locMC').value.toLowerCase();
-  const ds = TrangThai.minhChung.filter(r => !loc || JSON.stringify(r).toLowerCase().includes(loc));
+  const ds = TrangThai.minhChung.filter(r => !loc || JSON.stringify(r).toLowerCase().includes(loc))
+    .sort((a, b) => soSanhMa(a['Mã minh chứng'], b['Mã minh chứng']));
   $('bangMC').innerHTML = bang(['', 'Mã', 'Tên', 'Năm học', 'Cấp', 'Tiêu chí', 'Nguồn', 'Trạng thái', 'Người nộp'],
     ds.map(r => [
       laHoiDong() && r['Trạng thái'] === 'Chờ duyệt' ? `<input type="checkbox" class="chonMC" value="${esc(r['Mã minh chứng'])}">` : '',
@@ -248,6 +250,23 @@ async function sauDangNhap() {
 }
 
 // ---------- Nộp minh chứng ----------
+/** Mã kế tiếp theo Phụ lục IV: MC.(tiêu chuẩn).(tiêu chí).(số thứ tự 2 chữ số); cùng quy tắc với máy chủ (maKeTiep_). */
+function maKeTiep(dsMa, maTC) {
+  const tienTo = 'MC.' + maTC + '.';
+  const lon = dsMa.filter(m => String(m).startsWith(tienTo)).reduce((a, m) => Math.max(a, Number(String(m).slice(tienTo.length)) || 0), 0);
+  return tienTo + String(lon + 1).padStart(2, '0');
+}
+function soSanhMa(a, b) { return String(a).localeCompare(String(b), 'vi', { numeric: true }); }
+function veMaDuKien() {
+  const ds = $('formMC').tieuChi.value.split(',').map(s => s.trim()).filter(Boolean), o = $('maDuKien');
+  const sai = ds.filter(x => !/^[1-4]\.[1-5]$/.test(x));
+  if (!ds.length) { o.textContent = 'Nhập tiêu chí để xem mã minh chứng sẽ được cấp.'; o.className = 'rong ma-du-kien'; return; }
+  if (sai.length) { o.textContent = 'Mã tiêu chí không hợp lệ: ' + sai.join(', ') + ' (dạng 1.1, 2.3...).'; o.className = 'rong ma-du-kien loi'; return; }
+  const ma = maKeTiep(TrangThai.minhChung.map(r => r['Mã minh chứng']), ds[0]);
+  o.innerHTML = `Mã dự kiến: <b>${ma}</b>` + (ds.length > 1 ? ` · dùng chung cho tiêu chí ${ds.slice(1).join(', ')} (không cấp mã mới, Phụ lục IV mục I.2)` : '') +
+    ' <span class="ghichu">(mã chính thức do máy chủ cấp khi nộp, theo thứ tự nộp)</span>';
+  o.className = 'rong ma-du-kien';
+}
 function docTepBase64(tep) {
   return new Promise((ok, loi) => { const r = new FileReader(); r.onload = () => ok(r.result.split(',')[1]); r.onerror = loi; r.readAsDataURL(tep); });
 }
@@ -273,7 +292,7 @@ async function nopMC(ev) {
   await chay(async () => {
     const kq = await Api.goi('nopMinhChung', d, true);
     bao('Đã nộp, mã minh chứng ' + kq.ma + ' (chờ duyệt).');
-    f.reset(); await taiMinhChung();
+    f.reset(); await taiMinhChung(); veMaDuKien();
   });
   f.querySelector('button').disabled = false;
 }
@@ -298,6 +317,7 @@ document.addEventListener('DOMContentLoaded', () => {
   $('chonCap').onchange = e => { TrangThai.cap = e.target.value; BaoCao.ve(); if (Api.coToken()) chay(async () => { await taiPhieuCham(); if (TrangThai.tcDangChon) chonTieuChi(TrangThai.tcDangChon); }); else if (TrangThai.tcDangChon) chonTieuChi(TrangThai.tcDangChon); };
   $('nutDangXuat').onclick = () => { try { google.accounts.id.disableAutoSelect(); } catch (e) { } Api.datToken(''); location.reload(); };
   $('formMC').onsubmit = nopMC;
+  $('formMC').tieuChi.addEventListener('input', veMaDuKien);
   $('locMC').oninput = veMinhChung;
   $('nutDuyet').onclick = () => chay(async () => {
     const ds = [...document.querySelectorAll('.chonMC:checked')].map(x => x.value);
