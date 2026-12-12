@@ -11,6 +11,7 @@
   <script src="soanthao.js" defer></script>
   <script src="app.js" defer></script>
   <script src="baocao.js" defer></script>
+  <script src="phanquyen.js" defer></script>
 </head>
 <body>
   <header>
@@ -42,6 +43,7 @@
     <button data-tab="rasoat">Rà soát</button>
     <button data-tab="dulieu">Dữ liệu định lượng</button>
     <button data-tab="baocao">Soạn báo cáo</button>
+    <button data-tab="phanquyen" id="tabPhanQuyen" class="an">Phân quyền</button>
   </nav>
 
   <main>
@@ -110,6 +112,13 @@
       <div id="ketQuaRaSoatBC"></div>
       <iframe id="xemTruocBC" class="an" title="Xem trước báo cáo"></iframe>
       <form id="formBaoCao" class="khung luoi" onsubmit="return false">Đang tải danh mục…</form>
+    </section>
+    <section id="tab-phanquyen" class="an">
+      <h2>Phân quyền thành viên</h2>
+      <p class="ghichu">Chỉ Quản trị thấy mục này. Thành viên Hội đồng chỉ lưu được phiếu chấm của tiêu chí được phân công, nên không sửa được tiêu chí của người khác. Phải luôn còn ít nhất một Quản trị; Quản trị không tự xóa hay tự hạ quyền của mình.</p>
+      <button type="button" id="nutThemPQ">+ Thêm thành viên</button>
+      <form id="formPhanQuyen" class="khung luoi an"></form>
+      <div id="bangPhanQuyen" class="khung">Đang tải…</div>
     </section>
   </main>
   <footer>Nội dung tiêu chí chép nguyên văn Phụ lục II, Thông tư 57/2026/TT-BGDĐT. Yêu cầu thành phần là phần tách ý hỗ trợ chấm, không thay thế nội dung Thông tư.</footer>

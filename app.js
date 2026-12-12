@@ -238,6 +238,7 @@ async function sauDangNhap() {
     [...sel.options].forEach(o => o.disabled = !ch.capHoc.includes(o.value));
     if (!ch.capHoc.includes(TrangThai.cap)) { TrangThai.cap = ch.capHoc[0]; sel.value = TrangThai.cap; }
     document.querySelectorAll('.can-quyen').forEach(b => b.disabled = !laHoiDong());
+    $('tabPhanQuyen').classList.toggle('an', !laQuanTri());
     $('nutDongBo').disabled = !laQuanTri();
     veKetLuan();
     await Promise.all([taiPhieuCham(), taiMinhChung(), taiDuLieu().catch(() => {})]);
@@ -318,6 +319,7 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelector('[data-tab="dulieu"]').addEventListener('click', () => { if (Api.coToken()) chay(taiDuLieu); });
   document.querySelectorAll('.can-quyen').forEach(b => b.disabled = true);
   BaoCao.khoiTao();
+  PhanQuyen.khoiTao();
   chay(async () => { await taiDanhMuc(); BaoCao.ve(); });
   khoiTaoDangNhap();
 });
