@@ -77,3 +77,15 @@ fieldset { border: 1px solid #e5e7eb; border-radius: 6px; padding: 8px 12px; }
 .luoi-tc { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 8px 16px; margin-top: 6px; }
 label.dong { flex-direction: row; font-size: 13px; margin: 3px 0; }
 select.chonVaiTro { padding: 3px 6px; font-size: 13px; } select.chonVaiTro.sai { border-color: #dc2626; color: #991b1b; }
+/* Vùng tiêu đề và thanh tab cố định khi cuộn */
+.vung-dinh { position: sticky; top: 0; z-index: 50; box-shadow: 0 2px 6px rgba(15, 23, 42, .12); }
+html { scroll-padding-top: var(--cao-dinh, 150px); }
+@media (max-width: 640px) {
+  .nhan-tren, .huy-hieu { display: none; }
+  header { padding: 8px 12px; gap: 6px; }
+  header h1 { font-size: 16px; }
+  .phu { font-size: 12px; }
+  nav button { padding: 10px 10px; font-size: 13.5px; }
+  .chon-cap > span, .ten-vt { display: none; }
+  .chu-cai { width: 28px; height: 28px; font-size: 13px; }
+}

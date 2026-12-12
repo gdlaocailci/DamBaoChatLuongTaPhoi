@@ -289,6 +289,8 @@ function khoiTaoDangNhap() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+  const doCao = () => document.documentElement.style.setProperty('--cao-dinh', $('vungDinh').offsetHeight + 8 + 'px');
+  doCao(); window.addEventListener('resize', doCao); new ResizeObserver(doCao).observe($('vungDinh'));
   document.querySelectorAll('nav button').forEach(b => b.onclick = () => {
     document.querySelectorAll('nav button').forEach(x => x.classList.toggle('chon', x === b));
     document.querySelectorAll('main > section').forEach(s => s.classList.toggle('an', s.id !== 'tab-' + b.dataset.tab));
