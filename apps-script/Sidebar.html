@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+<base target="_top">
+<style>
+  body { font-family: Arial, sans-serif; font-size: 13px; padding: 8px; }
+  label { display: block; margin-top: 8px; font-weight: bold; }
+  input[type=text], select, textarea { width: 100%; box-sizing: border-box; padding: 4px; }
+  .tc { max-height: 180px; overflow-y: auto; border: 1px solid #ccc; padding: 4px; font-weight: normal; }
+  .tc label { font-weight: normal; margin: 2px 0; }
+  button { margin-top: 12px; padding: 6px 14px; background: #1a73e8; color: #fff; border: 0; border-radius: 4px; }
+  #kq { margin-top: 10px; }
+  .loi { color: #c5221f; } .ok { color: #188038; }
+  small { color: #666; font-weight: normal; }
+</style>
+</head>
+<body>
+  <label>Tên minh chứng</label>
+  <input type="text" id="ten" placeholder="Ví dụ: Kế hoạch năm học 2026-2027">
+  <label>Số/ký hiệu, ngày ban hành</label>
+  <input type="text" id="soKyHieu" placeholder="Ví dụ: 125/KH-THCS ngày 05/9/2026">
+  <label>Năm học</label>
+  <input type="text" id="namHoc" value="<?= namHoc ?>">
+  <label>Cấp áp dụng</label>
+  <select id="cap"><? dsCap.forEach(function(c){ ?><option><?= c ?></option><? }) ?></select>
+  <label>Tiêu chí sử dụng <small>(tiêu chí chọn đầu tiên dùng để cấp mã)</small></label>
+  <div class="tc">
+    <? dsTieuChi.forEach(function(t){ ?>
+      <label><input type="checkbox" value="<?= t[0] ?>" onchange="ghiThuTu(this)"> <?= t[0] ?>. <?= t[1] ?></label>
+    <? }) ?>
+  </div>
+  <label>Nguồn</label>
+  <select id="nguon" onchange="doiNguon()">
+    <option>Drive</option><option>Sổ điện tử</option><option>CSDL ngành</option><option>Bản giấy</option>
+  </select>
+  <div id="oTep">
+    <label>Tệp minh chứng <small>(tối đa khoảng 20 MB; tệp lớn hơn tải lên Drive rồi dán liên kết)</small></label>
+    <input type="file" id="tep">
+    <label><input type="checkbox" id="hanChe"> <small>Có thông tin cá nhân học sinh (lưu thư mục HAN_CHE)</small></label>
+  </div>
+  <label>Liên kết <small>(nếu minh chứng đã có trên sổ điện tử, CSDL ngành hoặc Drive)</small></label>
+  <input type="text" id="lienKet">
+  <label>Vị trí lưu bản giấy <small>(nếu có)</small></label>
+  <input type="text" id="viTriGiay">
+  <label>Ghi chú</label>
+  <textarea id="ghiChu" rows="2"></textarea>
+  <button id="nut" onclick="gui()">Nộp minh chứng</button>
+  <div id="kq"></div>
+
+<script>
+  var thuTu = [];
+  function ghiThuTu(o) {
+    if (o.checked) thuTu.push(o.value); else thuTu = thuTu.filter(function (v) { return v !== o.value; });
+  }
+  function doiNguon() {
+    document.getElementById('oTep').style.display = document.getElementById('nguon').value === 'Drive' ? '' : 'none';
+  }
+  function bao(t, loi) { var k = document.getElementById('kq'); k.className = loi ? 'loi' : 'ok'; k.textContent = t; }
+  function gui() {
+    var d = {
+      ten: document.getElementById('ten').value.trim(),
+      soKyHieu: document.getElementById('soKyHieu').value.trim(),
+      namHoc: document.getElementById('namHoc').value.trim(),
+      cap: document.getElementById('cap').value,
+      tieuChi: thuTu.slice(),
+      nguon: document.getElementById('nguon').value,
+      lienKet: document.getElementById('lienKet').value.trim(),
+      viTriGiay: document.getElementById('viTriGiay').value.trim(),
+      ghiChu: document.getElementById('ghiChu').value.trim(),
+      hanChe: document.getElementById('hanChe').checked
+    };
+    if (!d.ten || !d.tieuChi.length) { bao('Cần nhập tên minh chứng và chọn ít nhất một tiêu chí.', true); return; }
+    var f = document.getElementById('tep').files[0];
+    if (d.nguon === 'Drive' && !f && !d.lienKet) { bao('Cần chọn tệp hoặc dán liên kết.', true); return; }
+    if (d.nguon === 'Bản giấy' && !d.viTriGiay) { bao('Minh chứng bản giấy phải ghi rõ vị trí lưu trữ (Phụ lục IV).', true); return; }
+    document.getElementById('nut').disabled = true; bao('Đang gửi...', false);
+    var guiDi = function () {
+      google.script.run
+        .withSuccessHandler(function (ma) { bao('Đã nộp, mã minh chứng: ' + ma + ' (chờ duyệt).', false); document.getElementById('nut').disabled = false; })
+        .withFailureHandler(function (e) { bao(e.message, true); document.getElementById('nut').disabled = false; })
+        .nopMinhChung(d);
+    };
+    if (d.nguon === 'Drive' && f) {
+      var r = new FileReader();
+      r.onload = function () { d.tep = { ten: f.name, mime: f.type || 'application/octet-stream', base64: r.result.split(',')[1] }; guiDi(); };
+      r.readAsDataURL(f);
+    } else guiDi();
+  }
+</script>
+</body>
+</html>
