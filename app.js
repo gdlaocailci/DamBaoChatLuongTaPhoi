@@ -77,7 +77,8 @@ function chonTieuChi(ma) {
       <p><b>Mức 1</b></p><ol type="a">${c.yeuCauMuc1.map(t => `<li>${esc(t)}</li>`).join('')}</ol>
       <p><b>Mức 2</b></p><ol type="a">${c.yeuCauMuc2.map(t => `<li>${esc(t)}</li>`).join('')}</ol>
     </details>
-    <p><b>Minh chứng gợi ý:</b> ${esc(c.minhChungGoiY)}</p>
+    <p><b>Minh chứng gợi ý của Thông tư (nguyên văn):</b> ${esc(c.minhChungGoiY)}</p>
+    ${veLuaChonMC(c, mc)}
     <p><b>Dữ liệu định lượng chính:</b> ${esc(c.duLieuDinhLuong)}</p>
     ${ghiChuCap ? `<p class="ghichu">Ghi chú áp dụng (${TrangThai.cap}, đề xuất): ${esc(ghiChuCap)}</p>` : ''}
     <h3>Minh chứng đã gắn (${mc.length})</h3>
@@ -96,6 +97,10 @@ function chonTieuChi(ma) {
         Mức đạt hiện tại: ${nhanMuc(p['Mức đạt'] === '' ? undefined : p['Mức đạt'])}</div>
     </form>` : '<p class="ghichu">Đăng nhập để xem và chấm phiếu.</p>'}`;
 
+  document.querySelectorAll('.dacThu').forEach(el => el.onchange = () => {
+    luuDacThu([...document.querySelectorAll('.dacThu:checked')].map(x => x.value)); chonTieuChi(ma);
+  });
+  document.querySelectorAll('.dungMC').forEach(b => b.onclick = () => dungLuaChon(c, Number(b.dataset.i)));
   const f = $('formCham');
   if (f && sua) f.onsubmit = ev => {
     ev.preventDefault();
@@ -107,6 +112,50 @@ function chonTieuChi(ma) {
       await taiPhieuCham(); chonTieuChi(ma);
     });
   };
+}
+
+// ---------- Lựa chọn minh chứng theo ý yêu cầu và đặc thù đơn vị ----------
+function docDacThu() { try { return JSON.parse(localStorage.getItem('dacThuDonVi') || '[]'); } catch (e) { return []; } }
+function luuDacThu(ds) { localStorage.setItem('dacThuDonVi', JSON.stringify(ds)); }
+/** Ý đã có minh chứng gắn, đọc từ ghi chú dạng "Đáp ứng ý 1.1: 1a 2b". */
+function yDaCoMC(ma, dsMC) {
+  const co = new Set();
+  dsMC.forEach(r => {
+    for (const m of String(r['Ghi chú'] || '').matchAll(/Đáp ứng ý (\d\.\d): ((?:[12][a-z] ?)+)/g))
+      if (m[1] === ma) m[2].trim().split(/\s+/).forEach(y => co.add(y));
+  });
+  return co;
+}
+function locLuaChon(c, dacThu, cap) {
+  return c.luaChonMinhChung.map((x, i) => Object.assign({ i }, x)).filter(x =>
+    (x.cap === 'Chung' || x.cap === cap) && x.dacThu.some(d => d === 'CHUNG' || dacThu.includes(d)));
+}
+function veLuaChonMC(c, dsMC) {
+  const dm = TrangThai.danhMuc, dacThu = docDacThu(), ds = locLuaChon(c, dacThu, TrangThai.cap), co = yDaCoMC(c.ma, dsMC);
+  const nhanDT = x => x.dacThu.filter(d => d !== 'CHUNG').map(d => `<span class="nhan dt">${esc(dm.dacThuDonVi[d])}</span>`).join(' ');
+  const nhom = (muc, dsY) => dsY.map((noiDung, k) => {
+    const y = muc + String.fromCharCode(97 + k);
+    if (noiDung.startsWith('(Lưu ý')) return '';
+    const lc = ds.filter(x => x.yeuCau.includes(y));
+    return `<tr><td class="y"><b>M${muc}.${y[1]}</b> ${co.has(y) ? '<span class="nhan m2">Đã có MC</span>' : '<span class="nhan chua">Chưa có MC</span>'}<br>${esc(noiDung)}</td><td>${lc.length ? '<ul class="lc">' + lc.map(x => `<li>
+      <span class="nhan ${x.nguon === 'Thông tư' ? 'tt' : 'dx'}">${x.nguon === 'Thông tư' ? 'Thông tư' : 'Đề xuất'}</span> ${esc(x.ten)}
+      <span class="ghichu">(${esc(dm.dangMinhChung[x.dang])}${x.cap !== 'Chung' ? '; chỉ ' + x.cap : ''})</span> ${nhanDT(x)}
+      ${Api.coToken() ? `<button type="button" class="phu-nut nho dungMC" data-i="${x.i}">Nộp theo mẫu này</button>` : ''}</li>`).join('') + '</ul>' : '<span class="ghichu">Không có lựa chọn phù hợp bộ lọc.</span>'}</td></tr>`;
+  }).join('');
+  return `<details class="khung-lc" open><summary><b>Lựa chọn minh chứng theo từng ý yêu cầu</b> (${ds.length}/${c.luaChonMinhChung.length} phù hợp đơn vị)</summary>
+    <p class="ghichu">Nhãn <span class="nhan tt">Thông tư</span> là gợi ý nguyên văn của Phụ lục II; nhãn <span class="nhan dx">Đề xuất</span> là minh chứng bổ sung để đơn vị tham khảo, không phải quy định. Việc gắn minh chứng với từng ý là đề xuất hỗ trợ chấm; đơn vị chọn minh chứng sẵn có, không bắt buộc đủ các mục. Đánh dấu đặc thù của đơn vị để hiện thêm lựa chọn phù hợp:</p>
+    <div class="dac-thu">${Object.entries(dm.dacThuDonVi).filter(([k]) => k !== 'CHUNG').map(([k, v]) =>
+      `<label><span><input type="checkbox" class="dacThu" value="${k}" ${dacThu.includes(k) ? 'checked' : ''}> ${esc(v)}</span></label>`).join('')}</div>
+    <table class="bang-lc"><thead><tr><th style="width:34%">Ý yêu cầu</th><th>Minh chứng có thể dùng</th></tr></thead><tbody>
+      <tr><th colspan="2">Mức 1</th></tr>${nhom('1', c.yeuCauMuc1)}
+      <tr><th colspan="2">Mức 2</th></tr>${nhom('2', c.yeuCauMuc2)}</tbody></table></details>`;
+}
+function dungLuaChon(c, i) {
+  const x = c.luaChonMinhChung[i], f = $('formMC');
+  f.ten.value = x.ten; f.tieuChi.value = c.ma; f.cap.value = x.cap === 'Chung' ? 'Chung' : x.cap;
+  f.yDapUng.value = x.yeuCau.join(' ');
+  document.querySelector('[data-tab="minhchung"]').click();
+  f.ten.focus(); bao('Đã điền sẵn tên minh chứng và ý đáp ứng; đồng chí sửa tên cho đúng văn bản thực tế rồi nộp.');
 }
 
 // ---------- Dữ liệu có đăng nhập ----------
@@ -170,6 +219,10 @@ async function nopMC(ev) {
   d.tieuChi = d.tieuChi.split(',').map(s => s.trim()).filter(s => /^[1-4]\.[1-5]$/.test(s));
   if (!d.tieuChi.length) { bao('Tiêu chí không hợp lệ (dạng 1.1, 2.3...).', true); return; }
   if (d.nguon === 'Bản giấy' && !d.viTriGiay) { bao('Minh chứng bản giấy phải ghi rõ vị trí lưu trữ (Phụ lục IV).', true); return; }
+  const yDU = String(d.yDapUng || '').toLowerCase().split(/[\s,;]+/).filter(Boolean);
+  if (yDU.some(y => !/^[12][a-e]$/.test(y))) { bao('Ý đáp ứng ghi dạng 1a, 1b, 2a... cách nhau dấu cách.', true); return; }
+  if (yDU.length) d.ghiChu = `Đáp ứng ý ${d.tieuChi[0]}: ${yDU.join(' ')}` + (d.ghiChu ? '. ' + d.ghiChu : '');
+  delete d.yDapUng;
   d.hanChe = !!f.hanChe.checked; d.namHoc = namHoc();
   const tep = f.tep.files[0];
   delete d.tep;

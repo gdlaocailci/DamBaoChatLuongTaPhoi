@@ -39,3 +39,10 @@ textarea { min-height: 90px; }
 #thongBao { padding: 10px 12px; border-radius: 6px; margin-bottom: 10px; }
 #thongBao.loi { background: #fee2e2; color: #991b1b; } #thongBao.ok { background: #d1fae5; color: #065f46; }
 footer { padding: 16px 20px; font-size: 12px; color: #6b7280; text-align: center; }
+.tt { background: #dbeafe; color: #1e40af; } .dx { background: #ede9fe; color: #5b21b6; } .dt { background: #f1f5f9; color: #475569; }
+.khung-lc { margin: 10px 0; } .khung-lc summary { cursor: pointer; padding: 4px 0; }
+.dac-thu { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-bottom: 8px; }
+.dac-thu label { flex-direction: row; }
+ul.lc { margin: 0; padding-left: 18px; } ul.lc li { margin: 3px 0; }
+button.nho { padding: 1px 8px; margin: 0 0 0 4px; font-size: 12px; }
+td.y { font-size: 13px; }

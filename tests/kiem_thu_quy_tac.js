@@ -37,3 +37,18 @@ eq(Q('QUAN_TRI','', '1.1'),true,'qt');eq(Q('HOI_DONG','1.1, 3.2','3.2'),true,'hd
 eq(Q('HOI_DONG','Tất cả','4.3'),true,'hd all');eq(Q('NOP_MC','Tất cả','1.1'),false,'nop');
 eq(Object.keys(API).length,13,'so api');
 console.log('ok',ok,'fail',fail);
+// danh mục lựa chọn minh chứng: mọi ý có >=2 lựa chọn, có lựa chọn cho mọi đơn vị, gợi ý Thông tư khớp nguyên văn
+{
+  const dm = JSON.parse(fs.readFileSync(__dirname + '/../danh_muc_tt57.json', 'utf8'));
+  let thieu = 0, sai = 0;
+  dm.tieuChi.forEach(c => {
+    [['1', c.yeuCauMuc1], ['2', c.yeuCauMuc2]].forEach(([m, ds]) => ds.forEach((nd, k) => {
+      if (nd.startsWith('(Lưu ý')) return;
+      const lc = c.luaChonMinhChung.filter(x => x.yeuCau.includes(m + String.fromCharCode(97 + k)));
+      if (lc.length < 2 || !lc.some(x => x.dacThu.includes('CHUNG'))) thieu++;
+    }));
+    c.luaChonMinhChung.forEach(x => { if (x.nguon === 'Thông tư' && !c.minhChungGoiY.toLowerCase().includes(x.ten.toLowerCase())) sai++; });
+  });
+  eq(thieu, 0, 'mọi ý đủ lựa chọn'); eq(sai, 0, 'gợi ý Thông tư nguyên văn');
+  console.log('ok', ok, 'fail', fail, '(kể cả danh mục minh chứng)');
+}

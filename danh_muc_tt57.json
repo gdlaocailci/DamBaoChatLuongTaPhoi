@@ -49,6 +49,186 @@
     "Rà soát, điều chỉnh kế hoạch trên cơ sở kết quả thực hiện, dữ liệu HS, đội ngũ, điều kiện bảo đảm, an toàn trường học, kết quả giáo dục",
     "Việc điều chỉnh có tham khảo ý kiến đội ngũ, HS, cha mẹ HS và các bên liên quan",
     "Có minh chứng về chuyển biến trong thực hiện nhiệm vụ trọng tâm hoặc cải thiện điều kiện bảo đảm chất lượng"
+   ],
+   "luaChonMinhChung": [
+    {
+     "nguon": "Thông tư",
+     "ten": "Kế hoạch năm học, kế hoạch giáo dục hoặc kế hoạch phát triển của nhà trường",
+     "yeuCau": [
+      "1a",
+      "1b"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "VB"
+    },
+    {
+     "nguon": "Thông tư",
+     "ten": "Mục tiêu, nhiệm vụ trọng tâm và phân công thực hiện",
+     "yeuCau": [
+      "1b",
+      "1c"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "VB"
+    },
+    {
+     "nguon": "Thông tư",
+     "ten": "Báo cáo rà soát, đánh giá và điều chỉnh kế hoạch",
+     "yeuCau": [
+      "2a",
+      "2c"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "BC"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Nghị quyết hội đồng trường thông qua kế hoạch năm học/kế hoạch phát triển",
+     "yeuCau": [
+      "1a"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "VB"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Báo cáo phân tích bối cảnh, điều kiện địa phương (dân tộc, địa bàn, điểm trường) làm căn cứ xây dựng kế hoạch",
+     "yeuCau": [
+      "1a"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "DTTS",
+      "DT"
+     ],
+     "dang": "BC"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Kế hoạch phát triển chung của trường liên cấp, có chỉ tiêu tách riêng cấp TH và THCS",
+     "yeuCau": [
+      "1a",
+      "1b"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "LC"
+     ],
+     "dang": "VB"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Kế hoạch cụ thể hóa cho từng điểm trường (quy mô, lớp ghép nếu có, chỉ tiêu riêng)",
+     "yeuCau": [
+      "1a",
+      "1b"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "DT"
+     ],
+     "dang": "VB"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Kế hoạch tổ chức bán trú/nội trú lồng ghép trong kế hoạch năm học",
+     "yeuCau": [
+      "1a",
+      "1c"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "BT"
+     ],
+     "dang": "VB"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Biên bản hội nghị cán bộ, viên chức, người lao động góp ý, thông qua kế hoạch",
+     "yeuCau": [
+      "1c",
+      "2b"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "BB"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Phiếu hoặc biên bản lấy ý kiến cha mẹ học sinh, Ban đại diện cha mẹ học sinh về kế hoạch",
+     "yeuCau": [
+      "2b"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "BB"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Ý kiến học sinh qua Liên đội/Đoàn đội, hộp thư hoặc phiếu khảo sát phù hợp lứa tuổi",
+     "yeuCau": [
+      "2b"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "BB"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Báo cáo sơ kết học kỳ I có nội dung điều chỉnh chỉ tiêu, nhiệm vụ học kỳ II",
+     "yeuCau": [
+      "2a",
+      "2c"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "BC"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Bảng so sánh chỉ tiêu kế hoạch với kết quả thực hiện qua các năm học",
+     "yeuCau": [
+      "2a",
+      "2c"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "DL"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Văn bản điều chỉnh kế hoạch khi có thiên tai, dịch bệnh, sáp nhập hoặc thay đổi quy mô",
+     "yeuCau": [
+      "2a"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "TTAI"
+     ],
+     "dang": "VB"
+    }
    ]
   },
   {
@@ -71,6 +251,193 @@
     "Định kỳ rà soát cơ cấu tổ chức, phân công nhiệm vụ và hiệu quả phối hợp nội bộ",
     "Kịp thời điều chỉnh nội dung chồng chéo, bỏ sót hoặc chưa phù hợp",
     "Việc điều chỉnh góp phần nâng cao hiệu quả quản trị, thực hiện chương trình, hỗ trợ HS, an toàn trường học"
+   ],
+   "luaChonMinhChung": [
+    {
+     "nguon": "Thông tư",
+     "ten": "Sơ đồ tổ chức",
+     "yeuCau": [
+      "1a"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "VB"
+    },
+    {
+     "nguon": "Thông tư",
+     "ten": "Quyết định thành lập hoặc kiện toàn các tổ chức theo quy định",
+     "yeuCau": [
+      "1a"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "VB"
+    },
+    {
+     "nguon": "Thông tư",
+     "ten": "Quy chế làm việc hoặc bảng phân công nhiệm vụ",
+     "yeuCau": [
+      "1b",
+      "1c"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "VB"
+    },
+    {
+     "nguon": "Thông tư",
+     "ten": "Hồ sơ rà soát, điều chỉnh phân công khi có phát sinh",
+     "yeuCau": [
+      "2a",
+      "2b"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "VB"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Quyết định thành lập tổ chuyên môn, tổ văn phòng; quyết định bổ nhiệm tổ trưởng, tổ phó",
+     "yeuCau": [
+      "1a"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "VB"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Quyết định thành lập hội đồng trường, hội đồng thi đua khen thưởng và các hội đồng khác theo quy định",
+     "yeuCau": [
+      "1a"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "VB"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Quyết định cử giáo viên phụ trách điểm trường; quy định chế độ báo cáo giữa điểm chính và điểm lẻ",
+     "yeuCau": [
+      "1b",
+      "1c"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "DT"
+     ],
+     "dang": "VB"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Quyết định phân công giáo viên chủ nhiệm, giáo viên phụ trách học sinh bán trú",
+     "yeuCau": [
+      "1b"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "BT"
+     ],
+     "dang": "VB"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Bảng phân công kiêm nhiệm khi thiếu vị trí (văn thư, thủ quỹ, thiết bị, thư viện...)",
+     "yeuCau": [
+      "1b"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "NHO"
+     ],
+     "dang": "VB"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Cơ cấu tổ chức dùng chung của trường liên cấp (tổ chuyên môn liên cấp hoặc tách theo cấp)",
+     "yeuCau": [
+      "1a"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "LC"
+     ],
+     "dang": "VB"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Quy chế phối hợp giữa nhà trường với Công đoàn, Đoàn, Đội, Ban đại diện cha mẹ học sinh",
+     "yeuCau": [
+      "1c"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "VB"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Lịch giao ban, biên bản họp giao ban định kỳ của ban giám hiệu và các tổ",
+     "yeuCau": [
+      "1c",
+      "2a"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "BB"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Biên bản rà soát, đánh giá hiệu quả phân công cuối học kỳ/cuối năm",
+     "yeuCau": [
+      "2a",
+      "2b"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "BB"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Báo cáo kết quả sau điều chỉnh phân công (khắc phục chồng chéo, bỏ sót)",
+     "yeuCau": [
+      "2c"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "BC"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Thông báo kết luận cuộc họp điều chỉnh phân công và kết quả sau điều chỉnh (tiến độ, chất lượng công việc)",
+     "yeuCau": [
+      "2c"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "VB"
+    }
    ]
   },
   {
@@ -93,6 +460,200 @@
     "Rà soát, đối chiếu, tổng hợp, phân tích dữ liệu để đánh giá thực trạng, dự báo nhu cầu",
     "Dữ liệu được dùng để điều chỉnh kế hoạch, phân bổ nguồn lực, tổ chức lớp, bồi dưỡng đội ngũ, hỗ trợ HS, cải thiện điều kiện",
     "Dữ liệu được theo dõi, so sánh theo chu kỳ; làm căn cứ quyết định quản lý, tự đánh giá, cải tiến và công khai"
+   ],
+   "luaChonMinhChung": [
+    {
+     "nguon": "Thông tư",
+     "ten": "Hồ sơ, dữ liệu về học sinh, đội ngũ, lớp học, chương trình giáo dục, cơ sở vật chất, thiết bị, tài chính và kết quả giáo dục",
+     "yeuCau": [
+      "1a",
+      "1b"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "DL"
+    },
+    {
+     "nguon": "Thông tư",
+     "ten": "Minh chứng cập nhật, quản lý, sử dụng, phân quyền và bảo mật dữ liệu",
+     "yeuCau": [
+      "1b",
+      "1c"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "DL"
+    },
+    {
+     "nguon": "Thông tư",
+     "ten": "Báo cáo hoặc tài liệu sử dụng dữ liệu phục vụ công tác quản lý, điều hành",
+     "yeuCau": [
+      "2a",
+      "2b",
+      "2c"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "BC"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Sổ đăng bộ, học bạ, sổ theo dõi chất lượng giáo dục (bản giấy hoặc điện tử)",
+     "yeuCau": [
+      "1a",
+      "1b"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "DL"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Dữ liệu trên cơ sở dữ liệu ngành (danh sách học sinh, đội ngũ, CSVC) và biên bản đối chiếu",
+     "yeuCau": [
+      "1a",
+      "1b"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "DL"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Sổ đầu bài điện tử, điểm danh điện tử, chữ ký số (bảng tổng hợp từ phần mềm)",
+     "yeuCau": [
+      "1a",
+      "1b"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "SO"
+     ],
+     "dang": "DL"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Quyết định phân công người quản trị dữ liệu, bảng phân quyền tài khoản phần mềm",
+     "yeuCau": [
+      "1c"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "SO",
+      "CHUNG"
+     ],
+     "dang": "VB"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Quy định nội bộ về lưu trữ, bảo mật hồ sơ học sinh (tủ khóa, thư mục hạn chế)",
+     "yeuCau": [
+      "1c"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "VB"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Hồ sơ tổng hợp dữ liệu riêng từng điểm trường và biên bản đối chiếu với điểm chính",
+     "yeuCau": [
+      "1a",
+      "1b"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "DT"
+     ],
+     "dang": "DL"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Danh sách học sinh bán trú/nội trú, sổ theo dõi chế độ chính sách được cập nhật",
+     "yeuCau": [
+      "1a",
+      "1b"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "BT"
+     ],
+     "dang": "DL"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Bảng theo dõi dữ liệu học sinh theo dân tộc, chế độ hỗ trợ, học sinh có hoàn cảnh khó khăn",
+     "yeuCau": [
+      "1a"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "DTTS"
+     ],
+     "dang": "DL"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Báo cáo phân tích dữ liệu chuyên cần, kết quả giáo dục theo chu kỳ (học kỳ, năm học)",
+     "yeuCau": [
+      "2a",
+      "2c"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "BC"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Văn bản điều hành viện dẫn dữ liệu (ví dụ điều chỉnh lớp, bổ sung giáo viên, phân bổ kinh phí)",
+     "yeuCau": [
+      "2b"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "VB"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Biểu đồ, bảng so sánh số liệu qua 03 năm học liên tiếp",
+     "yeuCau": [
+      "2c"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "DL"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Biên bản phát hiện và xử lý sai lệch dữ liệu",
+     "yeuCau": [
+      "1b",
+      "2a"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "BB"
+    }
    ]
   },
   {
@@ -115,6 +676,181 @@
     "Kế hoạch cải tiến có nhiệm vụ, người phụ trách, thời hạn, nguồn lực, sản phẩm cụ thể; ưu tiên nội dung cần khắc phục",
     "Kết quả cải tiến được theo dõi, kiểm chứng bằng minh chứng/dữ liệu",
     "Kết quả cải tiến được dùng để điều chỉnh quản lý, dạy học, giáo dục, hỗ trợ HS, điều kiện bảo đảm trong chu kỳ tiếp theo"
+   ],
+   "luaChonMinhChung": [
+    {
+     "nguon": "Thông tư",
+     "ten": "Báo cáo tự đánh giá hoặc tự kiểm tra",
+     "yeuCau": [
+      "1a"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "BC"
+    },
+    {
+     "nguon": "Thông tư",
+     "ten": "Kế hoạch cải tiến chất lượng",
+     "yeuCau": [
+      "1b",
+      "2a"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "VB"
+    },
+    {
+     "nguon": "Thông tư",
+     "ten": "Hồ sơ theo dõi thực hiện cải tiến",
+     "yeuCau": [
+      "2b"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "DL"
+    },
+    {
+     "nguon": "Thông tư",
+     "ten": "Hồ sơ công khai, giải trình, tiếp nhận và xử lý phản hồi",
+     "yeuCau": [
+      "1c"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "VB"
+    },
+    {
+     "nguon": "Thông tư",
+     "ten": "Minh chứng kết quả cải tiến",
+     "yeuCau": [
+      "2b",
+      "2c"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "BC"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Quyết định thành lập hội đồng tự đánh giá, nhóm thư ký; kế hoạch tự đánh giá",
+     "yeuCau": [
+      "1a"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "VB"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Biên bản họp hội đồng tự đánh giá thông qua báo cáo",
+     "yeuCau": [
+      "1a"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "BB"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Hồ sơ kiểm tra nội bộ (kế hoạch, biên bản, báo cáo kết quả kiểm tra)",
+     "yeuCau": [
+      "1a"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "BB"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Kế hoạch cải tiến theo Mẫu 2 Phụ lục V, có rà soát 02 lần/năm",
+     "yeuCau": [
+      "1b",
+      "2a"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "VB"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Báo cáo tự đánh giá có nội dung riêng cho từng cấp học, kết luận theo mức thấp nhất",
+     "yeuCau": [
+      "1a"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "LC"
+     ],
+     "dang": "BC"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Biểu mẫu công khai trên cổng thông tin/bảng tin; ảnh chụp bảng tin tại điểm trường",
+     "yeuCau": [
+      "1c"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG",
+      "DT"
+     ],
+     "dang": "HA"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Sổ hoặc tệp theo dõi tiếp nhận, xử lý phản hồi, kiến nghị",
+     "yeuCau": [
+      "1c"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "BB"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Báo cáo sơ kết, tổng kết thực hiện kế hoạch cải tiến (đối chiếu sản phẩm, thời hạn)",
+     "yeuCau": [
+      "2b",
+      "2c"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "BC"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Kế hoạch năm học tiếp theo có trích các nhiệm vụ cải tiến chưa hoàn thành",
+     "yeuCau": [
+      "2c"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "VB"
+    }
    ]
   },
   {
@@ -136,6 +872,170 @@
     "CBQL sử dụng dữ liệu, kết quả tự đánh giá, kiểm tra nội bộ, phản hồi để điều chỉnh kế hoạch, phân công, cải tiến hoạt động",
     "Công tác quản trị, chỉ đạo, điều hành có chuyển biến tích cực",
     "Hạn chế, tồn tại được phát hiện và có biện pháp khắc phục, góp phần nâng cao hiệu quả"
+   ],
+   "luaChonMinhChung": [
+    {
+     "nguon": "Thông tư",
+     "ten": "Hồ sơ bổ nhiệm, phân công nhiệm vụ cán bộ quản lý cơ sở giáo dục",
+     "yeuCau": [
+      "1a"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "VB"
+    },
+    {
+     "nguon": "Thông tư",
+     "ten": "Hồ sơ tiêu chuẩn chức danh, đánh giá, bồi dưỡng",
+     "yeuCau": [
+      "1a"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "VB"
+    },
+    {
+     "nguon": "Thông tư",
+     "ten": "Kế hoạch chỉ đạo, điều hành",
+     "yeuCau": [
+      "1b"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "VB"
+    },
+    {
+     "nguon": "Thông tư",
+     "ten": "Hồ sơ kiểm tra nội bộ, tự đánh giá và cải tiến hoạt động quản lý",
+     "yeuCau": [
+      "2a",
+      "2c"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "BB"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Văn bằng, chứng chỉ của cán bộ quản lý (trình độ đào tạo, quản lý giáo dục, lý luận chính trị)",
+     "yeuCau": [
+      "1a"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "VB"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Phiếu đánh giá hiệu trưởng, phó hiệu trưởng theo chuẩn; kết quả đánh giá, xếp loại viên chức hằng năm",
+     "yeuCau": [
+      "1a",
+      "2b"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "VB"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Quyết định phân công nhiệm vụ trong ban giám hiệu (phụ trách cấp học, điểm trường, bán trú)",
+     "yeuCau": [
+      "1a",
+      "1b"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "LC",
+      "DT",
+      "BT"
+     ],
+     "dang": "VB"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Sổ ghi chép của cán bộ quản lý; sổ dự giờ, kiểm tra",
+     "yeuCau": [
+      "1b"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "BB"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Văn bản chỉ đạo trong năm (kế hoạch tháng, tuần; thông báo kết luận giao ban)",
+     "yeuCau": [
+      "1b"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "VB"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Văn bản chỉ đạo phòng, chống thiên tai, bảo đảm an toàn học sinh khi mưa lũ, sạt lở",
+     "yeuCau": [
+      "1b"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "TTAI"
+     ],
+     "dang": "VB"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Báo cáo đánh giá, rút kinh nghiệm công tác quản lý dựa trên số liệu",
+     "yeuCau": [
+      "2a",
+      "2b"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "BC"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Giấy khen, bằng khen, kết quả thi đua liên quan đến công tác quản lý (nếu có)",
+     "yeuCau": [
+      "2b"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "VB"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Kế hoạch khắc phục hạn chế sau kiểm tra của cấp trên hoặc kiểm tra nội bộ; báo cáo kết quả khắc phục",
+     "yeuCau": [
+      "2c"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "BC"
+    }
    ]
   },
   {
@@ -159,6 +1059,195 @@
     "Theo dõi, rà soát đội ngũ để điều chỉnh phân công, bồi dưỡng, hỗ trợ chuyên môn",
     "Duy trì hoặc nâng cao mức đáp ứng về số lượng, cơ cấu, trình độ đào tạo, chuẩn nghề nghiệp",
     "GV vận dụng kết quả bồi dưỡng, SHCM, đánh giá HS, sản phẩm học tập, phản hồi để điều chỉnh phương pháp, hỗ trợ HS"
+   ],
+   "luaChonMinhChung": [
+    {
+     "nguon": "Thông tư",
+     "ten": "Danh sách giáo viên",
+     "yeuCau": [
+      "1a"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "DL"
+    },
+    {
+     "nguon": "Thông tư",
+     "ten": "Hồ sơ trình độ đào tạo, chuẩn nghề nghiệp hoặc tiêu chuẩn chức danh",
+     "yeuCau": [
+      "1b"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "VB"
+    },
+    {
+     "nguon": "Thông tư",
+     "ten": "Bảng phân công chuyên môn",
+     "yeuCau": [
+      "1c"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "VB"
+    },
+    {
+     "nguon": "Thông tư",
+     "ten": "Hồ sơ sinh hoạt chuyên môn, bồi dưỡng",
+     "yeuCau": [
+      "1d",
+      "2c"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "BB"
+    },
+    {
+     "nguon": "Thông tư",
+     "ten": "Hồ sơ đánh giá, cải tiến hoạt động dạy học và hỗ trợ học sinh",
+     "yeuCau": [
+      "2a",
+      "2c"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "BB"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Bảng đối chiếu số giáo viên hiện có với định mức theo môn học/hoạt động giáo dục",
+     "yeuCau": [
+      "1a",
+      "2b"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "DL"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Hồ sơ hợp đồng giáo viên, giáo viên dạy liên trường hoặc điều động khi thiếu môn học",
+     "yeuCau": [
+      "1a"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "NHO",
+      "DTTS"
+     ],
+     "dang": "VB"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Bảng phân công giáo viên dạy các môn chung cho cả cấp TH và THCS (nếu có)",
+     "yeuCau": [
+      "1c"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "LC"
+     ],
+     "dang": "VB"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Phân công giáo viên dạy lớp ghép, điểm trường; giáo viên biết tiếng dân tộc",
+     "yeuCau": [
+      "1c"
+     ],
+     "cap": "TH",
+     "dacThu": [
+      "DT",
+      "DTTS"
+     ],
+     "dang": "VB"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Kết quả đánh giá giáo viên theo chuẩn nghề nghiệp hằng năm (bảng tổng hợp)",
+     "yeuCau": [
+      "1b",
+      "2b"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "DL"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Kế hoạch bồi dưỡng thường xuyên, chứng nhận hoàn thành bồi dưỡng",
+     "yeuCau": [
+      "1d"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "VB"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Hồ sơ giáo viên tham gia lớp nâng chuẩn trình độ đào tạo, chứng chỉ bồi dưỡng tiếng dân tộc",
+     "yeuCau": [
+      "2b"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "DTTS"
+     ],
+     "dang": "VB"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Kế hoạch bài dạy đã duyệt; tổng hợp tỷ lệ kế hoạch bài dạy được duyệt từ phần mềm",
+     "yeuCau": [
+      "1d"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "SO",
+      "CHUNG"
+     ],
+     "dang": "DL"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Biên bản sinh hoạt chuyên môn theo nghiên cứu bài học, cụm trường",
+     "yeuCau": [
+      "2c"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "BB"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Báo cáo rà soát đội ngũ, đề xuất bổ sung giáo viên gửi cấp có thẩm quyền",
+     "yeuCau": [
+      "2a"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "BC"
+    }
    ]
   },
   {
@@ -180,6 +1269,156 @@
    "yeuCauMuc2": [
     "Theo dõi, rà soát chất lượng hoạt động hỗ trợ; phát hiện khó khăn, rủi ro để có biện pháp điều chỉnh",
     "Hoạt động hỗ trợ được cải thiện, phục vụ tốt hơn dạy học, giáo dục, chăm sóc sức khỏe, an toàn, hỗ trợ HS"
+   ],
+   "luaChonMinhChung": [
+    {
+     "nguon": "Thông tư",
+     "ten": "Danh sách nhân sự hỗ trợ",
+     "yeuCau": [
+      "1a"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "DL"
+    },
+    {
+     "nguon": "Thông tư",
+     "ten": "Phân công nhiệm vụ",
+     "yeuCau": [
+      "1c"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "VB"
+    },
+    {
+     "nguon": "Thông tư",
+     "ten": "Hồ sơ thực hiện nhiệm vụ về y tế, thư viện, thiết bị, công nghệ thông tin, hành chính, tài chính, bảo vệ, tư vấn và hỗ trợ học sinh",
+     "yeuCau": [
+      "1b"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "BB"
+    },
+    {
+     "nguon": "Thông tư",
+     "ten": "Hồ sơ rà soát, điều chỉnh hoạt động hỗ trợ khi có sự thay đổi",
+     "yeuCau": [
+      "2a"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "BB"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Quyết định phân công kiêm nhiệm hoặc hợp đồng nhân viên khi chưa đủ vị trí việc làm",
+     "yeuCau": [
+      "1a"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "NHO"
+     ],
+     "dang": "VB"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Văn bản phối hợp với trạm y tế xã/phường về chăm sóc sức khỏe học sinh",
+     "yeuCau": [
+      "1a",
+      "1b"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "NHO",
+      "CHUNG"
+     ],
+     "dang": "VB"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Hồ sơ nhân viên nấu ăn, bảo mẫu, quản lý học sinh bán trú (hợp đồng, phân ca, giấy khám sức khỏe)",
+     "yeuCau": [
+      "1a",
+      "1c"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "BT"
+     ],
+     "dang": "VB"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Sổ y tế, sổ thư viện, sổ thiết bị, sổ văn thư, sổ quỹ (các sổ nghiệp vụ của từng vị trí)",
+     "yeuCau": [
+      "1b"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "BB"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Bản mô tả nhiệm vụ từng vị trí hỗ trợ (theo đề án vị trí việc làm)",
+     "yeuCau": [
+      "1c"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "VB"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Phiếu khảo sát giáo viên, học sinh về chất lượng phục vụ (thư viện, thiết bị, y tế)",
+     "yeuCau": [
+      "2a"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "BB"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Báo cáo kết quả cải thiện hoạt động hỗ trợ (ví dụ tăng lượt mượn sách, giảm thời gian chuẩn bị thiết bị)",
+     "yeuCau": [
+      "2b"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "BC"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Biên bản sơ kết, tổng kết hoạt động y tế, thư viện, thiết bị có so sánh với năm trước",
+     "yeuCau": [
+      "2a",
+      "2b"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "BB"
+    }
    ]
   },
   {
@@ -202,6 +1441,196 @@
     "Sử dụng kết quả theo dõi tiến độ, dữ liệu chuyên cần, kết quả đánh giá, SHCM, phản hồi để điều chỉnh kế hoạch giáo dục",
     "Việc thực hiện chương trình được điều chỉnh kịp thời, linh hoạt, phù hợp bối cảnh địa phương, nhu cầu HS",
     "Có minh chứng về kết quả cải tiến trong thực hiện chương trình, học tập, rèn luyện hoặc phát triển của HS"
+   ],
+   "luaChonMinhChung": [
+    {
+     "nguon": "Thông tư",
+     "ten": "Kế hoạch giáo dục nhà trường",
+     "yeuCau": [
+      "1a"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "VB"
+    },
+    {
+     "nguon": "Thông tư",
+     "ten": "Kế hoạch dạy học môn học/hoạt động giáo dục",
+     "yeuCau": [
+      "1a",
+      "1b"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "VB"
+    },
+    {
+     "nguon": "Thông tư",
+     "ten": "Thời khóa biểu, sổ đầu bài hoặc hồ sơ chuyên môn",
+     "yeuCau": [
+      "1b",
+      "1c"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "DL"
+    },
+    {
+     "nguon": "Thông tư",
+     "ten": "Hồ sơ kiểm tra, đánh giá",
+     "yeuCau": [
+      "1b"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "DL"
+    },
+    {
+     "nguon": "Thông tư",
+     "ten": "Minh chứng theo dõi, điều chỉnh tiến độ thực hiện chương trình",
+     "yeuCau": [
+      "1c",
+      "2a",
+      "2b"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "BB"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Kế hoạch giáo dục nhà trường riêng từng cấp học, được phê duyệt",
+     "yeuCau": [
+      "1a"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "LC"
+     ],
+     "dang": "VB"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Kế hoạch tổ chức dạy học 2 buổi/ngày; kế hoạch dạy học lớp ghép (nếu có)",
+     "yeuCau": [
+      "1a"
+     ],
+     "cap": "TH",
+     "dacThu": [
+      "DT",
+      "CHUNG"
+     ],
+     "dang": "VB"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Kế hoạch tăng cường tiếng Việt cho học sinh dân tộc thiểu số",
+     "yeuCau": [
+      "1a",
+      "2b"
+     ],
+     "cap": "TH",
+     "dacThu": [
+      "DTTS"
+     ],
+     "dang": "VB"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Kế hoạch dạy nội dung giáo dục địa phương",
+     "yeuCau": [
+      "1a",
+      "2b"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "VB"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Kế hoạch hoạt động hướng nghiệp, giáo dục STEM theo khối lớp",
+     "yeuCau": [
+      "1b"
+     ],
+     "cap": "THCS",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "VB"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Phân phối chương trình, sổ đầu bài điện tử; tổng hợp tiến độ tiết dạy theo tuần từ phần mềm",
+     "yeuCau": [
+      "1c"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "SO"
+     ],
+     "dang": "DL"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Kế hoạch và sổ theo dõi dạy bù, học bù sau thiên tai, nghỉ học đột xuất",
+     "yeuCau": [
+      "1c",
+      "2b"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "TTAI"
+     ],
+     "dang": "BB"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Biên bản tổ chuyên môn điều chỉnh kế hoạch dạy học theo kết quả đánh giá giữa kỳ",
+     "yeuCau": [
+      "2a"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "BB"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Báo cáo hoàn thành chương trình lớp học, cấp học; hồ sơ xét hoàn thành chương trình TH/công nhận tốt nghiệp THCS",
+     "yeuCau": [
+      "2c"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "BC"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Bảng so sánh tỷ lệ chuyên cần, kết quả giáo dục trước và sau điều chỉnh kế hoạch",
+     "yeuCau": [
+      "2c"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "DL"
+    }
    ]
   },
   {
@@ -224,6 +1653,219 @@
     "Sử dụng kết quả đánh giá, sản phẩm học tập, kết quả SHCM, phản hồi, sự tiến bộ của HS để điều chỉnh phương pháp, biện pháp hỗ trợ",
     "GV thực hiện phương pháp dạy học phát triển phẩm chất, năng lực; hỗ trợ theo nhu cầu, tôn trọng khác biệt",
     "Giải pháp đổi mới được theo dõi, đánh giá, rút kinh nghiệm, chia sẻ; có minh chứng tác động tích cực đến HS"
+   ],
+   "luaChonMinhChung": [
+    {
+     "nguon": "Thông tư",
+     "ten": "Kế hoạch bài dạy",
+     "yeuCau": [
+      "1b"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "VB"
+    },
+    {
+     "nguon": "Thông tư",
+     "ten": "Hồ sơ chuyên môn",
+     "yeuCau": [
+      "1a",
+      "1c"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "BB"
+    },
+    {
+     "nguon": "Thông tư",
+     "ten": "Hồ sơ đánh giá học sinh",
+     "yeuCau": [
+      "1b"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "DL"
+    },
+    {
+     "nguon": "Thông tư",
+     "ten": "Biên bản sinh hoạt chuyên môn, dự giờ",
+     "yeuCau": [
+      "1c",
+      "2c"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "BB"
+    },
+    {
+     "nguon": "Thông tư",
+     "ten": "Sản phẩm học tập",
+     "yeuCau": [
+      "2a",
+      "2c"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "SP"
+    },
+    {
+     "nguon": "Thông tư",
+     "ten": "Minh chứng điều chỉnh phương pháp dạy học, giáo dục và hỗ trợ học sinh",
+     "yeuCau": [
+      "2a",
+      "2b"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "BB"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Sổ theo dõi chất lượng giáo dục; nhận xét thường xuyên, định kỳ",
+     "yeuCau": [
+      "1b"
+     ],
+     "cap": "TH",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "DL"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Sổ theo dõi và đánh giá học sinh; đề kiểm tra kèm ma trận, bản đặc tả",
+     "yeuCau": [
+      "1b"
+     ],
+     "cap": "THCS",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "DL"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Phiếu dự giờ, sổ dự giờ của giáo viên và cán bộ quản lý",
+     "yeuCau": [
+      "1c"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "BB"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Video tiết dạy minh họa, tiết dạy chuyên đề",
+     "yeuCau": [
+      "2b",
+      "2c"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "HA"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Kế hoạch giáo dục cá nhân của học sinh khuyết tật; nhận xét sự tiến bộ",
+     "yeuCau": [
+      "2b"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "HN"
+     ],
+     "dang": "VB"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Tài liệu, phiếu học tập song ngữ hoặc hỗ trợ học sinh DTTS chưa thạo tiếng Việt",
+     "yeuCau": [
+      "2b"
+     ],
+     "cap": "TH",
+     "dacThu": [
+      "DTTS"
+     ],
+     "dang": "SP"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Bài viết sáng kiến, giải pháp đổi mới; biên bản công nhận cấp trường",
+     "yeuCau": [
+      "2c"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "VB"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Bảng so sánh kết quả học sinh trước và sau áp dụng giải pháp",
+     "yeuCau": [
+      "2c"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "DL"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Hồ sơ sinh hoạt chuyên môn liên trường, cụm trường hoặc trực tuyến (khi trường nhỏ, ít giáo viên cùng môn)",
+     "yeuCau": [
+      "1c"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "NHO",
+      "DT"
+     ],
+     "dang": "BB"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Kế hoạch tổ chuyên môn về đổi mới phương pháp, kiểm tra đánh giá theo năm học",
+     "yeuCau": [
+      "1a"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "VB"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Biên bản chuyên đề tổ chuyên môn về dạy học phân hóa theo đối tượng học sinh",
+     "yeuCau": [
+      "1a",
+      "2b"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "BB"
+    }
    ]
   },
   {
@@ -245,6 +1887,204 @@
     "Theo dõi mức độ tham gia, kết quả, sản phẩm, phản hồi để điều chỉnh nội dung, hình thức hoạt động",
     "Hoạt động được cải thiện theo hướng trải nghiệm, sáng tạo, tích hợp, gắn khoa học, công nghệ, thực tiễn; kết nối gia đình, cộng đồng",
     "Có minh chứng về kết quả hoặc tác động tích cực đến phát triển toàn diện của HS"
+   ],
+   "luaChonMinhChung": [
+    {
+     "nguon": "Thông tư",
+     "ten": "Kế hoạch hoạt động giáo dục",
+     "yeuCau": [
+      "1a"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "VB"
+    },
+    {
+     "nguon": "Thông tư",
+     "ten": "Hoạt động trải nghiệm, hướng nghiệp",
+     "yeuCau": [
+      "1b"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "VB"
+    },
+    {
+     "nguon": "Thông tư",
+     "ten": "Hoạt động thể thao, văn nghệ, kỹ năng sống",
+     "yeuCau": [
+      "1b"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "HA"
+    },
+    {
+     "nguon": "Thông tư",
+     "ten": "Hoạt động, dự án giáo dục STEM hoặc STEAM",
+     "yeuCau": [
+      "2b"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "SP"
+    },
+    {
+     "nguon": "Thông tư",
+     "ten": "Sản phẩm học sinh",
+     "yeuCau": [
+      "2a",
+      "2c"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "SP"
+    },
+    {
+     "nguon": "Thông tư",
+     "ten": "Minh chứng phối hợp với gia đình, cộng đồng",
+     "yeuCau": [
+      "2b"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "VB"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Kế hoạch, ảnh hoạt động của Liên đội/Đoàn trường theo chủ điểm",
+     "yeuCau": [
+      "1b"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "HA"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Hoạt động giữ gìn văn hóa dân tộc (trang phục, dân ca, nhạc cụ, trò chơi dân gian)",
+     "yeuCau": [
+      "1b",
+      "2b"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "DTTS"
+     ],
+     "dang": "HA"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Hoạt động ngoài giờ, câu lạc bộ, đọc sách buổi tối cho học sinh bán trú/nội trú",
+     "yeuCau": [
+      "1b"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "BT"
+     ],
+     "dang": "HA"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Hồ sơ hoạt động hướng nghiệp, tư vấn phân luồng học sinh lớp 9",
+     "yeuCau": [
+      "1b"
+     ],
+     "cap": "THCS",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "VB"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Hồ sơ hoạt động trải nghiệm gắn sản xuất địa phương (vườn trường, nghề truyền thống)",
+     "yeuCau": [
+      "2b"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "DTTS",
+      "CHUNG"
+     ],
+     "dang": "HA"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Kỹ năng phòng tránh đuối nước, thiên tai, sạt lở (kế hoạch, ảnh diễn tập)",
+     "yeuCau": [
+      "1b"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "TTAI"
+     ],
+     "dang": "HA"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Danh sách, tỷ lệ học sinh tham gia hoạt động; phiếu phản hồi của học sinh",
+     "yeuCau": [
+      "2a"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "DL"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Kết quả giao lưu, hội thi, sân chơi các cấp (nếu có)",
+     "yeuCau": [
+      "2c"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "VB"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Hoạt động chung giữa học sinh hai cấp học (đôi bạn, câu lạc bộ liên cấp)",
+     "yeuCau": [
+      "1b",
+      "2b"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "LC"
+     ],
+     "dang": "HA"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Kế hoạch hoạt động trải nghiệm, ngoại khóa theo chủ điểm tháng, có phân công và nguồn lực",
+     "yeuCau": [
+      "1a"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "VB"
+    }
    ]
   },
   {
@@ -267,6 +2107,213 @@
     "Sử dụng dữ liệu chuyên cần, học tập, sức khỏe, an toàn, tư vấn, phản ánh, sự cố để phát hiện sớm HS có nguy cơ/cần hỗ trợ",
     "Biện pháp hỗ trợ được theo dõi, đánh giá, điều chỉnh theo nhu cầu HS/nhóm HS; có phối hợp khi cần",
     "Kết quả hỗ trợ được dùng để xây dựng môi trường hòa nhập, an toàn, bảo vệ HS, phòng ngừa rủi ro"
+   ],
+   "luaChonMinhChung": [
+    {
+     "nguon": "Thông tư",
+     "ten": "Hồ sơ học sinh",
+     "yeuCau": [
+      "1a"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "DL"
+    },
+    {
+     "nguon": "Thông tư",
+     "ten": "Dữ liệu chuyên cần, học tập, rèn luyện, sức khỏe và an toàn",
+     "yeuCau": [
+      "1a",
+      "2a"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "DL"
+    },
+    {
+     "nguon": "Thông tư",
+     "ten": "Danh sách học sinh cần hỗ trợ",
+     "yeuCau": [
+      "1b",
+      "2a"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "DL"
+    },
+    {
+     "nguon": "Thông tư",
+     "ten": "Kế hoạch và hồ sơ hỗ trợ cá nhân hoặc nhóm",
+     "yeuCau": [
+      "1b",
+      "2b"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "VB"
+    },
+    {
+     "nguon": "Thông tư",
+     "ten": "Hồ sơ tư vấn học đường, hỗ trợ tâm lý",
+     "yeuCau": [
+      "1b",
+      "1c"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "BB"
+    },
+    {
+     "nguon": "Thông tư",
+     "ten": "Minh chứng phối hợp với cha mẹ học sinh và các tổ chức liên quan khi cần thiết",
+     "yeuCau": [
+      "1b",
+      "2b"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "BB"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Hồ sơ tuyển sinh lớp 1, lớp 6; hồ sơ chuyển đi, chuyển đến",
+     "yeuCau": [
+      "1a"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "VB"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Kế hoạch vận động học sinh ra lớp, chống bỏ học; danh sách học sinh nghỉ học dài ngày và biện pháp",
+     "yeuCau": [
+      "1a",
+      "2a"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "DTTS",
+      "CHUNG"
+     ],
+     "dang": "VB"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Hồ sơ học sinh khuyết tật (giấy xác nhận, kế hoạch giáo dục cá nhân, đánh giá tiến bộ)",
+     "yeuCau": [
+      "1b",
+      "2b"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "HN"
+     ],
+     "dang": "VB"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Sổ theo dõi học sinh bán trú: sĩ số buổi tối, ốm đau, về nhà cuối tuần",
+     "yeuCau": [
+      "1a",
+      "2a"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "BT"
+     ],
+     "dang": "BB"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Hồ sơ chi trả chế độ chính sách cho học sinh (bán trú, hỗ trợ học tập, miễn giảm)",
+     "yeuCau": [
+      "1b"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "BT",
+      "DTTS"
+     ],
+     "dang": "DL"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Quy định bảo mật thông tin học sinh; danh sách người được tiếp cận hồ sơ hạn chế",
+     "yeuCau": [
+      "1c"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "VB"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Biên bản phối hợp với công an xã, trạm y tế, chính quyền thôn bản khi hỗ trợ học sinh",
+     "yeuCau": [
+      "1b",
+      "2b"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "BB"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Báo cáo phân tích nguyên nhân nghỉ học, bỏ học và kết quả can thiệp",
+     "yeuCau": [
+      "2a",
+      "2c"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "BC"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Hồ sơ hỗ trợ học sinh chuyển cấp từ TH lên THCS trong cùng trường",
+     "yeuCau": [
+      "2b"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "LC"
+     ],
+     "dang": "BB"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Kế hoạch xây dựng môi trường giáo dục hòa nhập, phòng ngừa bạo lực học đường điều chỉnh theo kết quả hỗ trợ",
+     "yeuCau": [
+      "2c"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG",
+      "HN"
+     ],
+     "dang": "VB"
+    }
    ]
   },
   {
@@ -289,6 +2336,174 @@
     "Phân tích kết quả học tập, rèn luyện, chuyên cần, tiến bộ, sản phẩm, phản hồi để điều chỉnh kế hoạch, phương pháp, đánh giá, hỗ trợ",
     "Kết quả theo dõi cho thấy sự tiến bộ của HS, cải thiện kết quả hoặc hiệu quả hỗ trợ HS cần hỗ trợ",
     "(Lưu ý của Thông tư) Chú trọng sự tiến bộ, không yêu cầu cao hơn mức trung bình của địa phương"
+   ],
+   "luaChonMinhChung": [
+    {
+     "nguon": "Thông tư",
+     "ten": "Hồ sơ đánh giá học sinh",
+     "yeuCau": [
+      "1a"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "DL"
+    },
+    {
+     "nguon": "Thông tư",
+     "ten": "Bảng tổng hợp kết quả học tập, rèn luyện theo lớp, khối, môn học/hoạt động giáo dục",
+     "yeuCau": [
+      "1b"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "DL"
+    },
+    {
+     "nguon": "Thông tư",
+     "ten": "Hồ sơ chuyên cần",
+     "yeuCau": [
+      "1b",
+      "2a"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "DL"
+    },
+    {
+     "nguon": "Thông tư",
+     "ten": "Danh sách học sinh chưa đạt hoặc cần hỗ trợ",
+     "yeuCau": [
+      "1c",
+      "2a"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "DL"
+    },
+    {
+     "nguon": "Thông tư",
+     "ten": "Hồ sơ điều chỉnh dạy học và hỗ trợ sau đánh giá",
+     "yeuCau": [
+      "1c",
+      "2a"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "BB"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Học bạ, bảng tổng hợp kết quả đánh giá giáo dục cuối học kỳ, cuối năm",
+     "yeuCau": [
+      "1a",
+      "1b"
+     ],
+     "cap": "TH",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "DL"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Sổ theo dõi và đánh giá học sinh, sổ gọi tên ghi điểm hoặc sổ điểm điện tử; học bạ",
+     "yeuCau": [
+      "1a",
+      "1b"
+     ],
+     "cap": "THCS",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "DL"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Biên bản họp cha mẹ học sinh thông báo kết quả học tập; phiếu liên lạc",
+     "yeuCau": [
+      "1c"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "BB"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Kế hoạch phụ đạo học sinh chưa hoàn thành/chưa đạt; danh sách và kết quả sau phụ đạo",
+     "yeuCau": [
+      "2a",
+      "2b"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "VB"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Bảng so sánh kết quả 03 năm học liên tiếp theo khối, môn, nhóm học sinh (nữ, DTTS, khuyết tật)",
+     "yeuCau": [
+      "2a",
+      "2b"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG",
+      "DTTS",
+      "HN"
+     ],
+     "dang": "DL"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Kết quả rèn luyện kỹ năng đọc, viết tiếng Việt của học sinh DTTS lớp 1, lớp 2 theo giai đoạn",
+     "yeuCau": [
+      "2b"
+     ],
+     "cap": "TH",
+     "dacThu": [
+      "DTTS"
+     ],
+     "dang": "DL"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Tỷ lệ học sinh hoàn thành chương trình tiểu học; tỷ lệ tốt nghiệp THCS (khi áp dụng)",
+     "yeuCau": [
+      "1b",
+      "2b"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "DL"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Bảng đối chiếu với mức trung bình của địa phương (chỉ để tham khảo, Thông tư chú trọng sự tiến bộ)",
+     "yeuCau": [
+      "2c"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "DL"
+    }
    ]
   },
   {
@@ -311,6 +2526,209 @@
     "Sử dụng dữ liệu tình trạng CSVC, thiết bị, học liệu, thư viện, CNTT, nhu cầu dạy học để lập kế hoạch sửa chữa, bổ sung, khai thác",
     "Từng bước phát triển, sử dụng học liệu số, thiết bị công nghệ, công cụ số phù hợp (không bắt buộc phòng học thông minh)",
     "Cải thiện điều kiện góp phần tạo môi trường học tập an toàn, thân thiện, linh hoạt, hòa nhập"
+   ],
+   "luaChonMinhChung": [
+    {
+     "nguon": "Thông tư",
+     "ten": "Hồ sơ phòng học, phòng chức năng",
+     "yeuCau": [
+      "1a",
+      "1b"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "DL"
+    },
+    {
+     "nguon": "Thông tư",
+     "ten": "Danh mục cơ sở vật chất, thiết bị dạy học, học liệu, thư viện",
+     "yeuCau": [
+      "1a",
+      "1b"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "DL"
+    },
+    {
+     "nguon": "Thông tư",
+     "ten": "Hồ sơ hạ tầng công nghệ thông tin, kết nối mạng",
+     "yeuCau": [
+      "1a"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "DL"
+    },
+    {
+     "nguon": "Thông tư",
+     "ten": "Hồ sơ kiểm kê, bảo trì, sửa chữa, bổ sung",
+     "yeuCau": [
+      "1c",
+      "2a"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "BB"
+    },
+    {
+     "nguon": "Thông tư",
+     "ten": "Minh chứng khai thác thiết bị, học liệu và học liệu số",
+     "yeuCau": [
+      "1c",
+      "2b"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "BB"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Sơ đồ khuôn viên, bảng thống kê phòng học theo từng điểm trường",
+     "yeuCau": [
+      "1a"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "DT"
+     ],
+     "dang": "DL"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Hồ sơ phòng ở, nhà ăn, bếp ăn, nhà tắm, công trình vệ sinh khu bán trú/nội trú",
+     "yeuCau": [
+      "1a",
+      "2c"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "BT"
+     ],
+     "dang": "DL"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Bảng thống kê phòng học bộ môn, phòng thí nghiệm, thực hành",
+     "yeuCau": [
+      "1a",
+      "1b"
+     ],
+     "cap": "THCS",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "DL"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Danh mục thiết bị dạy học tối thiểu theo khối lớp; đối chiếu số hiện có/thiếu",
+     "yeuCau": [
+      "1a",
+      "1b"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "DL"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Phân chia, sử dụng chung phòng chức năng, thư viện giữa hai cấp học",
+     "yeuCau": [
+      "1b",
+      "1c"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "LC"
+     ],
+     "dang": "VB"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Sổ theo dõi mượn, trả thiết bị; sổ mượn sách thư viện",
+     "yeuCau": [
+      "1c"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "BB"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Biên bản kiểm kê tài sản cuối năm; biên bản thanh lý",
+     "yeuCau": [
+      "1c"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "BB"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Kế hoạch sửa chữa, mua sắm, bổ sung căn cứ dữ liệu tình trạng CSVC",
+     "yeuCau": [
+      "2a"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "VB"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Kho học liệu số, bài giảng điện tử dùng chung; thống kê lượt khai thác",
+     "yeuCau": [
+      "2b"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "DL"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Hồ sơ gia cố, khắc phục hư hỏng sau mưa lũ; đánh giá an toàn công trình",
+     "yeuCau": [
+      "1c",
+      "2c"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "TTAI"
+     ],
+     "dang": "BB"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Ảnh trước và sau cải tạo, tu sửa không gian học tập",
+     "yeuCau": [
+      "2c"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "HA"
+    }
    ]
   },
   {
@@ -334,6 +2752,238 @@
     "Phân tích dữ liệu sức khỏe, an toàn, sự cố, phản ánh, khảo sát/phản hồi để nhận diện nguy cơ, cải thiện môi trường, giảm rủi ro (khảo sát phù hợp lứa tuổi, khách quan, bảo mật)",
     "Xây dựng nền nếp an toàn, chăm sóc sức khỏe, phòng ngừa bạo lực, rủi ro môi trường số, hỗ trợ sức khỏe tinh thần; HS được lắng nghe, tham gia",
     "Theo dõi kết quả sau khắc phục; dùng dữ liệu, phản hồi để điều chỉnh biện pháp và phòng ngừa tái diễn"
+   ],
+   "luaChonMinhChung": [
+    {
+     "nguon": "Thông tư",
+     "ten": "Hồ sơ vệ sinh, an toàn trường học",
+     "yeuCau": [
+      "1a",
+      "1c"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "BB"
+    },
+    {
+     "nguon": "Thông tư",
+     "ten": "Hồ sơ y tế học đường",
+     "yeuCau": [
+      "1b"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "BB"
+    },
+    {
+     "nguon": "Thông tư",
+     "ten": "Bảng kiểm an toàn, phòng cháy chữa cháy, an toàn thực phẩm nếu có",
+     "yeuCau": [
+      "1a",
+      "1c"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "BB"
+    },
+    {
+     "nguon": "Thông tư",
+     "ten": "Kênh tiếp nhận phản ánh",
+     "yeuCau": [
+      "1c"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "VB"
+    },
+    {
+     "nguon": "Thông tư",
+     "ten": "Hồ sơ xử lý sự cố, bạo lực, bắt nạt, an toàn số",
+     "yeuCau": [
+      "1c",
+      "2c"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "BB"
+    },
+    {
+     "nguon": "Thông tư",
+     "ten": "Hồ sơ hỗ trợ tâm lý, bảo mật thông tin học sinh",
+     "yeuCau": [
+      "1b",
+      "1d"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "BB"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Kế hoạch xây dựng trường học an toàn, phòng chống tai nạn thương tích",
+     "yeuCau": [
+      "1b"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "VB"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Hồ sơ nguồn nước sạch, công trình vệ sinh, kết quả kiểm tra chất lượng nước (nếu có)",
+     "yeuCau": [
+      "1a"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG",
+      "BT"
+     ],
+     "dang": "BB"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Sổ kiểm thực ba bước, lưu mẫu thức ăn, hợp đồng cung cấp thực phẩm có nguồn gốc",
+     "yeuCau": [
+      "1a",
+      "1c"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "BT"
+     ],
+     "dang": "BB"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Phương án chữa cháy, biên bản kiểm tra PCCC, diễn tập",
+     "yeuCau": [
+      "1a",
+      "1c"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "BB"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Phương án phòng chống thiên tai, sạt lở, lũ quét; danh sách học sinh qua suối, đường nguy hiểm",
+     "yeuCau": [
+      "1b",
+      "1c"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "TTAI"
+     ],
+     "dang": "VB"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Quy định về an toàn mạng, sử dụng thiết bị số; hồ sơ tuyên truyền phòng chống bắt nạt trực tuyến",
+     "yeuCau": [
+      "1a",
+      "1b"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "VB"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Nội quy khu bán trú, lịch trực đêm, sổ giao ca quản lý học sinh",
+     "yeuCau": [
+      "1b",
+      "1c"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "BT"
+     ],
+     "dang": "BB"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Hộp thư tâm sự, số điện thoại/nhóm tiếp nhận phản ánh; sổ ghi nhận",
+     "yeuCau": [
+      "1c",
+      "1d"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "BB"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Phiếu khảo sát học sinh (ẩn danh, phù hợp lứa tuổi) về cảm nhận an toàn; báo cáo phân tích",
+     "yeuCau": [
+      "2a",
+      "2b"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "BC"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Báo cáo thống kê sự cố theo năm học và biện pháp phòng ngừa tái diễn",
+     "yeuCau": [
+      "2a",
+      "2c"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "BC"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Bảng kiểm an toàn riêng tại từng điểm trường lẻ",
+     "yeuCau": [
+      "1a",
+      "1c"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "DT"
+     ],
+     "dang": "BB"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Hồ sơ hoạt động giáo dục sức khỏe tinh thần, chương trình học sinh được lắng nghe (diễn đàn, hòm thư)",
+     "yeuCau": [
+      "2b"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "BB"
+    }
    ]
   },
   {
@@ -356,7 +3006,207 @@
     "Sử dụng phản hồi cha mẹ HS, dữ liệu chuyên cần, kết quả, sức khỏe, an toàn, hồ sơ hỗ trợ để điều chỉnh hoạt động phối hợp",
     "Cha mẹ HS tham gia phù hợp vào giáo dục, bảo vệ an toàn, hướng nghiệp, hỗ trợ HS; nhà trường đánh giá hiệu quả phối hợp",
     "Nguồn lực huy động được quản lý, sử dụng minh bạch, hợp pháp, có tác động tích cực đến HS"
+   ],
+   "luaChonMinhChung": [
+    {
+     "nguon": "Thông tư",
+     "ten": "Sổ liên lạc hoặc kênh thông tin điện tử",
+     "yeuCau": [
+      "1a"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "DL"
+    },
+    {
+     "nguon": "Thông tư",
+     "ten": "Hồ sơ trao đổi hai chiều với cha mẹ học sinh",
+     "yeuCau": [
+      "1a",
+      "1b"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "BB"
+    },
+    {
+     "nguon": "Thông tư",
+     "ten": "Biên bản họp cha mẹ học sinh",
+     "yeuCau": [
+      "1a",
+      "2b"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "BB"
+    },
+    {
+     "nguon": "Thông tư",
+     "ten": "Hồ sơ phối hợp với chính quyền, y tế, công an, tổ chức xã hội, cơ sở giáo dục nghề nghiệp, doanh nghiệp khi phù hợp",
+     "yeuCau": [
+      "1c"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "VB"
+    },
+    {
+     "nguon": "Thông tư",
+     "ten": "Hồ sơ huy động, quản lý và sử dụng nguồn lực theo quy định",
+     "yeuCau": [
+      "1c",
+      "2c"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "VB"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Nhóm Zalo/kênh liên lạc lớp có quy định sử dụng; ảnh chụp thông báo tiêu biểu (che thông tin cá nhân)",
+     "yeuCau": [
+      "1a"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "HA"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Thông báo qua trưởng thôn, bản, người có uy tín; họp phụ huynh tại thôn bản",
+     "yeuCau": [
+      "1a",
+      "2b"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "DTTS",
+      "DT"
+     ],
+     "dang": "BB"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Biên bản họp Ban đại diện cha mẹ học sinh trường, lớp",
+     "yeuCau": [
+      "1b",
+      "2b"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "BB"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Quy chế/kế hoạch phối hợp với UBND xã, trạm y tế, công an xã",
+     "yeuCau": [
+      "1c"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "VB"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Hồ sơ phối hợp với cơ sở giáo dục nghề nghiệp, doanh nghiệp trong hướng nghiệp",
+     "yeuCau": [
+      "1c",
+      "2b"
+     ],
+     "cap": "THCS",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "VB"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Hồ sơ cha mẹ học sinh tham gia nấu ăn, trông giữ, đóng góp hiện vật cho khu bán trú (theo quy định)",
+     "yeuCau": [
+      "2b",
+      "2c"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "BT"
+     ],
+     "dang": "BB"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Hồ sơ tiếp nhận tài trợ: kế hoạch, biên bản, công khai thu chi theo quy định",
+     "yeuCau": [
+      "1c",
+      "2c"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "VB"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Phiếu khảo sát mức độ hài lòng của cha mẹ học sinh; báo cáo tổng hợp",
+     "yeuCau": [
+      "2a",
+      "2b"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "BC"
+    },
+    {
+     "nguon": "Đề xuất",
+     "ten": "Báo cáo đánh giá hiệu quả phối hợp cuối năm, có điều chỉnh cho năm sau",
+     "yeuCau": [
+      "2a",
+      "2b"
+     ],
+     "cap": "Chung",
+     "dacThu": [
+      "CHUNG"
+     ],
+     "dang": "BC"
+    }
    ]
   }
- ]
+ ],
+ "dacThuDonVi": {
+  "CHUNG": "Mọi đơn vị",
+  "LC": "Trường liên cấp TH và THCS",
+  "DT": "Có điểm trường lẻ, phân hiệu",
+  "BT": "Có học sinh bán trú, nội trú",
+  "DTTS": "Vùng dân tộc thiểu số, vùng khó khăn",
+  "TTAI": "Vùng có nguy cơ thiên tai, sạt lở, lũ quét",
+  "NHO": "Quy mô nhỏ, thiếu biên chế (phải kiêm nhiệm)",
+  "HN": "Có học sinh khuyết tật học hòa nhập",
+  "SO": "Đã dùng sổ điện tử, phần mềm quản lý"
+ },
+ "dangMinhChung": {
+  "VB": "Văn bản, quyết định, kế hoạch",
+  "BB": "Biên bản, sổ ghi chép",
+  "BC": "Báo cáo",
+  "DL": "Dữ liệu, bảng tổng hợp",
+  "HA": "Ảnh, video",
+  "SP": "Sản phẩm"
+ }
 }
