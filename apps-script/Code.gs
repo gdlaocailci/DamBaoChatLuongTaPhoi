@@ -61,7 +61,18 @@ function onOpen() {
 }
 
 // ===================== TIỆN ÍCH =====================
-function ss_() { return SpreadsheetApp.getActive(); }
+/**
+ * Bảng tính dữ liệu. Mã gắn với bảng tính (Tiện ích mở rộng > Apps Script) dùng bảng tính đó;
+ * khi gọi qua Web App mà không xác định được, dùng ID lưu trong Thuộc tính tập lệnh SPREADSHEET_ID
+ * (tự ghi khi chạy "Cài đặt lần đầu", hoặc điền tay trong Cài đặt dự án > Thuộc tính tập lệnh).
+ */
+function ss_() {
+  const ss = SpreadsheetApp.getActive();
+  if (ss) return ss;
+  const id = PropertiesService.getScriptProperties().getProperty('SPREADSHEET_ID');
+  if (!id) throw new Error('Mã Apps Script chưa gắn với bảng tính dữ liệu. Hãy tạo mã từ bảng tính (Tiện ích mở rộng > Apps Script) rồi chạy "Cài đặt lần đầu", hoặc khai báo SPREADSHEET_ID trong Cài đặt dự án > Thuộc tính tập lệnh.');
+  return SpreadsheetApp.openById(id);
+}
 function sheet_(ten) {
   const sh = ss_().getSheetByName(ten);
   if (!sh) throw new Error('Chưa có trang "' + ten + '". Hãy chạy "Cài đặt lần đầu".');
@@ -134,6 +145,7 @@ function caiDat() {
   const daCo = ss_().getSheetByName(SH.CAU_HINH);
   if (daCo && daCo.getLastRow() > 1 && vaiTro_() !== VAI_TRO.QUAN_TRI) throw new Error('Đã cài đặt. Chỉ quản trị được chạy lại.');
 
+  PropertiesService.getScriptProperties().setProperty('SPREADSHEET_ID', ss_().getId());
   Object.keys(TIEU_DE).forEach(k => taoTrang_(SH[k], TIEU_DE[k]));
 
   const ch = sheet_(SH.CAU_HINH);
@@ -297,7 +309,7 @@ function duyetMinhChungDangChon() {
     sh.getRange(i, 14, 1, 2).setValues([['Đã duyệt', email_()]]);
     ghiNhatKy_('Duyệt minh chứng', sh.getRange(i, 1).getValue(), ''); n++;
   }
-  SpreadsheetApp.getActive().toast('Đã duyệt ' + n + ' minh chứng.');
+  ss_().toast('Đã duyệt ' + n + ' minh chứng.');
 }
 
 function duyetMinhChungTheoMa_(dsMa) {
@@ -338,7 +350,7 @@ function raSoatCore_(mc, cham, namHoc, dsCap) {
 function raSoat() {
   const kq = raSoatDayDu_();
   sheet_(SH.RA_SOAT).activate();
-  SpreadsheetApp.getActive().toast('Rà soát xong: ' + kq.length + ' nội dung cần xử lý.');
+  ss_().toast('Rà soát xong: ' + kq.length + ' nội dung cần xử lý.');
 }
 
 function raSoatDayDu_() {
@@ -472,7 +484,7 @@ function dongBoSoDienTu() {
     else sh.appendRow(r);
   });
   ghiNhatKy_('Đồng bộ sổ điện tử', namHoc, kq.length + ' chỉ số');
-  try { SpreadsheetApp.getActive().toast('Đã cập nhật ' + kq.length + ' chỉ số vào DU_LIEU_DL.'); } catch (e) { }
+  try { ss_().toast('Đã cập nhật ' + kq.length + ' chỉ số vào DU_LIEU_DL.'); } catch (e) { }
   return kq.length;
 }
 
