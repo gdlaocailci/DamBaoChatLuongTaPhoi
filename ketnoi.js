@@ -7,5 +7,5 @@
  */
 const KET_NOI = {
   GOOGLE_CLIENT_ID: "1097384743947-1jdc5rhhmbu0s9jp5vgt814g4f4id7lu.apps.googleusercontent.com",
-  WEB_APP_URL: ""
+  WEB_APP_URL: "https://script.google.com/macros/s/AKfycbzKkzKRwlsQv_cyM9d-sjgKLklzDEqLnJKi9tKFfDJENGr-CcQMbtvGgoTKfOKau-pHJA/exec"
 };
