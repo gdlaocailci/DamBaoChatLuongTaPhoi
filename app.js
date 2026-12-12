@@ -215,10 +215,21 @@ function veMinhChung() {
   veTienDo();
 }
 
+const TEN_VAI_TRO = { QUAN_TRI: 'Quản trị', HOI_DONG: 'Thành viên Hội đồng TĐG', NOP_MC: 'Nộp minh chứng', XEM: 'Chỉ xem' };
+function veNguoiDung() {
+  const t = TrangThai.toi, ten = t.hoTen || t.email, vt = TEN_VAI_TRO[t.vaiTro];
+  $('nguoiDung').textContent = ten;
+  $('chuCai').textContent = String(ten).trim().split(/\s+/).pop().charAt(0).toUpperCase();
+  $('vaiTro').textContent = vt || `Vai trò "${t.vaiTro}" chưa hợp lệ (sửa ở trang PHAN_QUYEN)`;
+  $('vaiTro').className = vt ? '' : 'sai';
+  $('khoiNguoiDung').title = t.email;
+  $('khoiNguoiDung').classList.remove('an');
+  $('nutDangNhap').classList.add('an');
+}
 async function sauDangNhap() {
   await chay(async () => {
     TrangThai.toi = await Api.goi('toiLaAi');
-    $('nguoiDung').textContent = `${TrangThai.toi.hoTen || TrangThai.toi.email} (${TrangThai.toi.vaiTro})`;
+    veNguoiDung();
     TrangThai.tongQuan = await Api.goi('tongQuan');
     const ch = TrangThai.tongQuan.cauHinh;
     if (ch.tenTruong) $('tenTruong').textContent = ch.tenTruong;
@@ -273,7 +284,7 @@ function khoiTaoDangNhap() {
     client_id: KET_NOI.GOOGLE_CLIENT_ID,
     callback: r => { Api.datToken(r.credential); sauDangNhap(); }
   });
-  google.accounts.id.renderButton($('nutDangNhap'), { theme: 'outline', size: 'medium', text: 'signin_with' });
+  google.accounts.id.renderButton($('nutDangNhap'), { theme: 'filled_blue', shape: 'pill', size: 'medium', text: 'signin_with' });
 }
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -282,6 +293,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('main > section').forEach(s => s.classList.toggle('an', s.id !== 'tab-' + b.dataset.tab));
   });
   $('chonCap').onchange = e => { TrangThai.cap = e.target.value; BaoCao.ve(); if (Api.coToken()) chay(async () => { await taiPhieuCham(); if (TrangThai.tcDangChon) chonTieuChi(TrangThai.tcDangChon); }); else if (TrangThai.tcDangChon) chonTieuChi(TrangThai.tcDangChon); };
+  $('nutDangXuat').onclick = () => { try { google.accounts.id.disableAutoSelect(); } catch (e) { } Api.datToken(''); location.reload(); };
   $('formMC').onsubmit = nopMC;
   $('locMC').oninput = veMinhChung;
   $('nutDuyet').onclick = () => chay(async () => {
