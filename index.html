@@ -8,7 +8,9 @@
   <script src="https://accounts.google.com/gsi/client" async defer></script>
   <script src="ketnoi.js"></script>
   <script src="api.js"></script>
+  <script src="soanthao.js" defer></script>
   <script src="app.js" defer></script>
+  <script src="baocao.js" defer></script>
 </head>
 <body>
   <header>
@@ -31,6 +33,7 @@
     <button data-tab="minhchung">Kho minh chứng</button>
     <button data-tab="rasoat">Rà soát</button>
     <button data-tab="dulieu">Dữ liệu định lượng</button>
+    <button data-tab="baocao">Soạn báo cáo</button>
   </nav>
 
   <main>
@@ -84,6 +87,21 @@
       <p class="ghichu">Đến hết 31/12/2028, dữ liệu định lượng chính chỉ dùng để theo dõi, cảnh báo; không là căn cứ duy nhất để kết luận không đạt (Điều 27 khoản 4). Số liệu đồng bộ từ sổ điện tử ở dạng tổng hợp, chỉ đọc.</p>
       <button id="nutDongBo" class="can-quyen">Đồng bộ từ sổ điện tử</button>
       <div id="bangDuLieu" class="khung">Đăng nhập để xem.</div>
+    </section>
+    <section id="tab-baocao" class="an">
+      <h2>Trợ lý soạn Báo cáo tự đánh giá (Mẫu số 1, Phụ lục V)</h2>
+      <p class="ghichu">Phần II (mô tả hiện trạng, kết quả từng mức) lấy từ phiếu chấm; bảng tổng hợp và mức đạt tính tự động; mã minh chứng được gắn liên kết điện tử (Phụ lục IV). Các mục dưới đây do nhà trường nhập; phần mềm không tự sinh số liệu.</p>
+      <p id="ghiChuBaoCao" class="ghichu"></p>
+      <div class="loc">
+        <button type="button" id="nutQuyMo" class="phu-nut">Lấy số lớp, số học sinh từ sổ điện tử</button>
+        <button type="button" id="nutRaSoatBC" class="phu-nut">Rà soát trước khi in</button>
+        <button type="button" id="nutXemBC">Xem trước</button>
+        <button type="button" id="nutWordBC">Tải về Word</button>
+        <button type="button" id="nutInBC" class="phu-nut">In / lưu PDF</button>
+      </div>
+      <div id="ketQuaRaSoatBC"></div>
+      <iframe id="xemTruocBC" class="an" title="Xem trước báo cáo"></iframe>
+      <form id="formBaoCao" class="khung luoi" onsubmit="return false">Đang tải danh mục…</form>
     </section>
   </main>
   <footer>Nội dung tiêu chí chép nguyên văn Phụ lục II, Thông tư 57/2026/TT-BGDĐT. Yêu cầu thành phần là phần tách ý hỗ trợ chấm, không thay thế nội dung Thông tư.</footer>
