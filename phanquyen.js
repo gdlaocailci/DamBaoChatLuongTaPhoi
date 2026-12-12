@@ -15,12 +15,36 @@ const PhanQuyen = (() => {
 
   function veBang() {
     $('bangPhanQuyen').innerHTML = bang(['Email', 'Họ tên', 'Vai trò', 'Tiêu chí phân công', 'Ghi chú', ''],
-      ds.map(r => [esc(r.email), esc(r.hoTen), TEN_VAI_TRO[r.vaiTro] ? esc(TEN_VAI_TRO[r.vaiTro]) : `<span class="nhan m0">${esc(r.vaiTro)} (chưa hợp lệ)</span>`,
+      ds.map(r => [esc(r.email), esc(r.hoTen), oVaiTro(r),
         esc(r.phanCong), esc(r.ghiChu),
         `<button type="button" class="phu-nut nho suaPQ" data-email="${esc(r.email)}">Sửa</button>` +
-        (r.email === TrangThai.toi.email ? '' : `<button type="button" class="phu-nut nho xoaPQ" data-email="${esc(r.email)}">Xóa</button>`)]));
+        (r.email === TrangThai.toi.email || r.macDinh ? '' : `<button type="button" class="phu-nut nho xoaPQ" data-email="${esc(r.email)}">Xóa</button>`)]));
     document.querySelectorAll('.suaPQ').forEach(b => b.onclick = () => moForm(ds.find(r => r.email === b.dataset.email)));
+    document.querySelectorAll('.chonVaiTro').forEach(o => o.onchange = () => doiVaiTro(o.dataset.email, o.value));
     document.querySelectorAll('.xoaPQ').forEach(b => b.onclick = () => xoa(b.dataset.email));
+  }
+
+  /** Ô Vai trò trong bảng: chọn trực tiếp; quản trị mặc định cố định. */
+  function oVaiTro(r) {
+    if (r.macDinh) return '<b>Quản trị</b> <span class="nhan dt">mặc định</span>';
+    const hopLe = !!TEN_VAI_TRO[r.vaiTro];
+    return `<select class="chonVaiTro${hopLe ? '' : ' sai'}" data-email="${esc(r.email)}">` +
+      (hopLe ? '' : `<option selected disabled>${esc(r.vaiTro || '(trống)')} – chưa hợp lệ</option>`) +
+      Object.keys(TEN_VAI_TRO).map(k => `<option value="${k}" ${k === r.vaiTro ? 'selected' : ''}>${TEN_VAI_TRO[k]}</option>`).join('') + '</select>';
+  }
+
+  function doiVaiTro(email, vaiTro) {
+    const r = ds.find(x => x.email === email);
+    if (vaiTro === 'HOI_DONG' && r.vaiTro !== 'HOI_DONG') {   // cần chọn tiêu chí phân công
+      moForm(Object.assign({}, r, { vaiTro, phanCong: '' }));
+      bao('Chọn tiêu chí phân công cho thành viên Hội đồng rồi bấm Lưu.'); return;
+    }
+    chay(async () => {
+      try {
+        await Api.goi('luuPhanQuyen', { emailCu: email, email, hoTen: r.hoTen, vaiTro, phanCong: r.phanCong, ghiChu: r.ghiChu }, true);
+        bao(`Đã đổi vai trò của ${email} thành ${TEN_VAI_TRO[vaiTro]}.`);
+      } finally { await tai(); }
+    });
   }
 
   function moForm(r) {
@@ -30,9 +54,9 @@ const PhanQuyen = (() => {
     const f = $('formPhanQuyen');
     f.classList.remove('an');
     f.innerHTML = `<h3 class="rong">${dangSua ? 'Sửa quyền: ' + esc(dangSua) : 'Thêm thành viên'}</h3>
-      <label>Email Google dùng để đăng nhập<input name="email" type="email" required value="${esc(r.email)}" ${dangSua === TrangThai.toi.email ? 'readonly' : ''}></label>
+      <label>Email Google dùng để đăng nhập<input name="email" type="email" required value="${esc(r.email)}" ${dangSua === TrangThai.toi.email || r.macDinh ? 'readonly' : ''}></label>
       <label>Họ tên<input name="hoTen" value="${esc(r.hoTen)}"></label>
-      <label>Vai trò<select name="vaiTro">${Object.keys(TEN_VAI_TRO).map(k => `<option value="${k}" ${k === r.vaiTro ? 'selected' : ''}>${TEN_VAI_TRO[k]}</option>`).join('')}</select>
+      <label>Vai trò<select name="vaiTro" ${r.macDinh ? 'disabled' : ''}>${Object.keys(TEN_VAI_TRO).map(k => `<option value="${k}" ${k === r.vaiTro ? 'selected' : ''}>${TEN_VAI_TRO[k]}</option>`).join('')}</select>
         <span class="ghichu" id="moTaVaiTro"></span></label>
       <label>Ghi chú<input name="ghiChu" value="${esc(r.ghiChu)}"></label>
       <fieldset class="rong" id="oPhanCong"><legend>Tiêu chí phân công</legend>
@@ -57,7 +81,7 @@ const PhanQuyen = (() => {
   function luu() {
     const f = $('formPhanQuyen');
     const phanCong = $('pcTatCa').checked ? 'Tất cả' : [...document.querySelectorAll('.pcTC:checked')].map(o => o.value).join(', ');
-    const d = { emailCu: dangSua, email: f.email.value.trim(), hoTen: f.hoTen.value.trim(), vaiTro: f.vaiTro.value, phanCong, ghiChu: f.ghiChu.value.trim() };
+    const d = { emailCu: dangSua, email: f.email.value.trim(), hoTen: f.hoTen.value.trim(), vaiTro: f.vaiTro.disabled ? 'QUAN_TRI' : f.vaiTro.value, phanCong, ghiChu: f.ghiChu.value.trim() };
     if (d.vaiTro === 'HOI_DONG' && !phanCong) { bao('Chọn ít nhất một tiêu chí cho thành viên Hội đồng.', true); return; }
     chay(async () => {
       await Api.goi('luuPhanQuyen', d, true);
