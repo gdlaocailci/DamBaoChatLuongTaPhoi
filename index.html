@@ -14,16 +14,24 @@
 </head>
 <body>
   <header>
-    <div>
-      <h1 id="tenTruong">Tự đánh giá chất lượng giáo dục</h1>
-      <p class="phu">Thông tư số 57/2026/TT-BGDĐT · Năm học <span id="namHoc">…</span></p>
+    <div class="thuong-hieu">
+      <div class="huy-hieu" aria-hidden="true">TĐG</div>
+      <div>
+        <p class="nhan-tren">Tự đánh giá chất lượng giáo dục</p>
+        <h1 id="tenTruong">Phần mềm bảo đảm chất lượng</h1>
+        <p class="phu">Thông tư số 57/2026/TT-BGDĐT <span class="cham">•</span> Năm học <span id="namHoc">…</span></p>
+      </div>
     </div>
     <div class="dieu-khien">
-      <label>Cấp học
+      <label class="chon-cap"><span>Cấp học</span>
         <select id="chonCap"><option value="TH">Tiểu học</option><option value="THCS">THCS</option></select>
       </label>
       <div id="nutDangNhap"></div>
-      <span id="nguoiDung"></span>
+      <div id="khoiNguoiDung" class="an">
+        <span id="chuCai" class="chu-cai" aria-hidden="true"></span>
+        <span class="ten-vt"><b id="nguoiDung"></b><small id="vaiTro"></small></span>
+        <button type="button" id="nutDangXuat" class="nut-xuat" title="Đăng xuất">Đăng xuất</button>
+      </div>
     </div>
   </header>
 
