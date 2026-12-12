@@ -76,3 +76,4 @@ ul.canh-bao { margin: 2px 0 0; padding-left: 18px; color: #92400e; font-size: 12
 fieldset { border: 1px solid #e5e7eb; border-radius: 6px; padding: 8px 12px; }
 .luoi-tc { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 8px 16px; margin-top: 6px; }
 label.dong { flex-direction: row; font-size: 13px; margin: 3px 0; }
+select.chonVaiTro { padding: 3px 6px; font-size: 13px; } select.chonVaiTro.sai { border-color: #dc2626; color: #991b1b; }
