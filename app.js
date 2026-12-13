@@ -241,14 +241,25 @@ function veNguoiDung() {
   $('khoiNguoiDung').classList.remove('an');
   $('nutDangNhap').classList.add('an');
 }
+// Tên trường, năm học trên thanh tiêu đề; nhớ lại lần sau để hiện ngay cả khi chưa đăng nhập
+function namHocHienTai() { const d = new Date(), y = d.getFullYear(); return d.getMonth() >= 7 ? `${y}-${y + 1}` : `${y - 1}-${y}`; }
+function veTieuDe(ten, nam, luu) {
+  if (ten) { $('tenTruong').textContent = ten; document.title = ten + ' – Tự đánh giá chất lượng giáo dục'; }
+  $('namHoc').textContent = nam || namHocHienTai();
+  if (luu) try { localStorage.setItem('tieuDeTruong', JSON.stringify({ ten, nam })); } catch (e) { }
+}
+function veTieuDeDaNho() {
+  let c = {}; try { c = JSON.parse(localStorage.getItem('tieuDeTruong') || '{}') || {}; } catch (e) { }
+  veTieuDe(c.ten, c.nam, false);
+}
+
 async function sauDangNhap() {
   await chay(async () => {
     TrangThai.toi = await Api.goi('toiLaAi');
     veNguoiDung();
     TrangThai.tongQuan = await Api.goi('tongQuan');
     const ch = TrangThai.tongQuan.cauHinh;
-    if (ch.tenTruong) $('tenTruong').textContent = ch.tenTruong;
-    $('namHoc').textContent = ch.namHoc;
+    veTieuDe(ch.tenTruong, ch.namHoc, true);
     const sel = $('chonCap');
     [...sel.options].forEach(o => o.disabled = !ch.capHoc.includes(o.value));
     if (!ch.capHoc.includes(TrangThai.cap)) { TrangThai.cap = ch.capHoc[0]; sel.value = TrangThai.cap; }
@@ -380,10 +391,11 @@ function khoiTaoDangNhap() {
     client_id: KET_NOI.GOOGLE_CLIENT_ID,
     callback: r => { Api.datToken(r.credential); sauDangNhap(); }
   });
-  google.accounts.id.renderButton($('nutDangNhap'), { theme: 'filled_blue', shape: 'pill', size: 'medium', text: 'signin_with' });
+  google.accounts.id.renderButton($('nutDangNhap'), { theme: 'outline', shape: 'rectangular', size: 'large', text: 'signin_with' });
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+  veTieuDeDaNho();
   const doCao = () => document.documentElement.style.setProperty('--cao-dinh', $('vungDinh').offsetHeight + 8 + 'px');
   doCao(); window.addEventListener('resize', doCao); new ResizeObserver(doCao).observe($('vungDinh'));
   document.querySelectorAll('nav button').forEach(b => b.onclick = () => {
