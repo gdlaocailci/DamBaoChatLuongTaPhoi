@@ -4,11 +4,20 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tự đánh giá chất lượng giáo dục – Thông tư 57/2026/TT-BGDĐT</title>
+  <meta name="theme-color" content="#0f2a5c">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="Kiểm định TT57">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="bieu-tuong/favicon-32.png">
+  <link rel="apple-touch-icon" href="bieu-tuong/apple-180.png">
   <link rel="stylesheet" href="style.css">
   <link rel="preload" href="danh_muc_tt57.json" as="fetch" crossorigin>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
   <script src="ketnoi.js"></script>
   <script src="api.js"></script>
+  <script src="caidat.js"></script>
   <script src="soanthao.js" defer></script>
   <script src="goi_y_minh_chung.js" defer></script>
   <script src="mochan.js" defer></script>
@@ -38,6 +47,7 @@
         </div>
       </div>
       <div class="dieu-khien">
+        <button type="button" id="nutCaiDat" class="nut-cai-dat an" title="Cài phần mềm lên máy như một ứng dụng riêng, mở không có thanh địa chỉ" aria-label="Cài đặt ứng dụng"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M10 3v9M6 8.5l4 4 4-4M4 16h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Cài đặt ứng dụng</span></button>
         <label class="chon-cap"><span>Cấp học</span>
           <select id="chonCap"><option value="TH">Tiểu học</option><option value="THCS">THCS</option></select>
         </label>
