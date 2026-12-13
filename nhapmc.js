@@ -10,7 +10,7 @@ const NhapMC = (() => {
     goiY: ['Chọn một dòng để điền sẵn tên minh chứng; vẫn sửa lại được.',
       'Danh sách gồm minh chứng gợi ý nguyên văn của Thông tư 57 (nhóm đầu) và các loại hồ sơ tham khảo thường có ở nhà trường (nhóm sau, không phải quy định). Chọn một dòng: phần mềm điền ô "Tên minh chứng" và ô "Ý đáp ứng". Chưa gõ tiêu chí thì danh sách hiện đủ 15 tiêu chí; chọn dòng nào phần mềm điền luôn mã tiêu chí. Không có loại phù hợp thì gõ tên tự do ở ô "Tên minh chứng".'],
     ten: ['Ví dụ: Kế hoạch năm học 2026-2027 của Trường Tiểu học ...',
-      'Ghi đúng tên văn bản, hồ sơ như trên bản gốc, có năm học nếu có. Tránh ghi chung chung như "Hồ sơ", "Ảnh". Gõ vài chữ đầu để hiện danh sách tên gợi ý.'],
+      'Ghi đúng tên văn bản, hồ sơ như trên bản gốc, có năm học nếu có. Tránh ghi chung chung như "Hồ sơ", "Ảnh". Gõ vài chữ đầu để hiện danh sách tên gợi ý. Nên bắt đầu bằng loại văn bản (Kế hoạch, Quyết định, Biên bản, Báo cáo, Sổ...): phần mềm dựa vào đó để biết minh chứng lập vào đầu năm, cuối học kỳ I, cuối năm hay thường xuyên, và tính hạn nộp của tiêu chí.'],
     soKyHieu: ['Ví dụ: 125/KH-TH ngày 05/9/2026. Không có số thì để trống.',
       'Ghi số, ký hiệu và ngày ban hành như trên văn bản. Sổ sách, ảnh, sản phẩm không có số thì để trống hoặc ghi thời gian, ví dụ: Năm học 2026-2027; Tháng 10/2026.'],
     cap: ['TH: tiểu học; THCS; Chung: dùng cho cả hai cấp.',
@@ -55,7 +55,7 @@ const NhapMC = (() => {
     const dm = TrangThai.danhMuc, sel = $('chonGoiYMC'); if (!dm || !sel) return;
     const f = $('formMC'), ma = tcDau(), cap = f.cap.value;
     const dsTC = ma ? dm.tieuChi.filter(c => c.ma === ma) : dm.tieuChi;
-    const dong = x => `<option value="${x.c}|${x.i}">${esc(x.ten)} (ý ${esc(x.yeuCau.join(', '))}${x.cap !== 'Chung' ? '; ' + x.cap : ''})</option>`;
+    const dong = x => `<option value="${x.c}|${x.i}">${esc(x.ten)} (ý ${esc(x.yeuCau.join(', '))}; ${esc(MOC_HAN[mocHinhThanh(x.ten)].ten.toLowerCase())}${x.cap !== 'Chung' ? '; ' + x.cap : ''})</option>`;
     let tong = 0, html = '', ten = new Set();
     dsTC.forEach(c => {
       const ds = c.luaChonMinhChung.map((x, i) => Object.assign({ i, c: c.ma }, x)).filter(x => hopCap(x, cap));
@@ -76,19 +76,29 @@ const NhapMC = (() => {
     f.ten.value = x.ten;
     if (tcDau() === ma) f.yDapUng.value = x.yeuCau.join(' ');
     if (x.cap !== 'Chung' && f.cap.value !== x.cap && [...f.cap.options].some(o => o.value === x.cap && !o.disabled)) f.cap.value = x.cap;
-    veMaDuKien(); veGoiY(); sel.value = '';
+    veMaDuKien(); veGoiY(); veMocTen(); sel.value = '';
     f.ten.focus(); f.ten.select();
     bao('Đã điền tên gợi ý "' + x.ten + '". Đồng chí sửa lại cho đúng tên văn bản thực tế (thêm số, năm học...) rồi nộp.');
+  }
+
+  /** Dòng "Thời điểm hình thành" dưới ô Tên: phần mềm tự nhận biết theo tên để tính hạn nộp. */
+  function veMocTen() {
+    const f = $('formMC'), o = $('mocTen'), ten = f.ten.value.trim();
+    o.innerHTML = ten ? `🗓 Thời điểm hình thành (phần mềm tự nhận biết theo tên): <b>${esc(HanNop.moTaMoc(ten))}</b>` : '';
   }
 
   function khoiTao() {
     const f = $('formMC');
     ganHuongDan(f);
+    const moc = document.createElement('small'); moc.id = 'mocTen'; moc.className = 'moc-ten';
+    f.ten.closest('label').appendChild(moc);
+    f.ten.addEventListener('input', veMocTen);
+    f.addEventListener('reset', () => setTimeout(veMocTen, 0));
     $('chonGoiYMC').onchange = chonGoiY;
     f.tieuChi.addEventListener('input', veGoiY);
     f.cap.addEventListener('change', veGoiY);
     f.addEventListener('reset', () => setTimeout(veGoiY, 0));
   }
 
-  return { khoiTao, veGoiY, ganHuongDan, HUONG_DAN };
+  return { khoiTao, veGoiY, veMocTen, ganHuongDan, HUONG_DAN };
 })();

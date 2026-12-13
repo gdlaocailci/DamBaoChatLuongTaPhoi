@@ -38,11 +38,13 @@ Máy chủ xác thực từng yêu cầu bằng ID token Google và phân quyề
 - Nút **Rà soát trước khi in**, **Xem trước**, **Tải về Word** (.doc, mở bằng Word rồi lưu .docx nếu cần), **In / lưu PDF**.
 - Không cần triển khai lại Apps Script: trợ lý chỉ dùng các chức năng máy chủ đã có.
 
-## Hạn nộp minh chứng và email nhắc
+## Hạn nộp minh chứng (tự động) và email nhắc
 
-- Quản trị đặt hạn ở tab **Tổng quan > Hạn nộp minh chứng theo tiêu chí** (lưu ở trang `HAN_NOP`, tự tạo). Thành viên Hội đồng chỉ đánh dấu "Đã đủ minh chứng" cho tiêu chí được phân công.
-- Nhãn: Còn hạn (xanh dương), Sắp đến hạn (vàng, mặc định còn 7 ngày trở xuống; đổi ở `CAU_HINH`, tham số `SO_NGAY_CANH_BAO_HAN`), Hôm nay là hạn (cam), Quá hạn (đỏ), Đã đủ (xanh lá).
-- Email nhắc (mã `HanNop.gs`): nút "Gửi email nhắc ngay" trên web, hoặc trình đơn bảng tính **Kiểm định TT57 > Bật email nhắc hạn nộp hằng ngày** (khoảng 7 giờ sáng; nhắc khi còn 7, 3, 1, 0 ngày và cứ 3 ngày một lần khi quá hạn). Người nhận: thành viên Hội đồng được phân công tiêu chí và email ghi thêm ở cột "Email nhận nhắc thêm". Địa chỉ trang web trong thư lấy từ tham số `DIA_CHI_WEB` (nếu có).
+- Hạn nộp tự tính, không nhập tay: `mochan.js` đọc tên minh chứng để xếp vào 4 nhóm theo thời điểm hình thành trong năm học: Đầu năm học, Cuối học kỳ I, Thường xuyên (nộp dần, có bản đầu tiên trước cuối học kỳ I), Cuối năm học.
+- Mỗi tiêu chí cần các nhóm có trong minh chứng gợi ý nguyên văn của Thông tư cho tiêu chí đó. Hạn của tiêu chí là mốc sớm nhất còn thiếu minh chứng; nộp đủ nhóm đó thì hạn tự chuyển sang mốc sau.
+- Ngày các mốc mặc định 15/10, 31/01, 31/05 (đề xuất theo lịch năm học thông thường, không phải quy định); quản trị đổi ở tab Tổng quan (lưu ở `CAU_HINH`: `HAN_MOC_DN`, `HAN_MOC_HK1`, `HAN_MOC_CN`). Cột "Hạn riêng" (trang `HAN_NOP`) chỉ dùng khi một tiêu chí cần hạn khác.
+- Nhãn: Còn hạn, Sắp đến hạn (mặc định còn 7 ngày trở xuống; tham số `SO_NGAY_CANH_BAO_HAN`), Hôm nay là hạn, Quá hạn, Đã có MC các mốc, Đã đủ (tích tay).
+- Email nhắc (mã `HanNop.gs`, dùng chung quy tắc với `mochan.js`): nút "Gửi email nhắc ngay" trên web, hoặc trình đơn bảng tính **Kiểm định TT57 > Bật email nhắc hạn nộp hằng ngày** (khoảng 7 giờ sáng; nhắc khi còn 7, 3, 1, 0 ngày và cứ 3 ngày một lần khi quá hạn). Người nhận: thành viên Hội đồng được phân công tiêu chí và email ghi thêm. Địa chỉ trang web trong thư lấy từ tham số `DIA_CHI_WEB` (nếu có).
 
 ## Gợi ý minh chứng và hướng dẫn nhập
 

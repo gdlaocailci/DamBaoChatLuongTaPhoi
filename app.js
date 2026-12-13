@@ -193,7 +193,7 @@ function dungLuaChon(c, i) {
   const x = c.luaChonMinhChung[i], f = $('formMC');
   f.ten.value = x.ten; f.tieuChi.value = c.ma; f.cap.value = x.cap === 'Chung' ? 'Chung' : x.cap;
   f.yDapUng.value = x.yeuCau.join(' ');
-  veMaDuKien(); NhapMC.veGoiY();
+  veMaDuKien(); NhapMC.veGoiY(); NhapMC.veMocTen();
   document.querySelector('[data-tab="minhchung"]').click();
   f.ten.focus(); bao('Đã điền sẵn tên minh chứng và ý đáp ứng; đồng chí sửa tên cho đúng văn bản thực tế rồi nộp.');
 }

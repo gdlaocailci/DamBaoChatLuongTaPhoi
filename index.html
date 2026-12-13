@@ -10,6 +10,7 @@
   <script src="api.js"></script>
   <script src="soanthao.js" defer></script>
   <script src="goi_y_minh_chung.js" defer></script>
+  <script src="mochan.js" defer></script>
   <script src="app.js" defer></script>
   <script src="hannop.js" defer></script>
   <script src="nhapmc.js" defer></script>
@@ -63,7 +64,7 @@
       <h2>Tiến độ chấm năm học hiện hành</h2>
       <div id="tienDo" class="khung">Đăng nhập để xem.</div>
       <h2>Hạn nộp minh chứng theo tiêu chí</h2>
-      <p class="ghichu">Quản trị đặt hạn nộp cho từng tiêu chí; người phụ trách thấy nhãn màu ở đầu trang, trong danh sách tiêu chí và khi nộp minh chứng.</p>
+      <p class="ghichu">Hạn nộp tự động theo thời điểm hình thành minh chứng trong năm học (đầu năm, cuối học kỳ I, cuối năm); người phụ trách thấy nhãn màu ở đầu trang, trong danh sách tiêu chí và khi nộp minh chứng.</p>
       <div id="bangHanNop" class="khung">Đăng nhập để xem.</div>
     </section>
 
@@ -78,7 +79,7 @@
       <h2 id="tieuDeFormMC">Nộp minh chứng</h2>
       <details class="huong-dan" id="hdNopMC"><summary>📘 Hướng dẫn nộp minh chứng (5 bước, bấm để xem)</summary>
         <ol>
-          <li><b>Gõ mã tiêu chí</b> ở ô đầu tiên, ví dụ <code>1.1</code>. Minh chứng dùng cho nhiều tiêu chí thì gõ <code>1.1, 1.4</code>. Phần mềm hiện ngay mã minh chứng dự kiến và hạn nộp của tiêu chí.</li>
+          <li><b>Gõ mã tiêu chí</b> ở ô đầu tiên, ví dụ <code>1.1</code>. Minh chứng dùng cho nhiều tiêu chí thì gõ <code>1.1, 1.4</code>. Phần mềm hiện ngay mã minh chứng dự kiến và hạn nộp của tiêu chí (hạn tự tính theo thời điểm lập minh chứng trong năm học).</li>
           <li><b>Chọn tên gợi ý</b> trong hộp "Chọn nhanh tên minh chứng", rồi sửa tên cho đúng văn bản thực tế (thêm số, năm học). Không có loại phù hợp thì gõ tên tự do.</li>
           <li><b>Ghi số/ký hiệu, ngày ban hành</b> nếu là văn bản có số; chọn <b>Cấp áp dụng</b> và <b>Nguồn</b>.</li>
           <li><b>Chọn tệp</b> từ máy (PDF, ảnh, Word...), hoặc dán liên kết Google Drive. Chỉ có bản giấy thì chọn Nguồn "Bản giấy" và ghi vị trí cất giữ.</li>
