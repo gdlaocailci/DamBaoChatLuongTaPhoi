@@ -253,7 +253,7 @@ function veMinhChung() {
     .sort((a, b) => soSanhMa(a['Mã minh chứng'], b['Mã minh chứng']));
   $('bangMC').innerHTML = bang(['', 'Mã', 'Tên', 'Năm học', 'Cấp', 'Tiêu chí', 'Nguồn', 'Trạng thái', 'Người nộp', ''],
     ds.map(r => [
-      laHoiDong() && r['Trạng thái'] === 'Chờ duyệt' ? `<input type="checkbox" class="chonMC" value="${esc(r['Mã minh chứng'])}">` : '',
+      laQuanTri() && r['Trạng thái'] === 'Chờ duyệt' ? `<input type="checkbox" class="chonMC" value="${esc(r['Mã minh chứng'])}">` : '',
       oMa(r), esc(r['Tên minh chứng']), esc(r['Năm học']), esc(r['Cấp áp dụng']), esc(r['Tiêu chí sử dụng']), esc(r['Nguồn']) + (r['Vị trí bản giấy'] ? ': ' + esc(r['Vị trí bản giấy']) : ''),
       esc(r['Trạng thái']), esc(r['Người nộp']), nutSua(r)]));
   ganNutSua($('bangMC'));
@@ -326,6 +326,8 @@ function apDungTongQuan() {
   document.querySelectorAll('.can-quyen').forEach(b => b.disabled = !laHoiDong());
   $('tabPhanQuyen').classList.toggle('an', !laQuanTri());
   $('nutDongBo').disabled = !laQuanTri();
+  $('nutDuyet').disabled = !laQuanTri();   // chỉ quản trị được duyệt minh chứng
+  $('nutDuyet').classList.toggle('an', !laQuanTri());
   veChonNamHocMC();
   veKetLuan();
 }
