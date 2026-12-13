@@ -56,3 +56,11 @@ Máy chủ xác thực từng yêu cầu bằng ID token Google và phân quyề
 
 - `goi_y_minh_chung.js` bổ sung khoảng 270 tên loại minh chứng thường có ở trường (chỉ là tên loại, không phải quy định), gộp với gợi ý Thông tư và mục "Đề xuất" của `danh_muc_tt57.json`.
 - Ở Kho minh chứng: gõ tiêu chí, chọn trong hộp "Chọn nhanh tên minh chứng" để điền sẵn tên và ý đáp ứng; ô Tên vẫn gõ tự do (có danh sách gõ gợi ý). Mỗi ô có dòng ví dụ và nút ⓘ giải thích; nội dung hướng dẫn sửa trong `nhapmc.js`.
+
+## Cài như ứng dụng riêng (không có thanh địa chỉ)
+
+Trang là ứng dụng web cài được (PWA): `manifest.webmanifest`, biểu tượng trong `bieu-tuong/`, `sw.js` (chỉ lưu tạm tệp tĩnh của trang, luôn lấy bản mới trước; không đụng tới máy chủ Apps Script và đăng nhập Google), `caidat.js` (nút "Cài đặt ứng dụng" hiện khi trình duyệt cho phép).
+
+- Máy tính (Chrome/Edge): mở trang, bấm nút "Cài đặt ứng dụng" trên thanh tiêu đề (hoặc biểu tượng cài đặt ở cuối ô địa chỉ) → Cài đặt.
+- Điện thoại Android (Chrome): mở trang, bấm nút tải xuống màu vàng trên thanh tiêu đề (hoặc menu ⋮ → "Thêm vào màn hình chính" / "Cài đặt ứng dụng").
+- Khi đổi tệp trang, tăng tên `KHO` trong `sw.js` nếu muốn xóa hẳn bản lưu tạm cũ (không bắt buộc: trang luôn lấy bản mới khi có mạng).
