@@ -141,6 +141,9 @@ button.nut-hd { margin: 0; padding: 0; width: 20px; height: 20px; line-height: 1
 button.nut-hd.mo { background: #0284c7; color: #fff; }
 small.vi-du { color: #6b7280; font-size: 12px; }
 small.hd-chi-tiet { display: block; background: #f0f9ff; border-left: 3px solid #38bdf8; padding: 6px 8px; font-size: 12.5px; line-height: 1.5; color: #0c4a6e; border-radius: 0 4px 4px 0; }
+.khai-bao-nam { padding: 8px 10px; border: 1px dashed #93c5fd; border-radius: 6px; background: #f8fbff; }
+.khai-bao-nam input, .khai-bao-nam button { margin: 4px 6px 0 0; } .khai-bao-nam small { display: block; margin-top: 4px; }
+.khai-bao-nam .o-dat-hh { display: inline; font-weight: normal; margin-right: 6px; }
 .o-nam-hoc select { max-width: 280px; font-weight: 600; background: #eff6ff; border-color: #93c5fd; }
 .goi-y-ten select { background: #fefce8; border-color: #facc15; }
 .nhan.han-du-moc { background: #dcfce7; color: #166534; }

@@ -294,6 +294,22 @@ function veChonNamHocMC() {
   if (!ds.length) { sel.innerHTML = '<option value="">Không có năm học đang mở</option>'; sel.disabled = true; return; }
   sel.innerHTML = ds.map(n => `<option value="${esc(n)}"${n === hh ? ' selected' : ''}>${esc(n)}${n === hh ? ' (hiện hành)' : ''}</option>`).join('');
   sel.disabled = false;
+  $('khoiKhaiBaoNam').classList.toggle('an', !laQuanTri());
+}
+/** Quản trị khai báo năm học mới ngay trên web (máy chủ: API khaiBaoNamHoc). */
+async function khaiBaoNamMoi() {
+  const o = $('oNamMoi'), nh = o.value.trim(), datHH = $('datNamHienHanh').checked;
+  if (!/^\d{4}-\d{4}$/.test(nh) || Number(nh.slice(5)) !== Number(nh.slice(0, 4)) + 1) { bao('Năm học phải có dạng 2026-2027.', true); o.focus(); return; }
+  const nut = $('nutKhaiBaoNam'); nut.disabled = true;
+  await chay(async () => {
+    const kq = await Api.goi('khaiBaoNamHoc', { namHoc: nh, datHienHanh: datHH }, true);
+    o.value = ''; $('datNamHienHanh').checked = false;
+    bao('Đã khai báo năm học ' + kq.namHoc + (datHH ? ' và đặt làm năm học hiện hành.' : '.'));
+    if (datHH) { await sauDangNhap(); return; }
+    TrangThai.tongQuan.cauHinh.dsNamHoc = kq.dsNamHoc;
+    veChonNamHocMC(); $('formMC').namHoc.value = kq.namHoc;
+  });
+  nut.disabled = false;
 }
 function soSanhMa(a, b) { return String(a).localeCompare(String(b), 'vi', { numeric: true }); }
 function veMaDuKien() {
@@ -424,6 +440,7 @@ document.addEventListener('DOMContentLoaded', () => {
   $('chonCap').onchange = e => { TrangThai.cap = e.target.value; BaoCao.ve(); if (Api.coToken()) chay(async () => { await taiPhieuCham(); if (TrangThai.tcDangChon) chonTieuChi(TrangThai.tcDangChon); }); else if (TrangThai.tcDangChon) chonTieuChi(TrangThai.tcDangChon); };
   $('nutDangXuat').onclick = () => { try { google.accounts.id.disableAutoSelect(); } catch (e) { } Api.datToken(''); location.reload(); };
   $('formMC').onsubmit = nopMC;
+  $('nutKhaiBaoNam').onclick = khaiBaoNamMoi;
   $('nutHuySua').onclick = huySua;
   $('formMC').tieuChi.addEventListener('input', veMaDuKien);
   $('locMC').oninput = veMinhChung;

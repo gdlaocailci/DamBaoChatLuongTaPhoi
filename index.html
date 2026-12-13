@@ -98,6 +98,13 @@
       </details>
       <form id="formMC" class="khung luoi">
         <label class="rong o-nam-hoc" data-hd="namHoc"><span class="tieu-de-o">Năm học của minh chứng <b class="bat-buoc">*</b></span><select name="namHoc" id="chonNamHocMC" required><option value="">Đăng nhập để chọn năm học</option></select></label>
+        <div id="khoiKhaiBaoNam" class="rong khai-bao-nam an">
+          <b>Khai báo năm học mới</b> <span class="ghichu">(chỉ quản trị thấy)</span><br>
+          <input id="oNamMoi" placeholder="Ví dụ: 2027-2028" maxlength="9" size="12">
+          <label class="o-dat-hh"><input type="checkbox" id="datNamHienHanh"> Đặt làm năm học hiện hành</label>
+          <button type="button" id="nutKhaiBaoNam" class="phu-nut nho">Khai báo</button>
+          <small class="ghichu">Phần mềm tạo thư mục Drive và phiếu chấm cho năm học này. Nhập năm học trước (ví dụ 2025-2026) để bổ sung minh chứng của năm đó.</small>
+        </div>
         <label class="rong" data-hd="tieuChi"><span class="tieu-de-o">Tiêu chí sử dụng <b class="bat-buoc">*</b> (tiêu chí đầu tiên dùng để cấp mã)</span><input name="tieuChi" placeholder="Ví dụ: 1.1, 1.4" required></label>
         <p id="maDuKien" class="rong ma-du-kien">Nhập tiêu chí để xem mã minh chứng sẽ được cấp.</p>
         <label class="rong goi-y-ten" data-hd="goiY"><span class="tieu-de-o">Chọn nhanh tên minh chứng (gợi ý theo Thông tư 57 và tham khảo)</span><select id="chonGoiYMC"><option value="">Đang tải gợi ý…</option></select></label>
