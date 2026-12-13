@@ -9,6 +9,8 @@ Phần mềm tự đánh giá chất lượng giáo dục và quản lý hồ s�
 | `index.html`, `style.css`, `app.js`, `api.js` | Giao diện web (chạy trên GitHub Pages hoặc máy chủ tĩnh) |
 | `ketnoi.js` | Cấu hình: Google Client ID, URL Web App. Không ghi mật khẩu, mã PIN, danh sách email (kho công khai) |
 | `danh_muc_tt57.json` | 15 tiêu chí Phụ lục II (chép nguyên văn), minh chứng gợi ý, dữ liệu định lượng chính, yêu cầu thành phần |
+| `hannop.js` | Hạn nộp minh chứng theo tiêu chí: nhãn màu, khung cảnh báo đầu trang, bảng đặt hạn (tab Tổng quan) |
+| `goi_y_minh_chung.js`, `nhapmc.js` | Gợi ý tên minh chứng bổ sung theo tiêu chí; hộp chọn nhanh và hướng dẫn từng ô ở Kho minh chứng |
 | `soanthao.js`, `baocao.js` | Trợ lý soạn thảo: khung mô tả hiện trạng, kiểm tra trích dẫn mã minh chứng, Báo cáo tự đánh giá theo Mẫu số 1 Phụ lục V |
 
 ## Triển khai
@@ -35,3 +37,14 @@ Máy chủ xác thực từng yêu cầu bằng ID token Google và phân quyề
 - **Tab Soạn báo cáo:** nhập Phần I (thông tin chung, bối cảnh, quá trình tự đánh giá), đánh giá chung từng tiêu chuẩn, Phần III (khái quát, kiến nghị). Bản nháp lưu trên trình duyệt theo năm học và cấp học. Phần II lấy từ phiếu chấm; bảng tổng hợp, mức đạt (Điều 5 khoản 3) và danh mục minh chứng (chỉ minh chứng đã duyệt, mã có liên kết điện tử) tự động.
 - Nút **Rà soát trước khi in**, **Xem trước**, **Tải về Word** (.doc, mở bằng Word rồi lưu .docx nếu cần), **In / lưu PDF**.
 - Không cần triển khai lại Apps Script: trợ lý chỉ dùng các chức năng máy chủ đã có.
+
+## Hạn nộp minh chứng và email nhắc
+
+- Quản trị đặt hạn ở tab **Tổng quan > Hạn nộp minh chứng theo tiêu chí** (lưu ở trang `HAN_NOP`, tự tạo). Thành viên Hội đồng chỉ đánh dấu "Đã đủ minh chứng" cho tiêu chí được phân công.
+- Nhãn: Còn hạn (xanh dương), Sắp đến hạn (vàng, mặc định còn 7 ngày trở xuống; đổi ở `CAU_HINH`, tham số `SO_NGAY_CANH_BAO_HAN`), Hôm nay là hạn (cam), Quá hạn (đỏ), Đã đủ (xanh lá).
+- Email nhắc (mã `HanNop.gs`): nút "Gửi email nhắc ngay" trên web, hoặc trình đơn bảng tính **Kiểm định TT57 > Bật email nhắc hạn nộp hằng ngày** (khoảng 7 giờ sáng; nhắc khi còn 7, 3, 1, 0 ngày và cứ 3 ngày một lần khi quá hạn). Người nhận: thành viên Hội đồng được phân công tiêu chí và email ghi thêm ở cột "Email nhận nhắc thêm". Địa chỉ trang web trong thư lấy từ tham số `DIA_CHI_WEB` (nếu có).
+
+## Gợi ý minh chứng và hướng dẫn nhập
+
+- `goi_y_minh_chung.js` bổ sung khoảng 270 tên loại minh chứng thường có ở trường (chỉ là tên loại, không phải quy định), gộp với gợi ý Thông tư và mục "Đề xuất" của `danh_muc_tt57.json`.
+- Ở Kho minh chứng: gõ tiêu chí, chọn trong hộp "Chọn nhanh tên minh chứng" để điền sẵn tên và ý đáp ứng; ô Tên vẫn gõ tự do (có danh sách gõ gợi ý). Mỗi ô có dòng ví dụ và nút ⓘ giải thích; nội dung hướng dẫn sửa trong `nhapmc.js`.
