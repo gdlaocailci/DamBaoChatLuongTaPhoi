@@ -58,7 +58,7 @@ const NhapMC = (() => {
   function veGoiY() {
     const dm = TrangThai.danhMuc, sel = $('chonGoiYMC'); if (!dm || !sel) return;
     const f = $('formMC'), ma = tcDau(), cap = f.cap.value;
-    const dsTC = ma ? dm.tieuChi.filter(c => c.ma === ma) : dm.tieuChi;
+    const dsTC = ma ? dm.tieuChi.filter(c => c.ma === ma) : dm.tieuChi.filter(c => duocNopTC(c.ma));   // chỉ tiêu chí được giao
     const dong = x => `<option value="${x.c}|${x.i}">${esc(x.ten)} (ý ${esc(x.yeuCau.join(', '))}; ${esc(MOC_HAN[mocHinhThanh(x.ten)].ten.toLowerCase())}${x.cap !== 'Chung' ? '; ' + x.cap : ''})</option>`;
     let tong = 0, html = '', ten = new Set();
     dsTC.forEach(c => {
@@ -69,7 +69,7 @@ const NhapMC = (() => {
         `<optgroup label="Gợi ý tham khảo thường có ở nhà trường – ${tk.length} mục">${tk.map(dong).join('')}</optgroup>`;
       else html += `<optgroup label="Tiêu chí ${c.ma}. ${esc(c.ten)}">${tt.concat(tk).map(dong).join('')}</optgroup>`;
     });
-    sel.innerHTML = `<option value="">${ma ? `— Chọn tên minh chứng gợi ý cho tiêu chí ${ma} (${tong} mục) —` : `— Chưa gõ tiêu chí: chọn trong ${tong} gợi ý của cả 15 tiêu chí —`}</option>` + html;
+    sel.innerHTML = `<option value="">${ma ? `— Chọn tên minh chứng gợi ý cho tiêu chí ${ma} (${tong} mục) —` : `— Chưa gõ tiêu chí: chọn trong ${tong} gợi ý của ${dsTC.length === 15 ? 'cả 15' : dsTC.length} tiêu chí —`}</option>` + html;
     $('dsTenGoiY').innerHTML = [...ten].map(t => `<option value="${esc(t)}">`).join('');
   }
 

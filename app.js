@@ -25,6 +25,25 @@ function duocSuaTC(ma) {
   const ds = String(t.phanCong).split(',').map(s => s.trim());
   return ds.includes('Tất cả') || ds.includes(ma);
 }
+/** Cùng quy tắc với máy chủ (phamViNopMC_): null = nộp mọi tiêu chí; mảng = chỉ các tiêu chí được giao. */
+function phamViNopMC() {
+  const t = TrangThai.toi; if (!t || t.vaiTro === 'QUAN_TRI') return null;
+  const ds = String(t.phanCong || '').split(',').map(s => s.trim()).filter(Boolean);
+  if (ds.includes('Tất cả') || (t.vaiTro === 'NOP_MC' && !ds.length)) return null;
+  return ds;
+}
+function duocNopTC(ma) { const pv = phamViNopMC(); return !pv || pv.includes(ma); }
+/** Cùng quy tắc với máy chủ (lyDoNgoaiPhanCong_). tcCu = [] khi nộp mới. */
+function lyDoNgoaiPhanCong(tcCu, tcMoi) {
+  const pv = phamViNopMC(); if (!pv) return '';
+  if (!pv.length) return 'Tài khoản chưa được phân công tiêu chí nào nên chưa nộp, sửa minh chứng được. Đề nghị Quản trị phân công tiêu chí.';
+  const ngoai = ds => ds.filter(t => !pv.includes(t)), giao = ' Đồng chí được phân công tiêu chí: ' + pv.join(', ') + '.';
+  if (!tcCu.length) { const n = ngoai(tcMoi); return n.length ? 'Không nộp được minh chứng cho tiêu chí ' + n.join(', ') + ' vì chưa được phân công.' + giao : ''; }
+  if (ngoai([tcCu[0]]).length) return 'Minh chứng này thuộc tiêu chí ' + tcCu[0] + ', đồng chí chưa được phân công nên không sửa được.' + giao;
+  const n = ngoai(tcMoi.filter(t => !tcCu.includes(t)).concat(tcCu.filter(t => !tcMoi.includes(t))));
+  return n.length ? 'Không thêm hoặc bỏ được tiêu chí ' + n.join(', ') + ' vì chưa được phân công.' + giao : '';
+}
+const dsTCcua = r => String(r['Tiêu chí sử dụng'] || '').split(',').map(s => s.trim()).filter(Boolean);
 function nhanMuc(m) {
   if (m === 0) return '<span class="nhan m0">Không đạt</span>';
   if (m === 1) return '<span class="nhan m1">Mức 1</span>';
@@ -183,7 +202,7 @@ function veLuaChonMC(c, dsMC) {
     return `<tr><td class="y"><b>M${muc}.${y[1]}</b> ${co.has(y) ? '<span class="nhan m2">Đã có MC</span>' : '<span class="nhan chua">Chưa có MC</span>'}<br>${esc(noiDung)}</td><td>${lc.length ? '<ul class="lc">' + lc.map(x => `<li>
       <span class="nhan ${x.nguon === 'Thông tư' ? 'tt' : 'dx'}">${x.nguon === 'Thông tư' ? 'Thông tư' : 'Đề xuất'}</span> ${esc(x.ten)}
       <span class="ghichu">(${esc(dm.dangMinhChung[x.dang])}${x.cap !== 'Chung' ? '; chỉ ' + x.cap : ''})</span> ${nhanDT(x)}
-      ${Api.coToken() ? `<button type="button" class="phu-nut nho dungMC" data-i="${x.i}">Nộp theo mẫu này</button>` : ''}</li>`).join('') + '</ul>' : '<span class="ghichu">Không có lựa chọn phù hợp bộ lọc.</span>'}</td></tr>`;
+      ${Api.coToken() && duocNopTC(c.ma) ? `<button type="button" class="phu-nut nho dungMC" data-i="${x.i}">Nộp theo mẫu này</button>` : ''}</li>`).join('') + '</ul>' : '<span class="ghichu">Không có lựa chọn phù hợp bộ lọc.</span>'}</td></tr>`;
   }).join('');
   return `<details class="khung-lc" open><summary><b>Lựa chọn minh chứng theo từng ý yêu cầu</b> (${ds.length}/${c.luaChonMinhChung.length} phù hợp đơn vị)</summary>
     <p class="ghichu">Nhãn <span class="nhan tt">Thông tư</span> là gợi ý nguyên văn của Phụ lục II; nhãn <span class="nhan dx">Đề xuất</span> là minh chứng bổ sung để đơn vị tham khảo, không phải quy định. Việc gắn minh chứng với từng ý là đề xuất hỗ trợ chấm; đơn vị chọn minh chứng sẵn có, không bắt buộc đủ các mục. Đánh dấu đặc thù của đơn vị để hiện thêm lựa chọn phù hợp:</p>
@@ -354,9 +373,12 @@ function veMaDuKien() {
     o.innerHTML = `Đang sửa minh chứng <b>${esc(TrangThai.maDangSua)}</b>: mã giữ nguyên. Chọn tệp mới nếu muốn thay tệp cũ (tệp cũ chuyển vào thùng rác Drive, khôi phục được trong 30 ngày).`;
     o.className = 'rong ma-du-kien dang-sua'; return;
   }
-  const sai = ds.filter(x => !/^[1-4]\.[1-5]$/.test(x));
-  if (!ds.length) { o.textContent = 'Nhập tiêu chí để xem mã minh chứng sẽ được cấp.'; o.className = 'rong ma-du-kien'; return; }
+  const sai = ds.filter(x => !/^[1-4]\.[1-5]$/.test(x)), pv = Api.coToken() ? phamViNopMC() : null;
+  const giao = pv ? (pv.length ? ' Đồng chí được nộp minh chứng cho tiêu chí: ' + pv.join(', ') + '.' : ' Tài khoản chưa được phân công tiêu chí nào nên chưa nộp được minh chứng.') : '';
+  if (!ds.length) { o.textContent = 'Nhập tiêu chí để xem mã minh chứng sẽ được cấp.' + giao; o.className = 'rong ma-du-kien'; return; }
   if (sai.length) { o.textContent = 'Mã tiêu chí không hợp lệ: ' + sai.join(', ') + ' (dạng 1.1, 2.3...).'; o.className = 'rong ma-du-kien loi'; return; }
+  const lyDoPC = pv ? lyDoNgoaiPhanCong([], ds) : '';
+  if (lyDoPC) { o.textContent = lyDoPC; o.className = 'rong ma-du-kien loi'; return; }
   const ma = maKeTiep(TrangThai.minhChung.map(r => r['Mã minh chứng']), ds[0]);
   const daCo = TrangThai.minhChung.filter(r => String(r['Tiêu chí sử dụng']).split(',').map(s => s.trim()).includes(ds[0]))
     .sort((a, b) => soSanhMa(a['Mã minh chứng'], b['Mã minh chứng']));
@@ -373,11 +395,14 @@ function veMaDuKien() {
 function oMa(r) {
   return r['Liên kết'] ? `<a href="${esc(r['Liên kết'])}" target="_blank" rel="noopener">${esc(r['Mã minh chứng'])}</a>` : esc(r['Mã minh chứng']);
 }
-/** Cùng quy tắc với máy chủ (lyDoKhongSuaMC_): Hội đồng, Quản trị sửa mọi minh chứng; người nộp sửa minh chứng của mình đang chờ duyệt. */
+/** Cùng quy tắc với máy chủ (lyDoKhongSuaMC_, lyDoNgoaiPhanCong_): Quản trị sửa mọi minh chứng; Hội đồng sửa minh chứng
+ *  có tiêu chí đầu thuộc phạm vi được giao; người nộp sửa minh chứng của mình đang chờ duyệt. */
 function duocSuaMC(r) {
   const t = TrangThai.toi; if (!t || !Api.coToken()) return false;
   const daChot = String(TrangThai.tongQuan?.cauHinh?.namHocDaChot || '').split(',').map(s => s.trim()).includes(r['Năm học']);
   if (daChot) return false;
+  const tc = dsTCcua(r), pv = phamViNopMC();
+  if (pv && (!tc.length || !pv.includes(tc[0]))) return false;
   if (laHoiDong()) return true;
   return t.vaiTro === 'NOP_MC' && String(r['Người nộp']).toLowerCase() === String(t.email).toLowerCase() && r['Trạng thái'] === 'Chờ duyệt';
 }
@@ -446,6 +471,9 @@ async function nopMC(ev) {
   const f = ev.target, d = Object.fromEntries(new FormData(f));
   d.tieuChi = d.tieuChi.split(',').map(s => s.trim()).filter(s => /^[1-4]\.[1-5]$/.test(s));
   if (!d.tieuChi.length) { bao('Tiêu chí không hợp lệ (dạng 1.1, 2.3...).', true); return; }
+  const rCu = TrangThai.maDangSua ? TrangThai.minhChung.find(x => x['Mã minh chứng'] === TrangThai.maDangSua) : null;
+  const lyDoPC = lyDoNgoaiPhanCong(rCu ? dsTCcua(rCu) : [], d.tieuChi);
+  if (lyDoPC) { bao(lyDoPC, true); return; }
   if (d.nguon === 'Bản giấy' && !d.viTriGiay) { bao('Minh chứng bản giấy phải ghi rõ vị trí lưu trữ (Phụ lục IV).', true); return; }
   const yDU = String(d.yDapUng || '').toLowerCase().split(/[\s,;]+/).filter(Boolean);
   if (yDU.some(y => !/^[12][a-e]$/.test(y))) { bao('Ý đáp ứng ghi dạng 1a, 1b, 2a... cách nhau dấu cách.', true); return; }
