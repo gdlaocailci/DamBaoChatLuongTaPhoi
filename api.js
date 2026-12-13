@@ -32,15 +32,25 @@ const Api = (() => {
     const batDau = performance.now();
     const thamSo = Object.assign({ action }, phien ? { phien } : { idToken }, duLieu);
     let res;
-    if (ghi) {
-      // text/plain để trình duyệt không gửi yêu cầu preflight (Apps Script không hỗ trợ OPTIONS)
-      res = await fetch(KET_NOI.WEB_APP_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(thamSo) });
-    } else {
-      const qs = new URLSearchParams();
-      Object.keys(thamSo).forEach(k => { if (thamSo[k] !== undefined && thamSo[k] !== '') qs.set(k, thamSo[k]); });
-      res = await fetch(KET_NOI.WEB_APP_URL + '?' + qs.toString());
+    try {
+      if (ghi) {
+        // text/plain để trình duyệt không gửi yêu cầu preflight (Apps Script không hỗ trợ OPTIONS)
+        res = await fetch(KET_NOI.WEB_APP_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(thamSo) });
+      } else {
+        const qs = new URLSearchParams();
+        Object.keys(thamSo).forEach(k => { if (thamSo[k] !== undefined && thamSo[k] !== '') qs.set(k, thamSo[k]); });
+        const url = KET_NOI.WEB_APP_URL + '?' + qs.toString();
+        // Đọc dữ liệu: mạng chập chờn thì thử lại một lần (ghi dữ liệu không thử lại để tránh ghi hai lần)
+        try { res = await fetch(url); } catch (e) { await new Promise(r => setTimeout(r, 1500)); res = await fetch(url); }
+      }
+    } catch (e) {
+      throw new Error('Không kết nối được máy chủ Apps Script (' + e.message + '). Thường do: (1) mã .gs vừa dán bị thiếu/lỗi ' +
+        'hoặc chưa bấm Triển khai "Phiên bản mới"; (2) mạng hoặc ứng dụng đang mở trang chặn địa chỉ script.google.com. ' +
+        'Kiểm tra: mở địa chỉ ' + KET_NOI.WEB_APP_URL + '?action=danhMuc trong Chrome, nếu thấy chữ "ok":true là máy chủ chạy tốt.');
     }
-    const kq = await res.json();
+    let kq;
+    try { kq = await res.json(); }
+    catch (e) { throw new Error('Máy chủ Apps Script trả về trang lỗi thay vì dữ liệu. Hãy mở địa chỉ ' + KET_NOI.WEB_APP_URL + '?action=danhMuc trong Chrome để xem lỗi.'); }
     ghiThoiGian(action, batDau, kq.ms);
     if (!kq.ok) throw new Error(kq.loi || 'Lỗi máy chủ.');
     return kq.duLieu;
