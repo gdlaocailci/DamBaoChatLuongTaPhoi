@@ -26,6 +26,8 @@ Máy chủ xác thực từng yêu cầu bằng ID token Google và phân quyề
 
 **Tốc độ.** Khi mở trang sau đăng nhập, web gọi máy chủ một lần (`khoiDong`) thay cho 6 lần; sau khi lưu phiếu chấm, nộp/sửa/duyệt minh chứng, phân quyền, hạn nộp, máy chủ trả luôn dữ liệu mới nên web không phải tải lại. Trong một yêu cầu, máy chủ chỉ mở bảng tính một lần; trang `CAU_HINH` và `PHAN_QUYEN` được nhớ tạm tối đa 2 phút, xóa ngay khi phần mềm ghi vào hai trang này hoặc khi sửa tay trên bảng tính (hàm `onEdit`, cần mã gắn với bảng tính). Ảnh chụp lớn hơn 1,5 MB được thu nhỏ (cạnh dài 2400 px, JPG) trước khi tải lên, trừ khi bỏ chọn ô "Tự giảm dung lượng ảnh". Thời gian từng lần gọi máy chủ hiện trong Console của trình duyệt (F12), dòng `[Tốc độ]`.
 
+**Đăng nhập một lần (SSO).** Mở lại trang là tự vào bằng tài khoản Google đã dùng lần trước; phiên Google (khoảng 1 giờ) sắp hết thì web tự xin phiên mới, không bắt bấm lại. Không lưu mật khẩu hay mã đăng nhập trên máy; bấm "Đăng xuất" thì tắt tự vào cho tới lần đăng nhập tay sau. Tắt tính năng: `TU_DONG_DANG_NHAP: false` trong `ketnoi.js`. Chỉ nhận tài khoản của tổ chức (Google Workspace): thêm dòng `SSO_TEN_MIEN` | `tentruong.edu.vn` vào trang `CAU_HINH` (nhiều tên miền cách nhau dấu phẩy, để trống là như cũ); máy chủ kiểm tra mục tên miền do Google ký, tài khoản `ADMIN_EMAIL` luôn được vào.
+
 ## Danh mục lựa chọn minh chứng theo đặc thù đơn vị
 
 - Mỗi tiêu chí trong `danh_muc_tt57.json` có trường `luaChonMinhChung`: tên minh chứng, các ý yêu cầu đáp ứng (1a = Mức 1 ý a), cấp, đặc thù đơn vị phù hợp, dạng minh chứng, nguồn.
