@@ -486,14 +486,56 @@ async function nopMC(ev) {
 }
 
 // ---------- Khởi động ----------
-function khoiTaoDangNhap() {
-  if (!window.google?.accounts?.id) { setTimeout(khoiTaoDangNhap, 300); return; }
-  google.accounts.id.initialize({
-    client_id: KET_NOI.GOOGLE_CLIENT_ID,
-    callback: r => { Api.datToken(r.credential); sauDangNhap(); }
-  });
-  google.accounts.id.renderButton($('nutDangNhap'), { theme: 'outline', shape: 'rectangular', size: 'large', text: 'signin_with' });
-}
+/**
+ * Đăng nhập Google. Đăng nhập một lần (SSO, bật bằng KET_NOI.TU_DONG_DANG_NHAP):
+ * - mở lại trang: Google tự đưa phiên của tài khoản đã dùng lần trước (không lưu mật khẩu hay mã đăng nhập trên máy);
+ * - phiên Google chỉ dùng được khoảng 1 giờ: sắp hết hạn thì tự xin phiên mới, không bắt bấm lại;
+ * - bấm "Đăng xuất" thì tắt tự đăng nhập cho đến lần đăng nhập tay tiếp theo.
+ * Máy chủ vẫn kiểm tra chữ ký Google của mọi phiên; trình duyệt không tự quyết quyền.
+ */
+const DangNhap = (() => {
+  let choLamMoi = null, henGio = null;
+  const batSSO = () => KET_NOI.TU_DONG_DANG_NHAP !== false;
+  function hanPhien(t) {   // thời điểm hết hạn (ms), chỉ để hẹn giờ gia hạn
+    try { return JSON.parse(atob(t.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))).exp * 1000; } catch (e) { return 0; }
+  }
+  function nhan(r) {
+    Api.datToken(r.credential);
+    henGiaHan(r.credential);
+    if (choLamMoi) { const xong = choLamMoi; choLamMoi = null; xong(true); return; }   // gia hạn: không tải lại trang
+    sauDangNhap();
+  }
+  function henGiaHan(t) {
+    clearTimeout(henGio);
+    const h = hanPhien(t); if (!batSSO() || !h) return;
+    henGio = setTimeout(() => lamMoi(), Math.max(60000, h - Date.now() - 5 * 60000));   // trước khi hết hạn 5 phút
+  }
+  /** Xin phiên mới từ Google; trả true nếu có. */
+  let dangLamMoi = null;   // nhiều yêu cầu cùng hết hạn thì dùng chung một lần xin phiên
+  function lamMoi() {
+    if (!batSSO() || !window.google?.accounts?.id) return Promise.resolve(false);
+    if (dangLamMoi) return dangLamMoi;
+    dangLamMoi = new Promise(xong => {
+      choLamMoi = xong;
+      try { google.accounts.id.prompt(); } catch (e) { }
+      setTimeout(() => { if (choLamMoi === xong) { choLamMoi = null; xong(false); } }, 20000);
+    }).finally(() => { dangLamMoi = null; });
+    return dangLamMoi;
+  }
+  function khoiTao() {
+    if (!window.google?.accounts?.id) { setTimeout(khoiTao, 300); return; }
+    google.accounts.id.initialize({
+      client_id: KET_NOI.GOOGLE_CLIENT_ID,
+      callback: nhan,
+      auto_select: batSSO(),
+      itp_support: true,
+      use_fedcm_for_prompt: true
+    });
+    google.accounts.id.renderButton($('nutDangNhap'), { theme: 'outline', shape: 'rectangular', size: 'large', text: 'signin_with' });
+    if (batSSO()) { Api.datLamMoi(lamMoi); google.accounts.id.prompt(); }   // tự đăng nhập bằng tài khoản đã dùng
+  }
+  return { khoiTao };
+})();
 
 document.addEventListener('DOMContentLoaded', () => {
   veTieuDeDaNho();
@@ -535,7 +577,7 @@ document.addEventListener('DOMContentLoaded', () => {
   PhanQuyen.khoiTao();
   NhapMC.khoiTao();
   chay(async () => { await taiDanhMuc(); BaoCao.ve(); });
-  khoiTaoDangNhap();
+  DangNhap.khoiTao();
 });
 
 async function taiDuLieu() {
