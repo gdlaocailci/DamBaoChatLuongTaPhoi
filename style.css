@@ -156,6 +156,7 @@ small.hd-chi-tiet { display: block; background: #f0f9ff; border-left: 3px solid 
 .goi-y-ten select { background: #fefce8; border-color: #facc15; }
 .nhan.han-du-moc { background: #dcfce7; color: #166534; }
 table.bang-moc { margin: 6px 0; font-size: 13px; } table.bang-moc td, table.bang-moc th { padding: 4px 6px; }
+table.bang-lc thead th { text-align: center; vertical-align: middle; }
 .han-chi-tiet { flex-direction: column; align-items: stretch; }
 .moc-han { flex-wrap: wrap; margin-bottom: 8px; } .moc-han label.dong { align-items: center; gap: 4px; }
 small.moc-ten { color: #075985; font-size: 12.5px; }
