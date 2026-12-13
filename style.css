@@ -22,6 +22,9 @@ header h1 { margin: 0 0 3px; font-size: 20px; font-weight: 700; line-height: 1.4
 .chon-cap select option { color: #1f2937; }
 #khoiNguoiDung { display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 5px 0 5px; border-radius: 10px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2); min-width: 0; }
 #khoiNguoiDung.an { display: none; }
+.khoi-dang-nhap { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
+button.nut-chuyen-trang { margin: 0; padding: 0 2px; height: auto; border: 0; background: none; color: #c7d4f0; font-size: 11.5px; text-decoration: underline; cursor: pointer; box-shadow: none; }
+button.nut-chuyen-trang:hover { color: #f3d27a; background: none; }
 .chu-cai { flex: none; width: 32px; height: 32px; border-radius: 50%; background: #f3d27a; color: #0f2a5c; display: grid; place-items: center; font-weight: 700; font-size: 14px; }
 .ten-vt { display: flex; flex-direction: column; line-height: 1.25; font-size: 13.5px; min-width: 0; max-width: 200px; }
 .ten-vt b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
