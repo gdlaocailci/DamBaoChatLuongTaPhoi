@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tự đánh giá chất lượng giáo dục – Thông tư 57/2026/TT-BGDĐT</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="preload" href="danh_muc_tt57.json" as="fetch" crossorigin>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
   <script src="ketnoi.js"></script>
   <script src="api.js"></script>
@@ -113,6 +114,7 @@
         <label data-hd="cap"><span class="tieu-de-o">Cấp áp dụng <b class="bat-buoc">*</b></span><select name="cap"><option>TH</option><option>THCS</option><option>Chung</option></select></label>
         <label data-hd="nguon"><span class="tieu-de-o">Nguồn <b class="bat-buoc">*</b></span><select name="nguon"><option>Drive</option><option>Sổ điện tử</option><option>CSDL ngành</option><option>Bản giấy</option></select></label>
         <label data-hd="tep"><span class="tieu-de-o">Tệp (tối đa khoảng 20 MB)</span><input type="file" name="tep"></label>
+        <label data-hd="nenAnh"><span class="tieu-de-o"><span><input type="checkbox" name="nenAnh" checked> Tự giảm dung lượng ảnh chụp lớn để tải lên nhanh</span></span></label>
         <label data-hd="lienKet"><span class="tieu-de-o">Liên kết (nếu đã có trên Drive)</span><input name="lienKet" placeholder="https://drive.google.com/..."></label>
         <label data-hd="viTriGiay"><span class="tieu-de-o">Vị trí bản giấy</span><input name="viTriGiay" placeholder="Phòng Hiệu trưởng, tủ số 2, ngăn 3"></label>
         <label class="rong" data-hd="yDapUng"><span class="tieu-de-o">Ý đáp ứng của tiêu chí đầu tiên (không bắt buộc)</span><input name="yDapUng" placeholder="1a 2b"></label>

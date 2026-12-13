@@ -53,8 +53,16 @@ const HanNop = (() => {
   const duocDanhDauDu = ma => duocSuaTC(ma);   // Quản trị hoặc Hội đồng được phân công
 
   async function tai() {
-    duLieu = await Api.goi('hanNop');
+    dat(await Api.goi('hanNop'));
+  }
+  /** Nhận dữ liệu hạn nộp đã có sẵn (máy chủ trả kèm khi mở trang hoặc khi lưu). */
+  function dat(d) {
+    duLieu = d;
     veTatCa();
+  }
+  /** Sau khi lưu: dùng dữ liệu trả kèm nếu có, không thì tải lại như trước. */
+  async function capNhat(kq) {
+    if (kq && kq.hanNop) dat(kq.hanNop); else await tai();
   }
   function veTatCa() {
     veBanner(); veQuanLy(); veDsTieuChi();
@@ -106,10 +114,11 @@ const HanNop = (() => {
     const o = $('chonDaDu'); if (!o) return;
     o.onchange = () => chay(async () => {
       const h = duLieu.han[maTC] || {};
+      let kq = null;
       try {
-        await Api.goi('luuHanNop', { dsTieuChi: [{ maTC, han: h.han || '', emailThem: h.emailThem || '', ghiChu: h.ghiChu || '', daDu: o.checked }] }, true);
+        kq = await Api.goi('luuHanNop', { dsTieuChi: [{ maTC, han: h.han || '', emailThem: h.emailThem || '', ghiChu: h.ghiChu || '', daDu: o.checked }] }, true);
         bao(o.checked ? `Đã đánh dấu tiêu chí ${maTC} đủ minh chứng.` : `Đã bỏ đánh dấu đủ minh chứng của tiêu chí ${maTC}.`);
-      } finally { await tai(); }
+      } finally { await capNhat(kq); }
     });
   }
 
@@ -168,8 +177,9 @@ const HanNop = (() => {
           ghiChu: qt ? tr.querySelector('.oGhiChu').value : (h.ghiChu || '') };
       });
       const nut = $('nutLuuHan'); nut.disabled = true;
-      try { await Api.goi('luuHanNop', qt ? { dsTieuChi: ds, moc } : { dsTieuChi: ds }, true); bao('Đã lưu.'); }
-      finally { await tai(); }
+      let kq = null;
+      try { kq = await Api.goi('luuHanNop', qt ? { dsTieuChi: ds, moc } : { dsTieuChi: ds }, true); bao('Đã lưu.'); }
+      finally { await capNhat(kq); }
     });
     if ($('nutGuiNhac')) $('nutGuiNhac').onclick = () => chay(async () => {
       if (!window.confirm('Gửi email nhắc cho người phụ trách các tiêu chí sắp đến hạn hoặc quá hạn (chưa đánh dấu Đã đủ)?')) return;
@@ -178,5 +188,5 @@ const HanNop = (() => {
     });
   }
 
-  return { tai, nhan, oChiTiet, ganChiTiet, veTatCa, trangThai, moTaMoc, doiNgay };
+  return { tai, dat, nhan, oChiTiet, ganChiTiet, veTatCa, trangThai, moTaMoc, doiNgay };
 })();

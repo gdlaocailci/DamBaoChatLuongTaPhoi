@@ -123,9 +123,13 @@ function chonTieuChi(ma) {
     const d = Object.fromEntries(new FormData(f));
     if (d.kq2 === 'Đạt' && d.kq1 !== 'Đạt') { bao('Chỉ xét Mức 2 khi Mức 1 đạt.', true); return; }
     chay(async () => {
-      const kq = await Api.goi('luuPhieuCham', Object.assign(d, { namHoc: namHoc(), cap: TrangThai.cap, maTC: ma }), true);
+      const cap = TrangThai.cap;
+      const kq = await Api.goi('luuPhieuCham', Object.assign(d, { namHoc: namHoc(), cap, maTC: ma }), true);
       bao(`Đã lưu tiêu chí ${ma}. Mức đạt: ${kq.mucDat === '' ? 'chưa xác định' : kq.mucDat}.`);
-      await taiPhieuCham(); chonTieuChi(ma);
+      // Máy chủ mới trả luôn phiếu chấm đã cập nhật: không phải gọi thêm một lần nữa.
+      if (Array.isArray(kq.phieuCham) && cap === TrangThai.cap) { TrangThai.phieuCham = kq.phieuCham; veDsTieuChi(); veTienDo(); }
+      else await taiPhieuCham();
+      chonTieuChi(ma);
     });
   };
 }
@@ -204,8 +208,15 @@ async function taiPhieuCham() {
   veDsTieuChi(); veTienDo();
 }
 async function taiMinhChung() {
-  TrangThai.minhChung = await Api.goi('minhChung', {});
+  datMinhChung(await Api.goi('minhChung', {}));
+}
+function datMinhChung(ds) {
+  TrangThai.minhChung = ds;
   veMinhChung(); HanNop.veTatCa();
+}
+/** Sau khi ghi: dùng danh mục minh chứng máy chủ trả kèm; máy chủ cũ không trả thì tải lại như trước. */
+async function capNhatMinhChung(kq) {
+  if (Array.isArray(kq?.dsMinhChung)) datMinhChung(kq.dsMinhChung); else await taiMinhChung();
 }
 function veTienDo() {
   const ds = TrangThai.phieuCham;
@@ -253,26 +264,51 @@ function veTieuDeDaNho() {
   veTieuDe(c.ten, c.nam, false);
 }
 
+/**
+ * Mở trang sau đăng nhập. Máy chủ mới: MỘT yêu cầu "khoiDong" trả đủ dữ liệu (người dùng, tổng quan, phiếu chấm,
+ * minh chứng, dữ liệu định lượng, hạn nộp). Máy chủ cũ chưa có "khoiDong": gọi từng phần như trước.
+ */
 async function sauDangNhap() {
   await chay(async () => {
+    let kd = null;
+    try { kd = await Api.goi('khoiDong', { cap: TrangThai.cap }); }
+    catch (e) { if (!/Không có chức năng/.test(e.message)) throw e; }
+    if (kd) return apDungKhoiDong(kd);
     TrangThai.toi = await Api.goi('toiLaAi');
     veNguoiDung();
     TrangThai.tongQuan = await Api.goi('tongQuan');
-    const ch = TrangThai.tongQuan.cauHinh;
-    veTieuDe(ch.tenTruong, ch.namHoc, true);
-    const sel = $('chonCap');
-    [...sel.options].forEach(o => o.disabled = !ch.capHoc.includes(o.value));
-    if (!ch.capHoc.includes(TrangThai.cap)) { TrangThai.cap = ch.capHoc[0]; sel.value = TrangThai.cap; }
-    document.querySelectorAll('.can-quyen').forEach(b => b.disabled = !laHoiDong());
-    $('tabPhanQuyen').classList.toggle('an', !laQuanTri());
-    $('nutDongBo').disabled = !laQuanTri();
-    veChonNamHocMC();
-    veKetLuan();
+    apDungTongQuan();
     await Promise.all([taiPhieuCham(), taiMinhChung(), taiDuLieu().catch(() => {}),
       HanNop.tai().catch(e => bao('Chưa đọc được hạn nộp minh chứng: ' + e.message + ' (cần cập nhật mã Apps Script).', true))]);
     if (TrangThai.tcDangChon) chonTieuChi(TrangThai.tcDangChon);
     BaoCao.ve();
   });
+}
+function apDungKhoiDong(kd) {
+  TrangThai.toi = kd.toi;
+  veNguoiDung();
+  TrangThai.tongQuan = kd.tongQuan;
+  apDungTongQuan();
+  TrangThai.phieuCham = kd.cap === TrangThai.cap ? kd.phieuCham : [];
+  datMinhChung(kd.minhChung);
+  if (kd.cap !== TrangThai.cap) chay(taiPhieuCham);   // người dùng đổi cấp học trong lúc đang tải
+  if (kd.duLieu) veDuLieu(kd.duLieu);
+  if (kd.hanNop) HanNop.dat(kd.hanNop);
+  else bao('Chưa đọc được hạn nộp minh chứng: ' + (kd.loiHanNop || '') + ' (cần cập nhật mã Apps Script).', true);
+  if (TrangThai.tcDangChon) chonTieuChi(TrangThai.tcDangChon);
+  BaoCao.ve();
+}
+function apDungTongQuan() {
+  const ch = TrangThai.tongQuan.cauHinh;
+  veTieuDe(ch.tenTruong, ch.namHoc, true);
+  const sel = $('chonCap');
+  [...sel.options].forEach(o => o.disabled = !ch.capHoc.includes(o.value));
+  if (!ch.capHoc.includes(TrangThai.cap)) { TrangThai.cap = ch.capHoc[0]; sel.value = TrangThai.cap; }
+  document.querySelectorAll('.can-quyen').forEach(b => b.disabled = !laHoiDong());
+  $('tabPhanQuyen').classList.toggle('an', !laQuanTri());
+  $('nutDongBo').disabled = !laQuanTri();
+  veChonNamHocMC();
+  veKetLuan();
 }
 
 // ---------- Nộp minh chứng ----------
@@ -379,6 +415,28 @@ function huySua() {
   veChonNamHocMC();
   veMaDuKien();
 }
+/**
+ * Giảm dung lượng ảnh chụp lớn trước khi tải lên (người dùng có thể bỏ chọn ô "Tự giảm dung lượng ảnh").
+ * Chỉ ảnh JPG/PNG/WebP trên 1,5 MB; thu về cạnh dài tối đa 2400 px, JPG chất lượng 0,85.
+ * Ảnh mới không nhỏ hơn rõ rệt (dưới 80% ảnh gốc) hoặc trình duyệt không xử lý được thì giữ nguyên ảnh gốc.
+ */
+const NEN_ANH = { nguong: 1.5 * 1024 * 1024, canhDai: 2400, chatLuong: 0.85 };
+async function giamDungLuongAnh(tep) {
+  if (!/^image\/(jpeg|png|webp)$/.test(tep.type) || tep.size <= NEN_ANH.nguong || !window.createImageBitmap) return tep;
+  try {
+    const anh = await createImageBitmap(tep, { imageOrientation: 'from-image' });
+    const tiLe = Math.min(1, NEN_ANH.canhDai / Math.max(anh.width, anh.height));
+    const cv = document.createElement('canvas');
+    cv.width = Math.round(anh.width * tiLe); cv.height = Math.round(anh.height * tiLe);
+    const g = cv.getContext('2d');
+    g.fillStyle = '#fff'; g.fillRect(0, 0, cv.width, cv.height);   // nền trắng cho ảnh PNG trong suốt
+    g.drawImage(anh, 0, 0, cv.width, cv.height);
+    anh.close?.();
+    const blob = await new Promise(ok => cv.toBlob(ok, 'image/jpeg', NEN_ANH.chatLuong));
+    if (!blob || blob.size > tep.size * 0.8) return tep;
+    return new File([blob], tep.name.replace(/\.[^.]+$/, '') + '.jpg', { type: 'image/jpeg' });
+  } catch (e) { return tep; }
+}
 function docTepBase64(tep) {
   return new Promise((ok, loi) => { const r = new FileReader(); r.onload = () => ok(r.result.split(',')[1]); r.onerror = loi; r.readAsDataURL(tep); });
 }
@@ -395,8 +453,15 @@ async function nopMC(ev) {
   delete d.yDapUng;
   d.hanChe = !!f.hanChe.checked;
   if (!TrangThai.maDangSua && !d.namHoc) { bao('Chọn năm học của minh chứng.', true); return; }
-  const tep = f.tep.files[0];
+  let tep = f.tep.files[0];
   delete d.tep;
+  const nenAnh = !!f.nenAnh?.checked;
+  delete d.nenAnh;
+  if (tep && nenAnh) {
+    const goc = tep.size;
+    tep = await giamDungLuongAnh(tep);
+    if (tep.size < goc) bao(`Đã giảm ảnh từ ${(goc / 1048576).toFixed(1)} MB xuống ${(tep.size / 1048576).toFixed(1)} MB, đang tải lên…`);
+  }
   if (tep) {
     if (tep.size > 20 * 1024 * 1024) { bao('Tệp lớn hơn 20 MB: hãy tải lên Drive rồi dán liên kết.', true); return; }
     d.tep = { ten: tep.name, mime: tep.type || 'application/octet-stream', base64: await docTepBase64(tep) };
@@ -404,16 +469,17 @@ async function nopMC(ev) {
   const nut = f.querySelector('button[type="submit"]'), sua = TrangThai.maDangSua;
   nut.disabled = true;
   await chay(async () => {
+    let kq;
     if (sua) {
-      const kq = await Api.goi('suaMinhChung', Object.assign(d, { ma: sua }), true);
+      kq = await Api.goi('suaMinhChung', Object.assign(d, { ma: sua }), true);
       bao('Đã lưu thay đổi minh chứng ' + kq.ma + (tep ? ' (đã thay tệp mới).' : '.'));
       huySua();
     } else {
-      const kq = await Api.goi('nopMinhChung', d, true);
+      kq = await Api.goi('nopMinhChung', d, true);
       bao('Đã nộp, mã minh chứng ' + kq.ma + ' (năm học ' + d.namHoc + ', chờ duyệt).');
       f.reset(); f.namHoc.value = d.namHoc;   // giữ năm học vừa chọn cho lần nộp tiếp
     }
-    await taiMinhChung();
+    await capNhatMinhChung(kq);
     if (TrangThai.tcDangChon) chonTieuChi(TrangThai.tcDangChon);
   });
   nut.disabled = false;
@@ -448,7 +514,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const ds = [...document.querySelectorAll('.chonMC:checked')].map(x => x.value);
     if (!ds.length) { bao('Chưa chọn minh chứng nào.', true); return; }
     const kq = await Api.goi('duyetMinhChung', { dsMa: ds }, true);
-    bao('Đã duyệt ' + kq.soLuong + ' minh chứng.'); await taiMinhChung();
+    bao('Đã duyệt ' + kq.soLuong + ' minh chứng.'); await capNhatMinhChung(kq);
   });
   $('nutTinhKetLuan').onclick = () => chay(async () => {
     await Api.goi('tinhKetLuan', {}, true);
@@ -473,7 +539,10 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 async function taiDuLieu() {
-  const ds = TrangThai.duLieu = await Api.goi('duLieuDinhLuong', { namHoc: namHoc() });
+  veDuLieu(await Api.goi('duLieuDinhLuong', { namHoc: namHoc() }));
+}
+function veDuLieu(ds) {
+  TrangThai.duLieu = ds;
   $('bangDuLieu').innerHTML = bang(['Cấp', 'Tiêu chí', 'Chỉ số', 'Giá trị', 'Nguồn', 'Thời điểm chốt', 'Cách tính'],
     ds.map(r => [r['Cấp'], r['Mã tiêu chí'], r['Chỉ số'], r['Giá trị'], r['Nguồn'], r['Thời điểm chốt'], r['Cách tính']].map(esc)));
 }

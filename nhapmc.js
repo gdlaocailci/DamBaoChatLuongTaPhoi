@@ -21,6 +21,8 @@ const NhapMC = (() => {
       'Drive: có tệp điện tử (chọn tệp hoặc dán liên kết). Sổ điện tử: dữ liệu nằm trong phần mềm sổ điện tử. CSDL ngành: dữ liệu trên cơ sở dữ liệu ngành. Bản giấy: chỉ có bản giấy, phải ghi vị trí cất giữ.'],
     tep: ['Tệp PDF, ảnh, Word, Excel; tối đa khoảng 20 MB.',
       'Văn bản có chữ ký, đóng dấu nên quét (scan) thành PDF. Tệp lớn hơn 20 MB: tải lên Google Drive trước, rồi dán liên kết ở ô "Liên kết". Khi sửa minh chứng, chọn tệp mới sẽ thay tệp cũ.'],
+    nenAnh: ['Chỉ áp dụng cho ảnh JPG, PNG, WebP lớn hơn 1,5 MB; tệp PDF, Word, Excel giữ nguyên.',
+      'Ảnh chụp bằng điện thoại thường 3–10 MB, tải lên rất lâu. Khi đánh dấu ô này, phần mềm thu ảnh về cạnh dài tối đa 2400 điểm ảnh (vẫn đọc rõ chữ) và lưu dạng JPG trước khi gửi, nên tải lên nhanh hơn nhiều lần. Cần giữ nguyên ảnh gốc thì bỏ đánh dấu.'],
     lienKet: ['Dán đường dẫn Google Drive nếu tệp đã có trên Drive.',
       'Mở tệp trên Google Drive, bấm Chia sẻ > Sao chép đường liên kết, rồi dán vào đây. Đã chọn tệp ở ô "Tệp" thì để trống ô này.'],
     viTriGiay: ['Ví dụ: Phòng Hiệu trưởng, tủ hồ sơ số 2, ngăn 3.',
