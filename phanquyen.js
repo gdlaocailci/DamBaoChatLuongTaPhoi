@@ -2,8 +2,8 @@
 const PhanQuyen = (() => {
   let ds = [], dangSua = '';
   const MO_TA = {
-    QUAN_TRI: 'Làm được mọi việc, chấm mọi tiêu chí, cấp quyền.',
-    HOI_DONG: 'Chấm và sửa phiếu các tiêu chí được phân công; nộp, duyệt minh chứng; rà soát.',
+    QUAN_TRI: 'Làm được mọi việc, chấm mọi tiêu chí, duyệt minh chứng, cấp quyền.',
+    HOI_DONG: 'Chấm và sửa phiếu các tiêu chí được phân công; nộp, sửa minh chứng (không duyệt); rà soát.',
     NOP_MC: 'Chỉ nộp minh chứng và xem.',
     XEM: 'Chỉ xem.'
   };
