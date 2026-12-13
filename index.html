@@ -9,7 +9,11 @@
   <script src="ketnoi.js"></script>
   <script src="api.js"></script>
   <script src="soanthao.js" defer></script>
+  <script src="goi_y_minh_chung.js" defer></script>
+  <script src="mochan.js" defer></script>
   <script src="app.js" defer></script>
+  <script src="hannop.js" defer></script>
+  <script src="nhapmc.js" defer></script>
   <script src="baocao.js" defer></script>
   <script src="phanquyen.js" defer></script>
 </head>
@@ -50,6 +54,7 @@
 
   <main>
     <div id="thongBao" class="an"></div>
+    <div id="canhBaoHan" class="an" role="status"></div>
 
     <section id="tab-tongquan">
       <h2>Kết luận mức thực hiện bảo đảm chất lượng</h2>
@@ -58,6 +63,9 @@
       <button id="nutTinhKetLuan" class="can-quyen">Tính lại kết luận</button>
       <h2>Tiến độ chấm năm học hiện hành</h2>
       <div id="tienDo" class="khung">Đăng nhập để xem.</div>
+      <h2>Hạn nộp minh chứng theo tiêu chí</h2>
+      <p class="ghichu">Hạn nộp tự động theo thời điểm hình thành minh chứng trong năm học (đầu năm, cuối học kỳ I, cuối năm); người phụ trách thấy nhãn màu ở đầu trang, trong danh sách tiêu chí và khi nộp minh chứng.</p>
+      <div id="bangHanNop" class="khung">Đăng nhập để xem.</div>
     </section>
 
     <section id="tab-tieuchi" class="an">
@@ -69,19 +77,30 @@
 
     <section id="tab-minhchung" class="an">
       <h2 id="tieuDeFormMC">Nộp minh chứng</h2>
+      <details class="huong-dan" id="hdNopMC"><summary>📘 Hướng dẫn nộp minh chứng (5 bước, bấm để xem)</summary>
+        <ol>
+          <li><b>Gõ mã tiêu chí</b> ở ô đầu tiên, ví dụ <code>1.1</code>. Minh chứng dùng cho nhiều tiêu chí thì gõ <code>1.1, 1.4</code>. Phần mềm hiện ngay mã minh chứng dự kiến và hạn nộp của tiêu chí (hạn tự tính theo thời điểm lập minh chứng trong năm học).</li>
+          <li><b>Chọn tên gợi ý</b> trong hộp "Chọn nhanh tên minh chứng", rồi sửa tên cho đúng văn bản thực tế (thêm số, năm học). Không có loại phù hợp thì gõ tên tự do.</li>
+          <li><b>Ghi số/ký hiệu, ngày ban hành</b> nếu là văn bản có số; chọn <b>Cấp áp dụng</b> và <b>Nguồn</b>.</li>
+          <li><b>Chọn tệp</b> từ máy (PDF, ảnh, Word...), hoặc dán liên kết Google Drive. Chỉ có bản giấy thì chọn Nguồn "Bản giấy" và ghi vị trí cất giữ.</li>
+          <li>Bấm <b>Nộp minh chứng</b>. Mã minh chứng do phần mềm tự cấp; minh chứng ở trạng thái "Chờ duyệt" đến khi Hội đồng duyệt.</li>
+        </ol>
+        <p class="ghichu">Ô có dấu <b class="bat-buoc">*</b> là bắt buộc. Bấm nút <b>ⓘ</b> cạnh tên mỗi ô để xem giải thích chi tiết.</p>
+      </details>
       <form id="formMC" class="khung luoi">
-        <label>Tên minh chứng<input name="ten" required></label>
-        <label>Số/ký hiệu, ngày ban hành<input name="soKyHieu"></label>
-        <label>Cấp áp dụng<select name="cap"><option>TH</option><option>THCS</option><option>Chung</option></select></label>
-        <label>Nguồn<select name="nguon"><option>Drive</option><option>Sổ điện tử</option><option>CSDL ngành</option><option>Bản giấy</option></select></label>
-        <label class="rong">Tiêu chí sử dụng (tiêu chí đầu tiên dùng để cấp mã)<input name="tieuChi" placeholder="Ví dụ: 1.1, 1.4" required></label>
+        <label class="rong" data-hd="tieuChi"><span class="tieu-de-o">Tiêu chí sử dụng <b class="bat-buoc">*</b> (tiêu chí đầu tiên dùng để cấp mã)</span><input name="tieuChi" placeholder="Ví dụ: 1.1, 1.4" required></label>
         <p id="maDuKien" class="rong ma-du-kien">Nhập tiêu chí để xem mã minh chứng sẽ được cấp.</p>
-        <label class="rong">Ý đáp ứng của tiêu chí đầu tiên (không bắt buộc, ví dụ: 1a 1b 2a; xem tab Tiêu chí)<input name="yDapUng" placeholder="1a 2b"></label>
-        <label>Tệp (tối đa khoảng 20 MB)<input type="file" name="tep"></label>
-        <label>Liên kết (nếu đã có)<input name="lienKet"></label>
-        <label>Vị trí bản giấy<input name="viTriGiay"></label>
-        <label><span><input type="checkbox" name="hanChe"> Có thông tin cá nhân học sinh (lưu thư mục hạn chế)</span></label>
-        <label class="rong">Ghi chú<input name="ghiChu"></label>
+        <label class="rong goi-y-ten" data-hd="goiY"><span class="tieu-de-o">Chọn nhanh tên minh chứng (gợi ý theo Thông tư 57 và tham khảo)</span><select id="chonGoiYMC"><option value="">Đang tải gợi ý…</option></select></label>
+        <label class="rong" data-hd="ten"><span class="tieu-de-o">Tên minh chứng <b class="bat-buoc">*</b></span><input name="ten" list="dsTenGoiY" autocomplete="off" required><datalist id="dsTenGoiY"></datalist></label>
+        <label data-hd="soKyHieu"><span class="tieu-de-o">Số/ký hiệu, ngày ban hành</span><input name="soKyHieu" placeholder="125/KH-TH ngày 05/9/2026"></label>
+        <label data-hd="cap"><span class="tieu-de-o">Cấp áp dụng <b class="bat-buoc">*</b></span><select name="cap"><option>TH</option><option>THCS</option><option>Chung</option></select></label>
+        <label data-hd="nguon"><span class="tieu-de-o">Nguồn <b class="bat-buoc">*</b></span><select name="nguon"><option>Drive</option><option>Sổ điện tử</option><option>CSDL ngành</option><option>Bản giấy</option></select></label>
+        <label data-hd="tep"><span class="tieu-de-o">Tệp (tối đa khoảng 20 MB)</span><input type="file" name="tep"></label>
+        <label data-hd="lienKet"><span class="tieu-de-o">Liên kết (nếu đã có trên Drive)</span><input name="lienKet" placeholder="https://drive.google.com/..."></label>
+        <label data-hd="viTriGiay"><span class="tieu-de-o">Vị trí bản giấy</span><input name="viTriGiay" placeholder="Phòng Hiệu trưởng, tủ số 2, ngăn 3"></label>
+        <label class="rong" data-hd="yDapUng"><span class="tieu-de-o">Ý đáp ứng của tiêu chí đầu tiên (không bắt buộc)</span><input name="yDapUng" placeholder="1a 2b"></label>
+        <label data-hd="hanChe"><span class="tieu-de-o"><span><input type="checkbox" name="hanChe"> Có thông tin cá nhân học sinh (lưu thư mục hạn chế)</span></span></label>
+        <label data-hd="ghiChu"><span class="tieu-de-o">Ghi chú</span><input name="ghiChu"></label>
         <div class="rong"><button type="submit">Nộp minh chứng</button> <button type="button" id="nutHuySua" class="phu-nut an">Hủy sửa</button></div>
       </form>
       <h2>Danh mục minh chứng</h2>

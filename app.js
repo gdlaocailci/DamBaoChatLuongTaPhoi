@@ -39,8 +39,8 @@ function bang(tieuDe, dong) {
 
 // ---------- Danh mục tiêu chí (đọc tệp tĩnh, không cần máy chủ) ----------
 async function taiDanhMuc() {
-  TrangThai.danhMuc = await (await fetch('danh_muc_tt57.json')).json();
-  veDsTieuChi();
+  TrangThai.danhMuc = gopGoiYMinhChung(await (await fetch('danh_muc_tt57.json')).json());
+  veDsTieuChi(); NhapMC.veGoiY();
 }
 
 function veDsTieuChi() {
@@ -53,7 +53,7 @@ function veDsTieuChi() {
     dm.tieuChi.filter(c => c.tieuChuan === tc.ma).map(c => `
       <div class="tc-muc ${TrangThai.tcDangChon === c.ma ? 'chon' : ''} ${soMC(c.ma) ? 'co-mc' : ''}" data-ma="${c.ma}">
         <span>${c.ma}. ${esc(c.ten)} ${c.batBuoc ? '<span class="nhan bb">Bắt buộc</span>' : ''}</span>
-        <span class="tc-phai">${Api.coToken() ? nhanSoMC(soMC(c.ma)) + nhanMuc(muc[c.ma] === '' ? undefined : muc[c.ma]) : ''}</span>
+        <span class="tc-phai">${Api.coToken() ? HanNop.nhan(c.ma, true) + nhanSoMC(soMC(c.ma)) + nhanMuc(muc[c.ma] === '' ? undefined : muc[c.ma]) : ''}</span>
       </div>`).join('') + '</div>').join('');
   document.querySelectorAll('.tc-muc').forEach(el => el.onclick = () => chonTieuChi(el.dataset.ma));
 }
@@ -80,6 +80,7 @@ function chonTieuChi(ma) {
 
   $('chiTietTieuChi').innerHTML = `
     <h2>Tiêu chí ${c.ma}. ${esc(c.ten)} ${c.batBuoc ? '<span class="nhan bb">Tiêu chí bắt buộc</span>' : ''}</h2>
+    ${HanNop.oChiTiet(c.ma)}
     <h3>Mức 1</h3><div class="noi-dung">${esc(c.muc1)}</div>
     <h3>Mức 2</h3><div class="noi-dung">${esc(c.muc2)}</div>
     <details><summary>Yêu cầu thành phần (tách ý hỗ trợ chấm)</summary>
@@ -114,6 +115,7 @@ function chonTieuChi(ma) {
   });
   document.querySelectorAll('.dungMC').forEach(b => b.onclick = () => dungLuaChon(c, Number(b.dataset.i)));
   ganNutSua($('chiTietTieuChi'));
+  HanNop.ganChiTiet(ma);
   const f = $('formCham');
   if (f) ganTroLySoanThao(f, c);
   if (f && sua) f.onsubmit = ev => {
@@ -191,7 +193,7 @@ function dungLuaChon(c, i) {
   const x = c.luaChonMinhChung[i], f = $('formMC');
   f.ten.value = x.ten; f.tieuChi.value = c.ma; f.cap.value = x.cap === 'Chung' ? 'Chung' : x.cap;
   f.yDapUng.value = x.yeuCau.join(' ');
-  veMaDuKien();
+  veMaDuKien(); NhapMC.veGoiY(); NhapMC.veMocTen();
   document.querySelector('[data-tab="minhchung"]').click();
   f.ten.focus(); bao('Đã điền sẵn tên minh chứng và ý đáp ứng; đồng chí sửa tên cho đúng văn bản thực tế rồi nộp.');
 }
@@ -203,7 +205,7 @@ async function taiPhieuCham() {
 }
 async function taiMinhChung() {
   TrangThai.minhChung = await Api.goi('minhChung', {});
-  veMinhChung();
+  veMinhChung(); HanNop.veTatCa();
 }
 function veTienDo() {
   const ds = TrangThai.phieuCham;
@@ -254,7 +256,8 @@ async function sauDangNhap() {
     $('tabPhanQuyen').classList.toggle('an', !laQuanTri());
     $('nutDongBo').disabled = !laQuanTri();
     veKetLuan();
-    await Promise.all([taiPhieuCham(), taiMinhChung(), taiDuLieu().catch(() => {})]);
+    await Promise.all([taiPhieuCham(), taiMinhChung(), taiDuLieu().catch(() => {}),
+      HanNop.tai().catch(e => bao('Chưa đọc được hạn nộp minh chứng: ' + e.message + ' (cần cập nhật mã Apps Script).', true))]);
     if (TrangThai.tcDangChon) chonTieuChi(TrangThai.tcDangChon);
     BaoCao.ve();
   });
@@ -280,7 +283,8 @@ function veMaDuKien() {
   const ma = maKeTiep(TrangThai.minhChung.map(r => r['Mã minh chứng']), ds[0]);
   const daCo = TrangThai.minhChung.filter(r => String(r['Tiêu chí sử dụng']).split(',').map(s => s.trim()).includes(ds[0]))
     .sort((a, b) => soSanhMa(a['Mã minh chứng'], b['Mã minh chứng']));
-  o.innerHTML = `Mã dự kiến: <b>${ma}</b>` + (ds.length > 1 ? ` · dùng chung cho tiêu chí ${ds.slice(1).join(', ')} (không cấp mã mới, Phụ lục IV mục I.2)` : '') +
+  const h = HanNop.nhan(ds[0]);   // rỗng khi chưa đăng nhập
+  o.innerHTML = (h ? `<div class="han-mc">Hạn nộp minh chứng tiêu chí ${esc(ds[0])}: ${h}</div>` : '') + `Mã dự kiến: <b>${ma}</b>` + (ds.length > 1 ? ` · dùng chung cho tiêu chí ${ds.slice(1).join(', ')} (không cấp mã mới, Phụ lục IV mục I.2)` : '') +
     ' <span class="ghichu">(mã chính thức do máy chủ cấp khi nộp, theo thứ tự nộp)</span>' +
     (daCo.length ? `<div class="da-co-mc">📎 Tiêu chí ${esc(ds[0])} đã có ${daCo.length} minh chứng. Nếu đây là bản mới của minh chứng cũ, bấm Sửa/Thay để thay thế:
       <ul>${daCo.map(r => `<li><b>${esc(r['Mã minh chứng'])}</b> ${esc(r['Tên minh chứng'])} <span class="ghichu">(${esc(r['Trạng thái'])})</span> ${nutSua(r)}</li>`).join('')}</ul></div>` : '');
@@ -415,6 +419,7 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('.can-quyen').forEach(b => b.disabled = true);
   BaoCao.khoiTao();
   PhanQuyen.khoiTao();
+  NhapMC.khoiTao();
   chay(async () => { await taiDanhMuc(); BaoCao.ve(); });
   khoiTaoDangNhap();
 });
