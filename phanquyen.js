@@ -12,6 +12,10 @@ const PhanQuyen = (() => {
     ds = await Api.goi('dsPhanQuyen');
     veBang();
   }
+  /** Sau khi lưu/xóa: dùng danh sách máy chủ trả kèm; máy chủ cũ không trả thì tải lại như trước. */
+  async function capNhat(kq) {
+    if (Array.isArray(kq?.ds)) { ds = kq.ds; veBang(); } else await tai();
+  }
 
   function veBang() {
     $('bangPhanQuyen').innerHTML = bang(['Email', 'Họ tên', 'Vai trò', 'Tiêu chí phân công', 'Ghi chú', ''],
@@ -40,10 +44,11 @@ const PhanQuyen = (() => {
       bao('Chọn tiêu chí phân công cho thành viên Hội đồng rồi bấm Lưu.'); return;
     }
     chay(async () => {
+      let kq = null;
       try {
-        await Api.goi('luuPhanQuyen', { emailCu: email, email, hoTen: r.hoTen, vaiTro, phanCong: r.phanCong, ghiChu: r.ghiChu }, true);
+        kq = await Api.goi('luuPhanQuyen', { emailCu: email, email, hoTen: r.hoTen, vaiTro, phanCong: r.phanCong, ghiChu: r.ghiChu }, true);
         bao(`Đã đổi vai trò của ${email} thành ${TEN_VAI_TRO[vaiTro]}.`);
-      } finally { await tai(); }
+      } finally { await capNhat(kq); }
     });
   }
 
@@ -84,15 +89,15 @@ const PhanQuyen = (() => {
     const d = { emailCu: dangSua, email: f.email.value.trim(), hoTen: f.hoTen.value.trim(), vaiTro: f.vaiTro.disabled ? 'QUAN_TRI' : f.vaiTro.value, phanCong, ghiChu: f.ghiChu.value.trim() };
     if (d.vaiTro === 'HOI_DONG' && !phanCong) { bao('Chọn ít nhất một tiêu chí cho thành viên Hội đồng.', true); return; }
     chay(async () => {
-      await Api.goi('luuPhanQuyen', d, true);
+      const kq = await Api.goi('luuPhanQuyen', d, true);
       bao('Đã lưu quyền cho ' + d.email + '.');
-      f.classList.add('an'); await tai();
+      f.classList.add('an'); await capNhat(kq);
     });
   }
 
   function xoa(email) {
     if (!confirm('Xóa quyền truy cập của ' + email + '?')) return;
-    chay(async () => { await Api.goi('xoaPhanQuyen', { email }, true); bao('Đã xóa ' + email + '.'); await tai(); });
+    chay(async () => { const kq = await Api.goi('xoaPhanQuyen', { email }, true); bao('Đã xóa ' + email + '.'); await capNhat(kq); });
   }
 
   function khoiTao() {

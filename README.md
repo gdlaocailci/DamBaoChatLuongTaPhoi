@@ -24,6 +24,8 @@ Lưu ý: mã Apps Script phải tạo **từ bảng tính** (Tiện ích mở r�
 
 Máy chủ xác thực từng yêu cầu bằng ID token Google và phân quyền theo trang `PHAN_QUYEN`; chỉ đọc sổ điện tử của nhà trường, không ghi.
 
+**Tốc độ.** Khi mở trang sau đăng nhập, web gọi máy chủ một lần (`khoiDong`) thay cho 6 lần; sau khi lưu phiếu chấm, nộp/sửa/duyệt minh chứng, phân quyền, hạn nộp, máy chủ trả luôn dữ liệu mới nên web không phải tải lại. Trong một yêu cầu, máy chủ chỉ mở bảng tính một lần; trang `CAU_HINH` và `PHAN_QUYEN` được nhớ tạm tối đa 2 phút, xóa ngay khi phần mềm ghi vào hai trang này hoặc khi sửa tay trên bảng tính (hàm `onEdit`, cần mã gắn với bảng tính). Ảnh chụp lớn hơn 1,5 MB được thu nhỏ (cạnh dài 2400 px, JPG) trước khi tải lên, trừ khi bỏ chọn ô "Tự giảm dung lượng ảnh". Thời gian từng lần gọi máy chủ hiện trong Console của trình duyệt (F12), dòng `[Tốc độ]`.
+
 ## Danh mục lựa chọn minh chứng theo đặc thù đơn vị
 
 - Mỗi tiêu chí trong `danh_muc_tt57.json` có trường `luaChonMinhChung`: tên minh chứng, các ý yêu cầu đáp ứng (1a = Mức 1 ý a), cấp, đặc thù đơn vị phù hợp, dạng minh chứng, nguồn.
