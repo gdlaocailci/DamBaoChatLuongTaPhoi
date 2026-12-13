@@ -266,6 +266,7 @@ async function sauDangNhap() {
     document.querySelectorAll('.can-quyen').forEach(b => b.disabled = !laHoiDong());
     $('tabPhanQuyen').classList.toggle('an', !laQuanTri());
     $('nutDongBo').disabled = !laQuanTri();
+    veChonNamHocMC();
     veKetLuan();
     await Promise.all([taiPhieuCham(), taiMinhChung(), taiDuLieu().catch(() => {}),
       HanNop.tai().catch(e => bao('Chưa đọc được hạn nộp minh chứng: ' + e.message + ' (cần cập nhật mã Apps Script).', true))]);
@@ -280,6 +281,19 @@ function maKeTiep(dsMa, maTC) {
   const tienTo = 'MC.' + maTC + '.';
   const lon = dsMa.filter(m => String(m).startsWith(tienTo)).reduce((a, m) => Math.max(a, Number(String(m).slice(tienTo.length)) || 0), 0);
   return tienTo + String(lon + 1).padStart(2, '0');
+}
+/** Hộp chọn năm học ở biểu mẫu nộp minh chứng: các năm đang mở (máy chủ trả dsNamHoc), mặc định năm hiện hành. */
+function dsNamHocMo() {
+  const ch = TrangThai.tongQuan?.cauHinh || {};
+  const daChot = String(ch.namHocDaChot || '').split(',').map(s => s.trim());
+  const ds = Array.isArray(ch.dsNamHoc) ? ch.dsNamHoc : [ch.namHoc];   // máy chủ cũ chưa trả dsNamHoc
+  return [...new Set(ds.map(s => String(s || '').trim()))].filter(n => n && !daChot.includes(n));
+}
+function veChonNamHocMC() {
+  const sel = $('chonNamHocMC'), ds = dsNamHocMo(), hh = namHoc();
+  if (!ds.length) { sel.innerHTML = '<option value="">Không có năm học đang mở</option>'; sel.disabled = true; return; }
+  sel.innerHTML = ds.map(n => `<option value="${esc(n)}"${n === hh ? ' selected' : ''}>${esc(n)}${n === hh ? ' (hiện hành)' : ''}</option>`).join('');
+  sel.disabled = false;
 }
 function soSanhMa(a, b) { return String(a).localeCompare(String(b), 'vi', { numeric: true }); }
 function veMaDuKien() {
@@ -328,6 +342,9 @@ function moSuaMC(ma) {
   f.cap.value = r['Cấp áp dụng']; f.nguon.value = r['Nguồn'] || 'Drive'; f.tieuChi.value = r['Tiêu chí sử dụng'];
   f.yDapUng.value = m ? m[1].trim() : ''; f.ghiChu.value = m ? m[2] : (r['Ghi chú'] || '');
   f.lienKet.value = r['Liên kết'] || ''; f.viTriGiay.value = r['Vị trí bản giấy'] || '';
+  const sel = f.namHoc, nam = String(r['Năm học'] || '');   // năm học giữ nguyên khi sửa
+  if (nam && ![...sel.options].some(o => o.value === nam)) sel.add(new Option(nam, nam));
+  sel.value = nam; sel.disabled = true;
   TrangThai.maDangSua = ma;
   $('tieuDeFormMC').textContent = 'Sửa / thay thế minh chứng ' + ma;
   f.querySelector('button[type="submit"]').textContent = 'Lưu thay đổi';
@@ -343,6 +360,7 @@ function huySua() {
   $('tieuDeFormMC').textContent = 'Nộp minh chứng';
   f.querySelector('button[type="submit"]').textContent = 'Nộp minh chứng';
   $('nutHuySua').classList.add('an');
+  veChonNamHocMC();
   veMaDuKien();
 }
 function docTepBase64(tep) {
@@ -359,7 +377,8 @@ async function nopMC(ev) {
   if (yDU.some(y => !/^[12][a-e]$/.test(y))) { bao('Ý đáp ứng ghi dạng 1a, 1b, 2a... cách nhau dấu cách.', true); return; }
   if (yDU.length) d.ghiChu = `Đáp ứng ý ${d.tieuChi[0]}: ${yDU.join(' ')}` + (d.ghiChu ? '. ' + d.ghiChu : '');
   delete d.yDapUng;
-  d.hanChe = !!f.hanChe.checked; d.namHoc = namHoc();
+  d.hanChe = !!f.hanChe.checked;
+  if (!TrangThai.maDangSua && !d.namHoc) { bao('Chọn năm học của minh chứng.', true); return; }
   const tep = f.tep.files[0];
   delete d.tep;
   if (tep) {
@@ -375,8 +394,8 @@ async function nopMC(ev) {
       huySua();
     } else {
       const kq = await Api.goi('nopMinhChung', d, true);
-      bao('Đã nộp, mã minh chứng ' + kq.ma + ' (chờ duyệt).');
-      f.reset();
+      bao('Đã nộp, mã minh chứng ' + kq.ma + ' (năm học ' + d.namHoc + ', chờ duyệt).');
+      f.reset(); f.namHoc.value = d.namHoc;   // giữ năm học vừa chọn cho lần nộp tiếp
     }
     await taiMinhChung();
     if (TrangThai.tcDangChon) chonTieuChi(TrangThai.tcDangChon);
