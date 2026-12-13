@@ -5,6 +5,8 @@
 const NhapMC = (() => {
   /** [dòng ví dụ ngắn, giải thích khi bấm ⓘ] cho từng ô (theo thuộc tính name). */
   const HUONG_DAN = {
+    namHoc: ['Mặc định là năm học hiện hành; chọn năm khác nếu nộp bổ sung minh chứng cho năm đó.',
+      'Danh sách gồm năm học hiện hành và các năm đã khai báo trên bảng tính (trình đơn Kiểm định TT57 > Khai báo năm học). Năm học đã chốt không hiện trong danh sách vì dữ liệu đã khóa. Tệp được lưu vào thư mục của năm học đã chọn. Khi sửa minh chứng, năm học giữ nguyên.'],
     tieuChi: ['Ví dụ: 1.1   hoặc   1.1, 1.4',
       'Gõ mã tiêu chí mà minh chứng này chứng minh (danh sách ở tab "Tiêu chí và phiếu chấm"). Tiêu chí gõ đầu tiên dùng để cấp mã minh chứng; các tiêu chí sau dùng chung mã đó, không cấp mã mới. Nhiều tiêu chí thì cách nhau dấu phẩy.'],
     goiY: ['Chọn một dòng để điền sẵn tên minh chứng; vẫn sửa lại được.',
