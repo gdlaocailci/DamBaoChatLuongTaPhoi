@@ -46,9 +46,9 @@ Máy chủ xác thực từng yêu cầu bằng ID token Google và phân quyề
 
 ## Hạn nộp minh chứng (tự động) và email nhắc
 
-- Hạn nộp tự tính, không nhập tay: `mochan.js` đọc tên minh chứng để xếp vào 4 nhóm theo thời điểm hình thành trong năm học: Đầu năm học, Cuối học kỳ I, Thường xuyên (nộp dần, có bản đầu tiên trước cuối học kỳ I), Cuối năm học.
+- Hạn nộp tự tính, không nhập tay: `mochan.js` đọc tên minh chứng để xếp vào 2 nhóm: văn bản (kế hoạch, quyết định, quy chế, danh sách, phân công...) nộp mốc Đầu năm học; kết quả (báo cáo, biên bản, sổ, bảng tổng hợp, ảnh, sản phẩm...) nộp mốc Cuối năm học.
 - Mỗi tiêu chí cần các nhóm có trong minh chứng gợi ý nguyên văn của Thông tư cho tiêu chí đó. Hạn của tiêu chí là mốc sớm nhất còn thiếu minh chứng; nộp đủ nhóm đó thì hạn tự chuyển sang mốc sau.
-- Ngày các mốc mặc định 15/10, 31/01, 31/05 (đề xuất theo lịch năm học thông thường, không phải quy định); quản trị đổi ở tab Tổng quan (lưu ở `CAU_HINH`: `HAN_MOC_DN`, `HAN_MOC_HK1`, `HAN_MOC_CN`). Cột "Hạn riêng" (trang `HAN_NOP`) chỉ dùng khi một tiêu chí cần hạn khác.
+- Ngày các mốc mặc định 15/10 và 31/05 (đề xuất theo lịch năm học thông thường, không phải quy định); quản trị đổi ở tab Tổng quan (lưu ở `CAU_HINH`: `HAN_MOC_DN`, `HAN_MOC_CN`). Cột "Hạn riêng" (trang `HAN_NOP`) chỉ dùng khi một tiêu chí cần hạn khác.
 - Nhãn: Còn hạn, Sắp đến hạn (mặc định còn 7 ngày trở xuống; tham số `SO_NGAY_CANH_BAO_HAN`), Hôm nay là hạn, Quá hạn, Đã có MC các mốc, Đã đủ (tích tay).
 - Email nhắc (mã `HanNop.gs`, dùng chung quy tắc với `mochan.js`): nút "Gửi email nhắc ngay" trên web, hoặc trình đơn bảng tính **Kiểm định TT57 > Bật email nhắc hạn nộp hằng ngày** (khoảng 7 giờ sáng; nhắc khi còn 7, 3, 1, 0 ngày và cứ 3 ngày một lần khi quá hạn). Người nhận: thành viên Hội đồng được phân công tiêu chí và email ghi thêm. Địa chỉ trang web trong thư lấy từ tham số `DIA_CHI_WEB` (nếu có).
 
