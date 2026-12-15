@@ -36,7 +36,7 @@ const HanNop = (() => {
   function nhan(maTC, gon) {
     if (!Api.coToken() || !TrangThai.danhMuc) return '';
     const tt = trangThai(maTC);
-    const chu = gon && tt.loai === 'con-han' ? `Hạn ${doiNgay(tt.han).slice(0, 5)}` : CHU[tt.loai](tt.soNgay);
+    const chu = CHU[tt.loai](tt.soNgay);   // cùng một chữ ở mọi nơi (danh sách tiêu chí, chi tiết, Tổng quan, khung đầu trang)
     const goiY = tt.han ? `Hạn nộp ${doiNgay(tt.han)} (mốc ${tenMoc(tt.moc)}): tiêu chí còn thiếu minh chứng của mốc này` :
       tt.loai === 'du-moc' ? 'Đã có minh chứng cho mọi mốc của tiêu chí' : '';
     return `<span class="nhan han-${tt.loai}" title="${esc(goiY)}">${esc(chu)}</span>`;
@@ -93,17 +93,19 @@ const HanNop = (() => {
   // ---------- Khung hạn nộp trong chi tiết tiêu chí: hạn từng mốc ----------
   function oChiTiet(maTC) {
     if (!Api.coToken() || !TrangThai.danhMuc) return '';
-    const h = duLieu.han[maTC] || {}, tt = trangThai(maTC), tht = homNay(), dsTT = tenTT(maTC);
+    const h = duLieu.han[maTC] || {}, tt = trangThai(maTC), dsTT = tenTT(maTC);
     const dong = tt.cacMoc.map(x => {
-      const ttMoc = x.soMC ? { loai: 'du-moc' } : trangThaiTheoNgay(x.han, tht, false, duLieu.nguong);
-      const chu = x.soMC ? `✓ Đã có ${x.soMC} MC` : x.can ? CHU[ttMoc.loai](ttMoc.soNgay) : '';
+      // Chỉ mốc đang tính hạn mới mang nhãn hạn (trùng nhãn ở Tổng quan); mốc thiếu khác ghi trung tính để không lệch cảnh báo.
+      const dangTinh = x.moc === tt.moc;
+      const ttMoc = x.soMC ? { loai: 'du-moc' } : dangTinh ? tt : { loai: 'chua-dat' };
+      const chu = x.soMC ? `✓ Đã có ${x.soMC} MC` : !x.can ? '' : dangTinh ? CHU[tt.loai](tt.soNgay) : (tt.moc === 'RIENG' ? 'Chưa có MC' : 'Chưa có MC (xét sau khi xong mốc trước)');
       const loaiTT = dsTT.filter(t => mocHinhThanh(t) === x.moc);
-      return `<tr><td><b>${esc(MOC_HAN[x.moc].ten)}</b></td><td>${doiNgay(x.han)}</td>
+      return `<tr${dangTinh ? ' class="moc-dang-tinh"' : ''}><td><b>${esc(MOC_HAN[x.moc].ten)}</b>${dangTinh ? ' ◀' : ''}</td><td>${doiNgay(x.han)}</td>
         <td>${chu ? `<span class="nhan han-${ttMoc.loai}">${esc(chu)}</span>` : ''}</td>
         <td class="ghichu">${loaiTT.length ? esc(loaiTT.join('; ')) : '(không có trong gợi ý Thông tư)'}</td></tr>`;
     }).join('');
     const sua = duocDanhDauDu(maTC);
-    return `<div class="han-chi-tiet" id="chiTietHan"><div><b>Hạn nộp minh chứng (tự động):</b> ${nhan(maTC)}
+    return `<div class="han-chi-tiet" id="chiTietHan"><div><b>Hạn nộp minh chứng của tiêu chí (giống tab Tổng quan):</b> ${nhan(maTC)}
         ${tt.han ? `<span class="ghichu">mốc ${esc(tenMoc(tt.moc))}, hạn ${doiNgay(tt.han)}</span>` : ''}
         ${h.ghiChu ? `<span class="ghichu">· ${esc(h.ghiChu)}</span>` : ''}</div>
       <table class="bang-moc"><thead><tr><th>Mốc</th><th>Hạn</th><th>Tình trạng</th><th>Minh chứng Thông tư thuộc mốc này</th></tr></thead><tbody>${dong}</tbody></table>
